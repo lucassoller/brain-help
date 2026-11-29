@@ -4,6 +4,7 @@ import {Route, BrowserRouter, Routes} from 'react-router-dom';
 import TelaInicial from './pages/telaInicial/TelaInicial.jsx';
 import Login from "./pages/login/Login.jsx";
 import Cadastro from "./pages/cadastro/Cadastro.jsx";
+import Home from "./pages/home/Home.jsx";
 
 function App() {
     return (
@@ -13,6 +14,13 @@ function App() {
                 <Route path="/" element={<TelaInicial />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/cadastro" element={<Cadastro />} />
+
+                <Route path="/home/meus-pacientes" element={<Home />} />
+                <Route path="/home/vincular-pacientes" element={<Home />} />
+
+                <Route path="/home/meu-perfil" element={<Home />} />
+                <Route path="/home/alterar-senha" element={<Home />} />
+                <Route path="/home/paciente/:email" element={<Home />} />
 
             </Routes>
 

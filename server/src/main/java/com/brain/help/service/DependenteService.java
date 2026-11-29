@@ -131,21 +131,42 @@ public class DependenteService {
     }
 
     @Transactional(readOnly = true)
-    public List<DependenteResponseDTO> buscarDependentesPorNomeOuEmail(String termo) {
-        if (termo == null || termo.trim().length() < 2) {
-            throw new BusinessException("Informe pelo menos 2 caracteres para a busca");
-        }
-
-        return dependenteRepository.buscarDependentesPorNomeOuEmail(termo.trim())
+    public List<DependenteResponseDTO> buscarDisponiveis() {
+        return dependenteRepository.buscarDisponiveis()
                 .stream()
                 .map(this::toDTO)
                 .toList();
     }
 
     @Transactional(readOnly = true)
-    public List<DependenteResponseDTO> buscarTodosVinculadosAoMedicoLogado() {
+    public List<DependenteResponseDTO> buscarDisponiveisPorNomeOuEmail(String termo) {
+        if (termo == null || termo.trim().length() < 2) {
+            throw new BusinessException("Informe pelo menos 2 caracteres para a busca");
+        }
+
+        return dependenteRepository.buscarDisponiveisPorNomeOuEmail(termo.trim())
+                .stream()
+                .map(this::toDTO)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<DependenteResponseDTO> buscarVinculados() {
         Medico medicoLogado = usuarioLogadoService.getMedicoLogado();
         return dependenteRepository.findByMedicoIdOrderByNomeAsc(medicoLogado.getId())
+                .stream()
+                .map(this::toDTO)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<DependenteResponseDTO> buscarVinculadosPorNomeOuEmail(String termo) {
+        Medico medicoLogado = usuarioLogadoService.getMedicoLogado();
+        if (termo == null || termo.trim().length() < 2) {
+            throw new BusinessException("Informe pelo menos 2 caracteres para a busca");
+        }
+
+        return dependenteRepository.buscarVinculadosPorNomeOuEmail(medicoLogado.getId(), termo.trim())
                 .stream()
                 .map(this::toDTO)
                 .toList();

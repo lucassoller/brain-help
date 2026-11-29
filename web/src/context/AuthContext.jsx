@@ -1,41 +1,32 @@
-import {createContext, useContext, useState} from "react";
+import { createContext, useContext, useState } from "react";
 
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
-
-    const [servidor, setServidor] = useState(() => {
-
-        const servidorStorage = localStorage.getItem("servidor");
-
-        return servidorStorage
-            ? JSON.parse(servidorStorage)
-            : null;
+    const [medico, setMedico] = useState(() => {
+        const medicoStorage = localStorage.getItem("@brainhelp:medico");
+        return medicoStorage ? JSON.parse(medicoStorage) : null;
     });
 
-    function login(servidorLogado, token) {
-
-        localStorage.setItem("token", token);
-        localStorage.setItem("servidor", JSON.stringify(servidorLogado));
-
-        setServidor(servidorLogado);
+    function login(medicoLogado, token) {
+        localStorage.setItem("@brainhelp:token", token);
+        localStorage.setItem("@brainhelp:medico", JSON.stringify(medicoLogado));
+        setMedico(medicoLogado);
     }
 
     function logout() {
-
-        localStorage.removeItem("token");
-        localStorage.removeItem("servidor");
-
-        setServidor(null);
+        localStorage.removeItem("@brainhelp:token");
+        localStorage.removeItem("@brainhelp:medico");
+        setMedico(null);
     }
 
     return (
         <AuthContext.Provider
             value={{
-                servidor,
-                setServidor,
+                medico,
+                setMedico,
                 login,
-                logout
+                logout,
             }}
         >
             {children}

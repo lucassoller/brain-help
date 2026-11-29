@@ -8,7 +8,6 @@ import com.brain.help.service.DependenteService;
 import com.brain.help.service.MedicoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -66,13 +65,24 @@ public class MedicoController {
 	}
 
 	@GetMapping("/dependentes/disponiveis")
-	public ResponseEntity<List<DependenteResponseDTO>> buscarDependentesDisponiveis(@RequestParam String termo) {
-		return ResponseEntity.ok(dependenteService.buscarDependentesPorNomeOuEmail(termo));
+	public ResponseEntity<List<DependenteResponseDTO>> buscarDisponiveis() {
+		return ResponseEntity.ok(dependenteService.buscarDisponiveis());
 	}
 
+	@GetMapping("/dependentes/disponiveis/buscar")
+	public ResponseEntity<List<DependenteResponseDTO>> buscarDisponiveisPorNomeOuEmail(@RequestParam String termo) {
+		return ResponseEntity.ok(dependenteService.buscarDisponiveisPorNomeOuEmail(termo));
+	}
+
+
 	@GetMapping("/dependentes/vinculados")
-	public ResponseEntity<List<DependenteResponseDTO>> buscarDependentesVinculados() {
-		return ResponseEntity.ok(dependenteService.buscarTodosVinculadosAoMedicoLogado());
+	public ResponseEntity<List<DependenteResponseDTO>> buscarVinculados() {
+		return ResponseEntity.ok(dependenteService.buscarVinculados());
+	}
+
+	@GetMapping("/dependentes/vinculados/buscar")
+	public ResponseEntity<List<DependenteResponseDTO>> buscarVinculadosPorNomeOuEmail(@RequestParam String termo) {
+		return ResponseEntity.ok(dependenteService.buscarVinculadosPorNomeOuEmail(termo));
 	}
 
 	@DeleteMapping("/deletar")

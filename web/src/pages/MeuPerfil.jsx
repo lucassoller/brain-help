@@ -2,7 +2,7 @@ import React from 'react'
 import Alert from '../components/generic/Alert/Alert.jsx'
 import MedicoService from '../Services/MedicoService.js'
 import './MeuPerfil.css'
-import {Redirect} from 'react-router-dom'
+import {} from 'react-router-dom'
 
 
 const SELECTED_CONTENTS = {
