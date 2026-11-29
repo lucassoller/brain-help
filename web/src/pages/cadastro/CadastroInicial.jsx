@@ -1,6 +1,6 @@
-import React from 'react'
+/*import React from 'react'
 import './CadastroInicial.css'
-import {Redirect} from 'react-router-dom'
+import {} from 'react-router-dom'
 import Cadastro from './Cadastro.jsx'
 
 const SELECTED_CONTENTS = {
@@ -11,7 +11,7 @@ const SELECTED_CONTENTS = {
     SENHA: 'SENHA'
 }
 
-export default class Log extends React.Component {
+export default class CadastroInicial extends React.Component {
     
     constructor() {
         super()
@@ -110,4 +110,4 @@ export default class Log extends React.Component {
 
        return (this.renderTela())
     }
-}
+}*/

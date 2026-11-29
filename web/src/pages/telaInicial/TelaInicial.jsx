@@ -24,7 +24,7 @@ function TelaInicial() {
                         <div className="entrar botao" onClick={() => navigate("/login")}>
                             Entrar
                         </div>
-                        <div className="cadastrar botao" onClick={() => navigate("/")}>
+                        <div className="cadastrar botao" onClick={() => navigate("/cadastro")}>
                             Cadastrar
                         </div>
                     </div>

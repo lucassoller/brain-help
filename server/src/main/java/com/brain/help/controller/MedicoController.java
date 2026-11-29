@@ -22,10 +22,6 @@ public class MedicoController {
 	private final MedicoService medicoService;
 	private final DependenteService dependenteService;
 
-	@PostMapping("/cadastrar")
-	public ResponseEntity<MedicoResponseDTO> cadastrar(@Valid @RequestBody MedicoDTO dto) throws Exception {
-		return ResponseEntity.status(HttpStatus.CREATED).body(medicoService.criar(dto));
-	}
 
 	@GetMapping("/buscar/todos")
 	public ResponseEntity<List<MedicoResponseDTO>> buscarTodos() {

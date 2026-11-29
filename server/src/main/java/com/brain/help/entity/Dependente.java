@@ -59,7 +59,7 @@ public class Dependente implements UserDetails {
 	@Column(length = 30)
 	private AvaliacaoDesempenho desempenhoAtual;
 
-	@Lob
+	@Column(columnDefinition = "TEXT")
 	private String foto;
 
 	@Column(length = 200)

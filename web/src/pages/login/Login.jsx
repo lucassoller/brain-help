@@ -112,7 +112,7 @@ function Login() {
                         <div>Não possui uma conta?</div>
                         <div
                             className="login-cadastro"
-                            onClick={() => navigate("/cadastro-inicial")}
+                            onClick={() => navigate("/cadastro")}
                         >
                             Cadastre-se
                         </div>

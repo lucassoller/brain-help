@@ -2,10 +2,7 @@ package com.brain.help.dto.medico;
 
 import com.brain.help.dto.endereco.EnderecoConsultorioDTO;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.Data;
 
 @Data
@@ -32,10 +29,13 @@ public class MedicoDTO {
     @Size(max = 100, message = "A especialização deve ter no máximo 100 caracteres")
     private String especializacao;
 
-    @Size(max = 255, message = "A senha deve ter no máximo 255 caracteres")
+    @NotBlank(message = "A senha é obrigatória")
+    @Size(min = 6, message = "A senha deve ter no mínimo 6 caracteres")
+    @Size(max = 72, message = "A senha deve ter no máximo 72 caracteres")
     private String senha;
 
-    @Size(max = 255, message = "A confirmação de senha deve ter no máximo 255 caracteres")
+    @NotBlank(message = "A confirmação de senha é obrigatória")
+    @Size(max = 72, message = "A confirmação de senha deve ter no máximo 72 caracteres")
     private String confirmarSenha;
 
     @NotNull(message = "O endereço é obrigatório")

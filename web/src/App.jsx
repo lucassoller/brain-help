@@ -3,6 +3,7 @@ import {Route, BrowserRouter, Routes} from 'react-router-dom';
 
 import TelaInicial from './pages/telaInicial/TelaInicial.jsx';
 import Login from "./pages/login/Login.jsx";
+import Cadastro from "./pages/cadastro/Cadastro.jsx";
 
 function App() {
     return (
@@ -11,6 +12,7 @@ function App() {
 
                 <Route path="/" element={<TelaInicial />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="/cadastro" element={<Cadastro />} />
 
             </Routes>
 

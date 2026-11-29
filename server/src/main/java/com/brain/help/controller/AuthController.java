@@ -2,12 +2,16 @@ package com.brain.help.controller;
 
 import com.brain.help.dto.login.LoginRequestDTO;
 import com.brain.help.dto.login.LoginResponseDTO;
+import com.brain.help.dto.medico.MedicoDTO;
+import com.brain.help.dto.medico.MedicoResponseDTO;
 import com.brain.help.dto.senha.RecuperarSenhaDTO;
 import com.brain.help.dto.senha.RedefinirSenhaDTO;
 import com.brain.help.service.LoginService;
+import com.brain.help.service.MedicoService;
 import com.brain.help.service.RecuperacaoSenhaService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,10 +27,16 @@ public class AuthController {
 
 	private final LoginService loginService;
 	private final RecuperacaoSenhaService recuperacaoSenhaService;
+	private final MedicoService medicoService;
 
 	@PostMapping("/login/medico")
 	public ResponseEntity<LoginResponseDTO> loginMedico(@Valid @RequestBody LoginRequestDTO dto) {
 		return ResponseEntity.ok(loginService.loginMedico(dto));
+	}
+
+	@PostMapping("/cadastrar/medico")
+	public ResponseEntity<MedicoResponseDTO> cadastrar(@Valid @RequestBody MedicoDTO dto) throws Exception {
+		return ResponseEntity.status(HttpStatus.CREATED).body(medicoService.criar(dto));
 	}
 
 	@PostMapping("/login/dependente")
