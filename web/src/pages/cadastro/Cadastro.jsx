@@ -88,9 +88,17 @@ function Cadastro() {
         reader.onload = () => {
             const result = reader.result;
             setFotoPreview(result);
-            setFotoBase64(result.split(",")[1]);
+            setFotoBase64(result);
         };
         reader.readAsDataURL(file);
+    }
+
+    function handleRemoverFoto() {
+        setFotoPreview("");
+        setFotoBase64(null);
+        if (fileInputRef.current) {
+            fileInputRef.current.value = "";
+        }
     }
 
     function setErroCampo(campo, msg) {
@@ -175,7 +183,7 @@ function Cadastro() {
             });
 
             realizarLogin(loginResponse.data, loginResponse.data.token);
-            navigate("/home/meus-pacientes");
+            navigate("/home/meus-dependentes");
         } catch (error) {
             const data = error.response?.data;
 
@@ -196,7 +204,7 @@ function Cadastro() {
             <div className="info-navbar">
                 <div className="info-logo" onClick={() => navigate("/")}></div>
                 <div className="info-center">
-                    <div className="info-titulo">Informações Pessoais</div>
+                    <div className="info-titulo">Informações pessoais</div>
                 </div>
                 <div></div>
             </div>
@@ -213,13 +221,12 @@ function Cadastro() {
 
                 <form className="info-form" onSubmit={handleSubmit(cadastrar)}>
                     <div className="info-left">
-                        <div className="info-foto">
+                        <div className={`info-foto ${fotoPreview ? "com-foto" : ""}`}>
                             {fotoPreview && (
                                 <img
                                     src={fotoPreview}
                                     id="info-imagem"
                                     alt="Foto de perfil"
-                                    style={{ background: "none" }}
                                 />
                             )}
                         </div>
@@ -230,8 +237,19 @@ function Cadastro() {
                                 className="btn-upload"
                                 onClick={() => fileInputRef.current?.click()}
                             >
-                                Enviar foto
+                                {fotoPreview ? "Trocar foto" : "Enviar foto"}
                             </button>
+
+                            {fotoPreview && (
+                                <button
+                                    type="button"
+                                    className="btn-remover-foto"
+                                    onClick={handleRemoverFoto}
+                                >
+                                    Remover foto
+                                </button>
+                            )}
+
                             <input
                                 ref={fileInputRef}
                                 type="file"

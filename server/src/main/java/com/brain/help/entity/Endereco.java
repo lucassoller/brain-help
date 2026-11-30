@@ -33,9 +33,8 @@ public class Endereco {
 	
 	@Column(length = 9)
 	private String cep;
-	
-	@Lob
-	@Column(length = 2000)
+
+	@Column(columnDefinition = "TEXT")
 	private String foto;
 	
 	@Column(length = 100)

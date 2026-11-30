@@ -1,7 +1,7 @@
 import React from 'react';
 import {Route, BrowserRouter, Routes} from 'react-router-dom';
 
-import TelaInicial from './pages/telaInicial/TelaInicial.jsx';
+import TelaInicial from './pages/tela-inicial/TelaInicial.jsx';
 import Login from "./pages/login/Login.jsx";
 import Cadastro from "./pages/cadastro/Cadastro.jsx";
 import Home from "./pages/home/Home.jsx";

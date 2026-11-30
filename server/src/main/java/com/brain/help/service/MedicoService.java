@@ -1,6 +1,7 @@
 package com.brain.help.service;
 
 import com.brain.help.dto.medico.MedicoDTO;
+import com.brain.help.dto.medico.MedicoEdicaoDTO;
 import com.brain.help.dto.medico.MedicoResponseDTO;
 import com.brain.help.dto.senha.MudancaSenhaDTO;
 import com.brain.help.entity.Medico;
@@ -10,7 +11,6 @@ import com.brain.help.exception.NotFoundException;
 import com.brain.help.mapper.EnderecoMapper;
 import com.brain.help.repository.MedicoRepository;
 import com.brain.help.security.UsuarioLogadoService;
-import com.brain.help.utils.ImageFileWriter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -29,13 +29,13 @@ public class MedicoService {
 	private final PasswordEncoder passwordEncoder;
 
 	@Transactional
-	public MedicoResponseDTO criar(MedicoDTO dto) throws Exception {
+	public MedicoResponseDTO criar(MedicoDTO dto) {
 		if (dto.getSenha() == null || dto.getSenha().isBlank()) {
 			throw new BusinessException("A senha é obrigatória no cadastro");
 		}
 
-		validarSenhas(dto);
-		validarDuplicidadeCreate(dto);
+		validarSenhasCadastro(dto);
+		validarDuplicidadeEmail(dto.getEmail());
 
 		Medico entity = toEntity(dto);
 		Medico salvo = medicoRepository.save(entity);
@@ -71,13 +71,13 @@ public class MedicoService {
 	}
 
 	@Transactional
-	public MedicoResponseDTO atualizarPerfilLogado(MedicoDTO dto) throws Exception {
+	public MedicoResponseDTO atualizarPerfilLogado(MedicoEdicaoDTO dto) {
 		Medico entity = usuarioLogadoService.getMedicoLogado();
 		return executarAtualizacao(entity, dto);
 	}
 
 	@Transactional
-	public MedicoResponseDTO atualizar(Long id, MedicoDTO dto) throws Exception {
+	public MedicoResponseDTO atualizar(Long id, MedicoEdicaoDTO dto) {
 		Medico medicoLogado = usuarioLogadoService.getMedicoLogado();
 		if (!Objects.equals(medicoLogado.getId(), id)) {
 			throw new BusinessException("Você não tem permissão para alterar o perfil de outro médico");
@@ -106,21 +106,26 @@ public class MedicoService {
 		medicoRepository.delete(medicoLogado);
 	}
 
-	private MedicoResponseDTO executarAtualizacao(Medico entity, MedicoDTO dto) throws Exception {
-		validarDuplicidadeUpdate(dto, entity.getId());
+	private MedicoResponseDTO executarAtualizacao(Medico entity, MedicoEdicaoDTO dto) {
+		if (dto.getEmail() != null && !dto.getEmail().isBlank()
+				&& !Objects.equals(dto.getEmail(), entity.getEmail())) {
+			validarDuplicidadeEmailEdicao(dto.getEmail(), entity.getId());
+			entity.setEmail(dto.getEmail());
+		}
 
 		entity.setNome(dto.getNome());
 		entity.setSobrenome(dto.getSobrenome());
-		entity.setEmail(dto.getEmail());
 		entity.setTelefone(dto.getTelefone());
 		entity.setEspecializacao(dto.getEspecializacao());
 
 		if (dto.getEnderecoConsultorio() != null) {
-			entity.setEnderecoConsultorio(enderecoMapper.toConsultorioEntity(dto.getEnderecoConsultorio()));
+			entity.setEnderecoConsultorio(
+					enderecoMapper.toConsultorioEntity(dto.getEnderecoConsultorio())
+			);
 		}
 
-		if (dto.getFoto() != null && !dto.getFoto().isBlank()) {
-			entity.setFoto(ImageFileWriter.saveImageToFolder(entity.getFoto(), dto.getFoto()));
+		if (dto.getFoto() != null) {
+			entity.setFoto(dto.getFoto().isBlank() ? null : dto.getFoto());
 		}
 
 		Medico atualizado = medicoRepository.save(entity);
@@ -128,20 +133,20 @@ public class MedicoService {
 	}
 
 	private MedicoResponseDTO executarAtualizacaoSenha(Medico entity, MudancaSenhaDTO dto) {
-		validarSenhas(dto, entity.getSenha());
+		validarMudancaSenha(dto, entity.getSenha());
 
 		entity.setSenha(passwordEncoder.encode(dto.getNovaSenha()));
 		Medico atualizado = medicoRepository.save(entity);
 		return toDTO(atualizado);
 	}
 
-	private void validarSenhas(MedicoDTO dto) {
+	private void validarSenhasCadastro(MedicoDTO dto) {
 		if (!Objects.equals(dto.getSenha(), dto.getConfirmarSenha())) {
 			throw new BusinessException("As senhas não coincidem");
 		}
 	}
 
-	private void validarSenhas(MudancaSenhaDTO dto, String senhaHash) {
+	private void validarMudancaSenha(MudancaSenhaDTO dto, String senhaHash) {
 		if (!passwordEncoder.matches(dto.getSenhaAtual(), senhaHash)) {
 			throw new BusinessException("Senha atual inválida");
 		}
@@ -155,14 +160,14 @@ public class MedicoService {
 		}
 	}
 
-	private void validarDuplicidadeCreate(MedicoDTO dto) {
-		if (medicoRepository.existsByEmail(dto.getEmail())) {
+	private void validarDuplicidadeEmail(String email) {
+		if (medicoRepository.existsByEmail(email)) {
 			throw new ConflictException("Email já cadastrado");
 		}
 	}
 
-	private void validarDuplicidadeUpdate(MedicoDTO dto, Long id) {
-		if (medicoRepository.existsByEmailAndIdNot(dto.getEmail(), id)) {
+	private void validarDuplicidadeEmailEdicao(String email, Long id) {
+		if (medicoRepository.existsByEmailAndIdNot(email, id)) {
 			throw new ConflictException("Email já cadastrado");
 		}
 	}
@@ -172,7 +177,7 @@ public class MedicoService {
 				.orElseThrow(() -> new NotFoundException("Médico não encontrado"));
 	}
 
-	private Medico toEntity(MedicoDTO dto) throws Exception {
+	private Medico toEntity(MedicoDTO dto) {
 		Medico entity = new Medico();
 
 		entity.setNome(dto.getNome());
@@ -184,8 +189,8 @@ public class MedicoService {
 		entity.setEnderecoConsultorio(enderecoMapper.toConsultorioEntity(dto.getEnderecoConsultorio()));
 		entity.setGoogle(false);
 
-		if (dto.getFoto() != null && !dto.getFoto().isBlank()) {
-			entity.setFoto(ImageFileWriter.saveImageToFolder(null, dto.getFoto()));
+		if (dto.getFoto() != null) {
+			entity.setFoto(dto.getFoto().isBlank() ? null : dto.getFoto());
 		}
 
 		return entity;

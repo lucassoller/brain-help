@@ -24,9 +24,8 @@ public class Fotografia {
 	
 	@Column(nullable = false, length = 2000)
 	private String lembrancas;
-	
-	@Lob
-	@Column(nullable = false, length = 2000)
+
+	@Column(columnDefinition = "TEXT")
 	private String foto;
 
 	@ManyToOne(fetch = FetchType.LAZY)

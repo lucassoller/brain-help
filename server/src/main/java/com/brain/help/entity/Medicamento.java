@@ -50,9 +50,8 @@ public class Medicamento {
 	@Enumerated(EnumType.STRING)
 	@Column(length = 30)
 	private Frequencia frequencia;
-	
-	@Lob
-	@Column(length = 2000)
+
+	@Column(columnDefinition = "TEXT")
 	private String foto;
 
 	@ManyToOne(fetch = FetchType.LAZY)

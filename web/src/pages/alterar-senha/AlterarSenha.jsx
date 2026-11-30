@@ -1,7 +1,7 @@
 import React from 'react'
 import './AlterarSenha.css'
-import MedicoService from '../Services/MedicoService.js'
-import LoginService from '../Services/LoginService.js'
+import MedicoService from '../../Services/MedicoService.js'
+import LoginService from '../../Services/LoginService.js'
 
 const SELECTED_CONTENTS = {
     LOGIN: 'LOGIN',

@@ -122,6 +122,15 @@
     align-items: center;
 }
 
+.info-foto:hover {
+    border-color: #cbd5e1;
+}
+
+.info-foto.com-foto {
+    background-image: none;
+    background-color: #ffffff;
+}
+
 #info-imagem {
     width: 100%;
     height: 100%;
@@ -151,6 +160,28 @@
 }
 
 .btn-upload:active {
+    transform: scale(0.98);
+}
+
+.btn-remover-foto {
+    width: 100%;
+    height: 38px;
+    margin-top: 8px;
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1.5px solid #fecaca;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-remover-foto:hover {
+    background: #fee2e2;
+}
+
+.btn-remover-foto:active {
     transform: scale(0.98);
 }
 

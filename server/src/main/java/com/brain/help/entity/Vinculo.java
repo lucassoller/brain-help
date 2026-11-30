@@ -46,7 +46,7 @@ public class Vinculo {
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "dependente_id", nullable = false)
 	private Dependente dependente;
-	
-	@Lob
+
+	@Column(columnDefinition = "TEXT")
 	private String foto;
 }

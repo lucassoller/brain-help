@@ -126,13 +126,17 @@
 }
 
 .dependente-modal-footer .btn-acao {
-    padding: 0.55rem 1rem;
-    border-radius: 8px;
-    font-size: 0.88rem;
+    padding: 0.6rem 1.15rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
-    border: 1px solid transparent;
-    transition: all 0.15s ease;
+    border: 1.5px solid transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+.dependente-modal-footer .btn-acao:active:not(:disabled) {
+    transform: scale(0.98);
 }
 
 .dependente-modal-footer .btn-acao-perigo {
@@ -146,12 +150,14 @@
 }
 
 .dependente-modal-footer .btn-acao-primario {
-    background-color: #2563eb;
+    background-color: #38B6FF;
+    border-color: #38B6FF;
     color: #ffffff;
 }
 
 .dependente-modal-footer .btn-acao-primario:hover:not(:disabled) {
-    background-color: #1d4ed8;
+    background-color: #249ee6;
+    border-color: #249ee6;
 }
 
 .dependente-modal-footer .btn-acao:disabled {

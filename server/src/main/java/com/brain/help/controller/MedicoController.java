@@ -2,6 +2,7 @@ package com.brain.help.controller;
 
 import com.brain.help.dto.dependente.DependenteResponseDTO;
 import com.brain.help.dto.medico.MedicoDTO;
+import com.brain.help.dto.medico.MedicoEdicaoDTO;
 import com.brain.help.dto.medico.MedicoResponseDTO;
 import com.brain.help.dto.senha.MudancaSenhaDTO;
 import com.brain.help.service.DependenteService;
@@ -42,13 +43,13 @@ public class MedicoController {
 		return ResponseEntity.ok(medicoService.buscarPerfilLogado());
 	}
 
-	@PutMapping("/editar")
-	public ResponseEntity<MedicoResponseDTO> editar(@Valid @RequestBody MedicoDTO dto) throws Exception {
+	@PutMapping("/editar/logado")
+	public ResponseEntity<MedicoResponseDTO> editar(@Valid @RequestBody MedicoEdicaoDTO dto) throws Exception {
 		return ResponseEntity.ok(medicoService.atualizarPerfilLogado(dto));
 	}
 
 	@PutMapping("/editar/{id}")
-	public ResponseEntity<MedicoResponseDTO> editarPorId(@Valid @RequestBody MedicoDTO dto,
+	public ResponseEntity<MedicoResponseDTO> editarPorId(@Valid @RequestBody MedicoEdicaoDTO dto,
 														 @PathVariable Long id) throws Exception {
 		return ResponseEntity.ok(medicoService.atualizar(id, dto));
 	}
