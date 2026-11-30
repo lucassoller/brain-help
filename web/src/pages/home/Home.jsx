@@ -5,6 +5,7 @@ import Dependentes from "../dependente/Dependentes.jsx";
 
 import "./Home.css";
 import MeuPerfil from "../meu-perfil/MeuPerfil.jsx";
+import AlterarSenha from "../alterar-senha/AlterarSenha.jsx";
 
 function Home() {
     const navigate = useNavigate();
@@ -110,15 +111,11 @@ function Home() {
         }
 
         if (rotaAtual === "meu-perfil") {
-            return (<MeuPerfil />);
+            return <MeuPerfil />
         }
 
         if (rotaAtual === "alterar-senha") {
-            return (
-                <div className="home-subpage">
-
-                </div>
-            );
+            return <AlterarSenha />
         }
 
         return (

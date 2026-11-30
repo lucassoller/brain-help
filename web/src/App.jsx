@@ -17,20 +17,24 @@ function App() {
 
                 <Route path="/home/meus-dependentes" element={<Home />} />
                 <Route path="/home/vincular-dependentes" element={<Home />} />
-
                 <Route path="/home/meu-perfil" element={<Home />} />
+                
                 <Route path="/home/alterar-senha" element={<Home />} />
-                <Route path="/home/dependente/:email" element={<Home />} />
-
             </Routes>
-
         </BrowserRouter>
     );
 }
 
 export default App;
 
-/*            <Route path="/404" element={<NotFound />} />
+/*
+
+<Route path="/email" element={<Email />} />
+                <Route path="/recuperarSenha/:url" element={<RecuperarSenha />} />
+                <Route path="/esquecer" element={<EsquecerSenha />} />
+                 <Route path="/404" element={<NotFound />} />
+
+
             <Route path="/cadastro-inicial" element={<CadastroInicial />} />
             <Route path="/cadastro" element={<Cadastro />} />
             <Route path="/meu-perfil" element={<MeuPerfil />} />
