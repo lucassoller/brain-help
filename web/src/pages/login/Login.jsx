@@ -30,7 +30,7 @@ function Login() {
             });
 
             realizarLogin(response.data, response.data.token);
-            navigate("/home/meus-pacientes");
+            navigate("/home/meus-dependentes");
         } catch (error) {
             const mensagem = error.response?.data?.message;
             const erroEmail = error.response?.data?.errors?.email;

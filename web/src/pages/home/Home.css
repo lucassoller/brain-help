@@ -197,13 +197,12 @@
     opacity: 0.8;
 }
 
-.home-pacientes {
+.home-dependentes {
     display: flex;
     flex-direction: column;
     gap: 14px;
 }
 
-/* Backdrop & Drawers Laterais */
 .sidenav-backdrop {
     position: fixed;
     inset: 0;

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
-import Paciente from "../paciente/Paciente.jsx";
+import Dependentes from "../dependente/Dependentes.jsx";
 
 import "./Home.css";
 
@@ -17,7 +17,7 @@ function Home() {
     const [menuDireitoAberto, setMenuDireitoAberto] = useState(false);
 
     const segmentos = location.pathname.split("/").filter(Boolean);
-    const rotaAtual = segmentos[segmentos.length - 1] || "meus-pacientes";
+    const rotaAtual = segmentos[segmentos.length - 1] || "meus-dependentes";
 
     function navegarPara(caminho) {
         setMenuEsquerdoAberto(false);
@@ -51,21 +51,21 @@ function Home() {
 
     function renderTitulo() {
         switch (rotaAtual) {
-            case "meus-pacientes":
-                return "Meus Pacientes";
-            case "vincular-pacientes":
-                return "Vincular Pacientes";
+            case "meus-dependentes":
+                return "Dependentes vinculados";
+            case "vincular-dependentes":
+                return "Vincular dependentes";
             case "meu-perfil":
-                return "Meu Perfil";
+                return "Meu perfil";
             case "alterar-senha":
-                return "Alterar Senha";
+                return "Alterar senha";
             default:
-                return "Informações do Paciente";
+                return "Informações do dependente";
         }
     }
 
     function renderConteudo() {
-        if (rotaAtual === "meus-pacientes" || rotaAtual === "vincular-pacientes") {
+        if (rotaAtual === "meus-dependentes" || rotaAtual === "vincular-dependentes") {
             return (
                 <div className="home-content">
                     <div className="home-users">
@@ -73,7 +73,7 @@ function Home() {
                             <input
                                 type="text"
                                 className="home-form"
-                                placeholder="Buscar pacientes por nome..."
+                                placeholder="Buscar dependentes por nome..."
                                 name="nome"
                                 value={buscaInput}
                                 onChange={(e) => setBuscaInput(e.target.value)}
@@ -100,8 +100,8 @@ function Home() {
                             </button>
                         </div>
 
-                        <div className="home-pacientes">
-                            <Paciente tipoPaciente={rotaAtual} nome={termoPesquisa} />
+                        <div className="home-dependentes">
+                            <Dependentes tipoDependente={rotaAtual} nome={termoPesquisa} />
                         </div>
                     </div>
                 </div>
@@ -145,7 +145,7 @@ function Home() {
 
                 <div
                     className="home-center"
-                    onClick={() => navegarPara("/home/meus-pacientes")}
+                    onClick={() => navegarPara("/home/meus-dependentes")}
                 >
                     <div className="home-logo" />
                     <div className="home-titulo">
@@ -190,16 +190,16 @@ function Home() {
 
                 <nav className="sidenav-links">
                     <div
-                        className={`nav-item ${rotaAtual === "meus-pacientes" ? "active" : ""}`}
-                        onClick={() => navegarPara("/home/meus-pacientes")}
+                        className={`nav-item ${rotaAtual === "meus-dependentes" ? "active" : ""}`}
+                        onClick={() => navegarPara("/home/meus-dependentes")}
                     >
-                        Página Inicial
+                        Página inicial
                     </div>
                     <div
-                        className={`nav-item ${rotaAtual === "vincular-pacientes" ? "active" : ""}`}
-                        onClick={() => navegarPara("/home/vincular-pacientes")}
+                        className={`nav-item ${rotaAtual === "vincular-dependentes" ? "active" : ""}`}
+                        onClick={() => navegarPara("/home/vincular-dependentes")}
                     >
-                        Vincular Pacientes
+                        Vincular dependentes
                     </div>
                 </nav>
             </aside>

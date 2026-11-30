@@ -15,12 +15,12 @@ function App() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/cadastro" element={<Cadastro />} />
 
-                <Route path="/home/meus-pacientes" element={<Home />} />
-                <Route path="/home/vincular-pacientes" element={<Home />} />
+                <Route path="/home/meus-dependentes" element={<Home />} />
+                <Route path="/home/vincular-dependentes" element={<Home />} />
 
                 <Route path="/home/meu-perfil" element={<Home />} />
                 <Route path="/home/alterar-senha" element={<Home />} />
-                <Route path="/home/paciente/:email" element={<Home />} />
+                <Route path="/home/dependente/:email" element={<Home />} />
 
             </Routes>
 
