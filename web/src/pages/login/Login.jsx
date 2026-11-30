@@ -66,7 +66,6 @@ function Login() {
                         placeholder="Email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        required
                     />
 
                     <div className="login-form-senha">
@@ -77,7 +76,6 @@ function Login() {
                             placeholder="Senha"
                             value={senha}
                             onChange={(e) => setSenha(e.target.value)}
-                            required
                         />
                         <span
                             className="eye"
