@@ -58,7 +58,7 @@ function Dependentes({ tipoDependente, nome }) {
     async function handleVincular(dependente) {
         try {
             setProcessandoVinculo(dependente.id);
-            await api.post(`/medicos/vincular-dependente/${dependente.id}`);
+            await api.patch(`/medicos/vincular/${dependente.id}`);
 
             setTipoMensagem("sucesso");
             setMensagem(
@@ -78,7 +78,7 @@ function Dependentes({ tipoDependente, nome }) {
     async function handleDesvincular(dependente) {
         try {
             setProcessandoVinculo(dependente.id);
-            await api.delete(`/medicos/desvincular-dependente/${dependente.id}`);
+            await api.patch(`/medicos/desvincular/${dependente.id}`);
 
             setTipoMensagem("sucesso");
             setMensagem(

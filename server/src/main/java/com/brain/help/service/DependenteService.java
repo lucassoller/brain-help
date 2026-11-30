@@ -107,6 +107,21 @@ public class DependenteService {
         dependenteRepository.save(dependente);
     }
 
+    @Transactional
+    public void desvincularAoMedicoLogado(Long dependenteId) {
+        Medico medicoLogado = usuarioLogadoService.getMedicoLogado();
+        Dependente dependente = buscarDependentePorId(dependenteId);
+
+        if (dependente.getMedico() != null) {
+            if (!Objects.equals(dependente.getMedico().getId(), medicoLogado.getId())) {
+                throw new ConflictException("Este dependente está vinculado a outro médico");
+            }
+        }
+
+        dependente.setMedico(null);
+        dependenteRepository.save(dependente);
+    }
+
     @Transactional(readOnly = true)
     public MedicoResponseDTO buscarMeuMedico() {
         Dependente dependenteLogado = usuarioLogadoService.getDependenteLogado();

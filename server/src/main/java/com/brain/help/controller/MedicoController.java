@@ -64,6 +64,13 @@ public class MedicoController {
 		return ResponseEntity.noContent().build();
 	}
 
+	@PatchMapping("/desvincular/{dependenteId}")
+	public ResponseEntity<Void> desvincularDependente(@PathVariable Long dependenteId) {
+		dependenteService.desvincularAoMedicoLogado(dependenteId);
+		return ResponseEntity.noContent().build();
+	}
+
+
 	@GetMapping("/dependentes/disponiveis")
 	public ResponseEntity<List<DependenteResponseDTO>> buscarDisponiveis() {
 		return ResponseEntity.ok(dependenteService.buscarDisponiveis());
