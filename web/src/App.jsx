@@ -5,7 +5,8 @@ import TelaInicial from './pages/tela-inicial/TelaInicial.jsx';
 import Login from "./pages/login/Login.jsx";
 import Cadastro from "./pages/cadastro/Cadastro.jsx";
 import Home from "./pages/home/Home.jsx";
-import RecuperarSenha from "./pages/recuperar-senha/RecuperarSenha.jsx";
+import RecuperarSenha from "./pages/senha/RecuperarSenha.jsx";
+import RedefinirSenha from "./pages/senha/RedefinirSenha.jsx";
 
 function App() {
     return (
@@ -23,6 +24,7 @@ function App() {
                 <Route path="/home/dependente/:id" element={<Home />} />
 
                 <Route path="/recuperar-senha" element={<RecuperarSenha />} />
+                <Route path="/redefinir-senha" element={<RedefinirSenha />} />
             </Routes>
         </BrowserRouter>
     );
