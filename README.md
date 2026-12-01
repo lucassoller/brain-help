@@ -1,0 +1,117 @@
+# Brain Help
+
+Plataforma multiplataforma voltada para o apoio diário de pessoas diagnosticadas com a doença de Alzheimer e acompanhamento clínico por profissionais de saúde.
+
+O **Brain Help** tem como objetivo auxiliar na redução e retardamento do comprometimento cognitivo por meio de atividades interativas e um chatbot de apoio à memória, enquanto permite aos médicos acompanhar a evolução clínica, gerenciar vínculos e consultar relatórios de desempenho dos pacientes.
+
+## Arquitetura
+
+```
+Frontend Web (React)   ←→   Backend (Spring Boot API)   ←→   PostgreSQL
+                              ↑
+App Mobile (Android Nativo) ──┘
+```
+
+## Tecnologias utilizadas
+
+### Frontend (Portal Médico)
+- JavaScript
+- React (Vite)
+- React Router
+- React Hook Form
+- Axios
+
+### Mobile (Aplicativo do Paciente)
+- Java / Android Nativo
+- Chatbot integrado
+
+### Backend
+- Java 17+
+- Spring Boot
+- Spring Security
+- Spring Data JPA / Hibernate
+- JWT (jjwt)
+- Bean Validation
+- OpenAPI / Swagger
+
+### Database
+- PostgreSQL
+
+## Funcionalidades
+
+- Autenticação de médicos e pacientes com controle de acesso via JWT
+- Gerenciamento de perfil médico (edição de dados cadastrais, foto de perfil e alteração de senha)
+- Vínculo e desvínculo entre médicos e pacientes (dependentes)
+- Visualização detalhada de informações cadastrais e clínicas do paciente (estágio da doença, data do diagnóstico, endereço principal)
+- Consulta de relatórios de atividades cognitivas realizadas por período
+- Consulta do histórico de conversas do paciente com o chatbot por período
+- Aplicativo mobile com atividades interativas e chatbot para auxílio de memória e suporte diário
+
+## Como executar o projeto
+
+### 1. Clonar o repositório
+```bash
+git clone https://github.com/lucassoller/brain-help.git
+```
+
+### 2. Backend
+
+```bash
+cd backend
+./mvnw spring-boot:run
+```
+
+Configurar `application.properties`:
+
+```properties
+server.port=8080
+spring.datasource.url=jdbc:postgresql://localhost:5432/seu_banco
+spring.datasource.username=seu_user
+spring.datasource.password=sua_senha
+frontend.url=http://localhost:5173
+jwt.secret=(texto-chave responsável pela assinatura dos tokens JWT)
+```
+
+### 3. Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Configurar `.env`:
+
+```env
+VITE_API_URL=http://localhost:8080
+```
+
+### 4. Docker Compose
+
+O projeto possui configuração com Docker Compose para facilitar a execução do ambiente, incluindo backend, frontend e banco de dados PostgreSQL.
+
+Com o Docker instalado, execute na raiz do projeto:
+
+```bash
+docker compose up --build
+```
+
+### 5. Database
+
+É necessário ter o banco de dados PostgreSQL instalado e configurado localmente (caso não utilize o Docker Compose).
+
+---
+
+## Deploy
+
+- Frontend → Vercel
+- Backend → Railway
+- Banco → PostgreSQL (Railway)
+
+Atenção: em produção, ajustar a URL da API no frontend através da variável `VITE_API_URL` e configurar as variáveis de ambiente no Railway para o backend.
+
+## Autor
+
+**Lucas Soller**
+
+Projeto originalmente idealizado e premiado durante o Curso Técnico em Informática no IFSul (Câmpus Sapucaia do Sul) e posteriormente modernizado e reestruturado com arquitetura full-stack em Java 17, Spring Boot e React.
