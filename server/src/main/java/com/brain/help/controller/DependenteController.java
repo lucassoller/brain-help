@@ -45,10 +45,24 @@ public class DependenteController {
 		return ResponseEntity.ok(dependenteService.buscarVinculadoPorId(id));
 	}
 
+	@GetMapping("/buscar/disponiveis/todos")
+	public ResponseEntity<List<DependenteResponseDTO>> buscarDisponiveis() {
+		return ResponseEntity.ok(dependenteService.buscarDisponiveis());
+	}
 
-	@GetMapping("/meu-medico")
-	public ResponseEntity<MedicoResponseDTO> buscarMeuMedico() {
-		return ResponseEntity.ok(dependenteService.buscarMeuMedico());
+	@GetMapping("/buscar/disponiveis")
+	public ResponseEntity<List<DependenteResponseDTO>> buscarDisponiveisPorNomeOuEmail(@RequestParam String termo) {
+		return ResponseEntity.ok(dependenteService.buscarDisponiveisPorNomeOuEmail(termo));
+	}
+
+	@GetMapping("/buscar/vinculados/todos")
+	public ResponseEntity<List<DependenteResponseDTO>> buscarVinculados() {
+		return ResponseEntity.ok(dependenteService.buscarVinculados());
+	}
+
+	@GetMapping("/buscar/vinculados")
+	public ResponseEntity<List<DependenteResponseDTO>> buscarVinculadosPorNomeOuEmail(@RequestParam String termo) {
+		return ResponseEntity.ok(dependenteService.buscarVinculadosPorNomeOuEmail(termo));
 	}
 	
 	@PutMapping("/editar")

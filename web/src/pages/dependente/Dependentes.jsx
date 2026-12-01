@@ -24,17 +24,17 @@ function Dependentes({ tipoDependente, nome }) {
 
             if (tipoDependente === "meus-dependentes") {
                 if (!nome || !nome.trim()) {
-                    response = await api.get("/medicos/dependentes/vinculados");
+                    response = await api.get("/dependentes/buscar/vinculados/todos");
                 } else {
-                    response = await api.get("/medicos/dependentes/vinculados/buscar", {
+                    response = await api.get("/dependentes/buscar/vinculados", {
                         params: { termo: nome.trim() },
                     });
                 }
             } else if (tipoDependente === "vincular-dependentes") {
                 if (!nome || !nome.trim()) {
-                    response = await api.get("/medicos/dependentes/disponiveis");
+                    response = await api.get("/dependentes/buscar/disponiveis/todos");
                 } else {
-                    response = await api.get("/medicos/dependentes/disponiveis/buscar", {
+                    response = await api.get("/dependentes/buscar/disponiveis", {
                         params: { termo: nome.trim() },
                     });
                 }

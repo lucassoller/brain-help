@@ -71,24 +71,9 @@ public class MedicoController {
 		return ResponseEntity.noContent().build();
 	}
 
-	@GetMapping("/dependentes/disponiveis")
-	public ResponseEntity<List<DependenteResponseDTO>> buscarDisponiveis() {
-		return ResponseEntity.ok(dependenteService.buscarDisponiveis());
-	}
-
-	@GetMapping("/dependentes/disponiveis/buscar")
-	public ResponseEntity<List<DependenteResponseDTO>> buscarDisponiveisPorNomeOuEmail(@RequestParam String termo) {
-		return ResponseEntity.ok(dependenteService.buscarDisponiveisPorNomeOuEmail(termo));
-	}
-	
-	@GetMapping("/dependentes/vinculados")
-	public ResponseEntity<List<DependenteResponseDTO>> buscarVinculados() {
-		return ResponseEntity.ok(dependenteService.buscarVinculados());
-	}
-
-	@GetMapping("/dependentes/vinculados/buscar")
-	public ResponseEntity<List<DependenteResponseDTO>> buscarVinculadosPorNomeOuEmail(@RequestParam String termo) {
-		return ResponseEntity.ok(dependenteService.buscarVinculadosPorNomeOuEmail(termo));
+	@GetMapping("/meu-medico")
+	public ResponseEntity<MedicoResponseDTO> buscarMeuMedico() {
+		return ResponseEntity.ok(dependenteService.buscarMeuMedico());
 	}
 
 	@DeleteMapping("/deletar")
