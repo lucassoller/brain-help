@@ -1,3 +1,5 @@
+
+
 export function formatarTelefone(telefone) {
     if (!telefone) return "-";
     const nums = telefone.replace(/\D/g, "");
@@ -38,4 +40,26 @@ export function calcularIdade(dataNascimento) {
     }
 
     return idade >= 0 ? `${idade} anos` : "-";
+}
+
+export function formatarSrcFoto(foto) {
+    if (!foto) return "";
+    if (foto.startsWith("http") || foto.startsWith("data:")) {
+        return foto;
+    }
+    return `data:image/jpeg;base64,${foto}`;
+}
+export function formatarEndereco(endereco) {
+    if (!endereco) return "Não informado";
+    if (typeof endereco === "string") return endereco;
+
+    const { logradouro, numero, bairro, cidade, estado } = endereco;
+    const partes = [
+        logradouro,
+        numero ? `${numero}` : null,
+        bairro,
+        cidade && estado ? `${cidade} - ${estado}` : cidade || estado,
+    ].filter(Boolean);
+
+    return partes.length > 0 ? partes.join(", ") : "Não informado";
 }

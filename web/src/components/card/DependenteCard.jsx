@@ -70,7 +70,7 @@ function DependenteCard({
                         <button
                             type="button"
                             className="btn-acao btn-acao-primario"
-                            onClick={() => onVerHistorico(dependente.email)}
+                            onClick={() => onVerHistorico(dependente.id)}
                         >
                             Histórico
                         </button>

@@ -61,6 +61,13 @@ public class DependenteService {
     }
 
     @Transactional(readOnly = true)
+    public DependenteResponseDTO buscarVinculadoPorId(Long id) {
+        Medico medicoLogado = usuarioLogadoService.getMedicoLogado();
+        Dependente entity = dependenteRepository.findByIdAndMedicoId(id, medicoLogado.getId());
+        return toDTO(entity);
+    }
+
+    @Transactional(readOnly = true)
     public DependenteResponseDTO buscarPorId(Long id) {
         Dependente entity = buscarDependentePorId(id);
         return toDTO(entity);

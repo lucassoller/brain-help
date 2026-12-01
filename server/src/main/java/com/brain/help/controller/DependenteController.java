@@ -34,11 +34,17 @@ public class DependenteController {
 	public ResponseEntity<DependenteResponseDTO> buscarPorEmail(@RequestParam String email){
 		return ResponseEntity.ok(dependenteService.buscarPorEmail(email));
 	}
-	
+
 	@GetMapping("/buscar/logado")
 	public ResponseEntity<DependenteResponseDTO> buscarLogado(){
 		return ResponseEntity.ok(dependenteService.buscarPerfilLogado());
 	}
+
+	@GetMapping("/buscar/vinculado/{id}")
+	public ResponseEntity<DependenteResponseDTO> buscarVinculadoPorId(@PathVariable Long id){
+		return ResponseEntity.ok(dependenteService.buscarVinculadoPorId(id));
+	}
+
 
 	@GetMapping("/meu-medico")
 	public ResponseEntity<MedicoResponseDTO> buscarMeuMedico() {

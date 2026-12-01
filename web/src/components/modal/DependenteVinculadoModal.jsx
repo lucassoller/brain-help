@@ -111,11 +111,10 @@ function DependenteVinculadoModal({
                         type="button"
                         className="btn-acao btn-acao-primario"
                         onClick={() => {
-                            const emailDependente = dependente.email;
                             onClose();
                             navigate(
                                 `/home/dependente/${encodeURIComponent(
-                                    emailDependente
+                                    dependente.id
                                 )}`
                             );
                         }}

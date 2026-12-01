@@ -18,8 +18,8 @@ function App() {
                 <Route path="/home/meus-dependentes" element={<Home />} />
                 <Route path="/home/vincular-dependentes" element={<Home />} />
                 <Route path="/home/meu-perfil" element={<Home />} />
-                
                 <Route path="/home/alterar-senha" element={<Home />} />
+                <Route path="/home/dependente/:id" element={<Home />} />
             </Routes>
         </BrowserRouter>
     );

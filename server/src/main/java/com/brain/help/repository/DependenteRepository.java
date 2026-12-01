@@ -16,6 +16,8 @@ public interface DependenteRepository extends JpaRepository<Dependente, Long>{
 
 	List<Dependente> findByMedicoIdOrderByNomeAsc(Long medicoId);
 
+	Dependente findByIdAndMedicoId(Long id, Long medicoId);
+
 	@Query("""
         SELECT d FROM Dependente d
         WHERE d.medico IS NULL
