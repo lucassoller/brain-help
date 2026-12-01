@@ -1,7 +1,7 @@
 import React from 'react'
 import './HistoricoPaciente.css'
 import DiagnosticadoService from '../Services/DiagnosticadoService.js'
-import Desempenho from './Desempenho.jsx'
+import Desempenho from '../desempenho/Desempenho.jsx'
 export default class HistoricoPaciente extends React.Component{
     constructor(){
         super()
