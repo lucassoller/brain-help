@@ -92,7 +92,7 @@ function Login() {
                     <div className="login-senha">
                         <div
                             className="login-link-senha"
-                            onClick={() => navigate("/esquecer")}
+                            onClick={() => navigate("/recuperar-senha")}
                         >
                             Esqueceu sua senha?
                         </div>

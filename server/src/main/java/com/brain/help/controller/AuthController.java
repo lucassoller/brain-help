@@ -45,13 +45,13 @@ public class AuthController {
 	}
 
 	@PostMapping("/recuperar-senha/medico")
-	public ResponseEntity<Void> recuperarSenhaMedico(@Valid @RequestBody RecuperarSenhaDTO dto) throws IOException {
+	public ResponseEntity<Void> recuperarSenhaMedico(@Valid @RequestBody RecuperarSenhaDTO dto){
 		recuperacaoSenhaService.solicitarRecuperacaoMedico(dto);
 		return ResponseEntity.noContent().build();
 	}
 
 	@PostMapping("/recuperar-senha/dependente")
-	public ResponseEntity<Void> recuperarSenhaDependente(@Valid @RequestBody RecuperarSenhaDTO dto) throws IOException {
+	public ResponseEntity<Void> recuperarSenhaDependente(@Valid @RequestBody RecuperarSenhaDTO dto){
 		recuperacaoSenhaService.solicitarRecuperacaoDependente(dto);
 		return ResponseEntity.noContent().build();
 	}

@@ -15,8 +15,6 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
@@ -35,7 +33,7 @@ public class RecuperacaoSenhaService {
     private String frontendUrl;
 
     @Transactional
-    public void solicitarRecuperacaoMedico(RecuperarSenhaDTO dto) throws IOException {
+    public void solicitarRecuperacaoMedico(RecuperarSenhaDTO dto){
         medicoRepository.findByEmail(dto.getEmail()).ifPresent(medico -> {
             RecuperacaoSenha recuperacao = criarRegistro(medico, null);
             enviarLink(medico.getEmail(), recuperacao.getToken());
@@ -43,7 +41,7 @@ public class RecuperacaoSenhaService {
     }
 
     @Transactional
-    public void solicitarRecuperacaoDependente(RecuperarSenhaDTO dto) throws IOException {
+    public void solicitarRecuperacaoDependente(RecuperarSenhaDTO dto){
         dependenteRepository.findByEmail(dto.getEmail()).ifPresent(dependente -> {
             RecuperacaoSenha recuperacao = criarRegistro(null, dependente);
             enviarLink(dependente.getEmail(), recuperacao.getToken());
@@ -101,9 +99,9 @@ public class RecuperacaoSenhaService {
 
     private void enviarLink(String email, String token) {
         try {
-            String link = frontendUrl + "/redefinir-senha?token=" + token;
+            String link = "http://localhost:5173/redefinir-senha?token=" + token;
             emailService.enviarEmail(email, link);
-        } catch (IOException e) {
+        } catch (Exception e) {
             throw new BusinessException("Não foi possível enviar o e-mail de recuperação");
         }
     }

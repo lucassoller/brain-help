@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
 import Dependentes from "../dependente/Dependentes.jsx";
 
@@ -11,7 +11,6 @@ import InformacoesDependente from "../dependente/InformacoesDependente.jsx";
 function Home() {
     const navigate = useNavigate();
     const location = useLocation();
-    const { email } = useParams();
     const { logout } = useAuth();
 
     const [buscaInput, setBuscaInput] = useState("");

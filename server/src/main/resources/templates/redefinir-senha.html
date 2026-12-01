@@ -1,21 +1,101 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Redefinição de Senha - Brain Help</title>
 </head>
-<body style="font-family: Arial, sans-serif; background-color: #f4f6f8; padding: 20px;">
-<div style="max-width: 500px; margin: 0 auto; background: #ffffff; padding: 30px; border-radius: 8px;">
-    <h2 style="color: #2c3e50;">Redefinição de Senha</h2>
-    <p style="color: #555555;">Olá! Recebemos uma solicitação para redefinir a senha da sua conta no <strong>Brain Help</strong>.</p>
-    <p style="color: #555555;">Clique no botão abaixo para criar uma nova senha (o link expira em 30 minutos):</p>
-    <div style="text-align: center; margin: 30px 0;">
-        <a href="{{LINK_REDEFINICAO}}"
-           style="background-color: #3b82f6; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">
-            Redefinir minha senha
-        </a>
-    </div>
-    <p style="color: #888888; font-size: 12px;">Se você não solicitou essa alteração, ignore este e-mail.</p>
-</div>
+<body style="margin: 0; padding: 0; background-color: #B9E5FF; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #B9E5FF; padding: 32px 16px;">
+    <tr>
+        <td align="center">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width: 560px; background-color: #ffffff; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);">
+                <tr>
+                    <td align="center" style="background-color: #38B6FF; padding: 26px 24px;">
+                        <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td style="vertical-align: middle; padding-right: 14px;">
+                                    <table role="presentation" width="58" height="58" cellspacing="0" cellpadding="0" border="0" style="width: 58px; height: 58px; overflow: hidden; border-radius: 50%; background-color: #ffffff;">
+                                        <tr>
+                                            <td align="center" valign="middle" style="padding: 0;">
+                                                <img
+                                                        src="cid:logo-brain-help"
+                                                        alt="Brain Help"
+                                                        width="58"
+                                                        height="58"
+                                                        style="display: block; margin: 0 auto; border: 0;"
+                                                />
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td style="vertical-align: middle;">
+                                        <span style="font-size: 22px; font-weight: 700; color: #ffffff; letter-spacing: 0.3px;">
+                                            Brain Help
+                                        </span>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding: 34px 36px 28px; color: #1e293b;">
+                        <h1 style="margin: 0 0 14px; font-size: 22px; font-weight: 700; color: #1e293b;">
+                            Redefinição de senha da sua conta
+                        </h1>
+
+                        <p style="margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: #334155;">
+                            Olá! Recebemos uma solicitação para redefinir a senha de acesso ao <strong>Brain Help</strong> — plataforma de apoio diário e acompanhamento clínico de pacientes com doença de Alzheimer.
+                        </p>
+
+                        <p style="margin: 0 0 26px; font-size: 15px; line-height: 1.6; color: #334155;">
+                            Para cadastrar uma nova senha e recuperar o acesso à sua conta, clique no botão abaixo. Por segurança, este link é válido por <strong>30 minutos</strong>:
+                        </p>
+
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td align="center" style="padding: 4px 0 26px;">
+                                    <a
+                                            href="{{BH_LINK_REDEFINICAO}}"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            style="display: inline-block; background-color: #38B6FF; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 600; padding: 14px 34px; border-radius: 12px;"
+                                    >
+                                        Redefinir minha senha
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 22px;">
+                            <p style="margin: 0 0 6px; font-size: 13px; color: #64748b;">
+                                Se o botão acima não funcionar, copie e cole o link abaixo no seu navegador:
+                            </p>
+                            <p style="margin: 0; font-size: 13px; word-break: break-all;">
+                                <a href="{{BH_LINK_REDEFINICAO}}" target="_blank" rel="noopener noreferrer" style="color: #0284c7; text-decoration: underline;">
+                                    {{BH_LINK_REDEFINICAO}}
+                                </a>
+                            </p>
+                        </div>
+
+                        <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #64748b;">
+                            Se você não solicitou a redefinição de senha no Brain Help, pode ignorar este e-mail com segurança — sua senha atual permanecerá inalterada.
+                        </p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td align="center" style="background-color: #f8fafc; border-top: 1px solid #eef2f6; padding: 16px 24px;">
+                        <p style="margin: 0; font-size: 12px; color: #94a3b8;">
+                            Brain Help
+                        </p>
+                    </td>
+                </tr>
+
+            </table>
+        </td>
+    </tr>
+</table>
 </body>
 </html>
