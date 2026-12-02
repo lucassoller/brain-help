@@ -1,15 +1,15 @@
-import {formatarTelefone} from "../../utils/mascaras.js";
-import {DESEMPENHO_LABEL, ESTAGIO_LABEL} from "../../utils/utils.js";
+import { formatarTelefone } from "../../utils/mascaras.js";
+import { DESEMPENHO_LABEL, ESTAGIO_LABEL } from "../../utils/utils.js";
 import "./DependenteCard.css";
 
 function DependenteCard({
-                                 dependente,
-                                 tipoDependente,
-                                 processandoVinculo,
-                                 onVincular,
-                                 onSelecionar,
-                                 onVerHistorico,
-                             }) {
+                            dependente,
+                            tipoDependente,
+                            processandoVinculo,
+                            onVincular,
+                            onSolicitarDesvincular,
+                            onVerHistorico,
+                        }) {
     const fotoSrc = dependente.foto
         ? dependente.foto.startsWith("http") || dependente.foto.startsWith("data:")
             ? dependente.foto
@@ -76,10 +76,11 @@ function DependenteCard({
                         </button>
                         <button
                             type="button"
-                            className="btn-acao"
-                            onClick={() => onSelecionar(dependente)}
+                            className="btn-acao btn-acao-perigo"
+                            disabled={processandoVinculo === dependente.id}
+                            onClick={() => onSolicitarDesvincular(dependente)}
                         >
-                            Detalhes
+                            Desvincular
                         </button>
                     </>
                 ) : (

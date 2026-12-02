@@ -12,7 +12,7 @@ function Dependentes({ tipoDependente, nome }) {
     const [mensagem, setMensagem] = useState("");
     const [tipoMensagem, setTipoMensagem] = useState("erro"); // 'erro' | 'sucesso'
     const [carregando, setCarregando] = useState(false);
-    const [dependenteSelecionado, setDependenteSelecionado] = useState(null);
+    const [dependenteParaDesvincular, setDependenteParaDesvincular] = useState(null);
     const [processandoVinculo, setProcessandoVinculo] = useState(null);
 
     const carregarDependentes = useCallback(async () => {
@@ -85,7 +85,7 @@ function Dependentes({ tipoDependente, nome }) {
                 `Vínculo com ${dependente.nome} ${dependente.sobrenome} removido.`
             );
             setDependentes((prev) => prev.filter((p) => p.id !== dependente.id));
-            setDependenteSelecionado(null);
+            setDependenteParaDesvincular(null);
         } catch (error) {
             setTipoMensagem("erro");
             setMensagem(
@@ -132,7 +132,7 @@ function Dependentes({ tipoDependente, nome }) {
                         </h2>
                         <p className="dependente-section-subtitle">
                             {tipoDependente === "meus-dependentes"
-                                ? "Clique em um dependente para visualizar o histórico ou detalhes"
+                                ? "Visualize o histórico clínico ou gerencie o vínculo dos dependentes"
                                 : "Digite o nome do dependente na barra acima para vincular"}
                         </p>
                     </div>
@@ -152,11 +152,11 @@ function Dependentes({ tipoDependente, nome }) {
                                 tipoDependente={tipoDependente}
                                 processandoVinculo={processandoVinculo}
                                 onVincular={handleVincular}
-                                onSelecionar={setDependenteSelecionado}
-                                onVerHistorico={(email) =>
+                                onSolicitarDesvincular={setDependenteParaDesvincular}
+                                onVerHistorico={(id) =>
                                     navigate(
                                         `/home/dependente/${encodeURIComponent(
-                                            email
+                                            id
                                         )}`
                                     )
                                 }
@@ -172,11 +172,11 @@ function Dependentes({ tipoDependente, nome }) {
                 )}
             </div>
 
-            {dependenteSelecionado && (
+            {dependenteParaDesvincular && (
                 <DependenteVinculadoModal
-                    dependente={dependenteSelecionado}
-                    onClose={() => setDependenteSelecionado(null)}
-                    onDesvincular={handleDesvincular}
+                    dependente={dependenteParaDesvincular}
+                    onClose={() => setDependenteParaDesvincular(null)}
+                    onConfirmarDesvincular={handleDesvincular}
                     processandoVinculo={processandoVinculo}
                 />
             )}
