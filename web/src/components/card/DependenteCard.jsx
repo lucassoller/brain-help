@@ -1,4 +1,4 @@
-import { formatarTelefone } from "../../utils/mascaras.js";
+import { calcularIdade, formatarData, formatarTelefone } from "../../utils/mascaras.js";
 import { DESEMPENHO_LABEL, ESTAGIO_LABEL } from "../../utils/utils.js";
 import "./DependenteCard.css";
 
@@ -33,11 +33,27 @@ function DependenteCard({
             </div>
 
             <div className="dependente-card-body">
-                <div className="dependente-card-info">
-                    <span className="dependente-card-label">Telefone</span>
-                    <span className="dependente-telefone">
-                        {formatarTelefone(dependente.telefone)}
-                    </span>
+                <div className="dependente-card-dados-grid">
+                    <div className="dependente-card-info">
+                        <span className="dependente-card-label">Telefone</span>
+                        <span className="dependente-valor">
+                            {formatarTelefone(dependente.telefone)}
+                        </span>
+                    </div>
+
+                    <div className="dependente-card-info">
+                        <span className="dependente-card-label">Nascimento</span>
+                        <span className="dependente-valor">
+                            {formatarData(dependente.dataNascimento)}
+                        </span>
+                    </div>
+
+                    <div className="dependente-card-info">
+                        <span className="dependente-card-label">Idade</span>
+                        <span className="dependente-valor">
+                            {calcularIdade(dependente.dataNascimento)}
+                        </span>
+                    </div>
                 </div>
 
                 <div className="dependente-card-badges">

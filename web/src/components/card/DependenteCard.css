@@ -61,6 +61,14 @@
     padding: 1rem 0;
 }
 
+.dependente-card-dados-grid {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+}
+
 .dependente-card-info {
     display: flex;
     flex-direction: column;
@@ -68,17 +76,18 @@
 }
 
 .dependente-card-label {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.03em;
     color: #94a3b8;
 }
 
-.dependente-telefone {
-    font-size: 0.9rem;
+.dependente-valor {
+    font-size: 0.88rem;
     color: #334155;
     font-weight: 500;
+    white-space: nowrap;
 }
 
 .dependente-card-badges {
