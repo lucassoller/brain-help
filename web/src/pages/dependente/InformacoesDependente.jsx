@@ -2,8 +2,14 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import api from "../../api/api.js";
 import "./InformacoesDependente.css";
-import {calcularIdade, formatarData, formatarEndereco, formatarSrcFoto} from "../../utils/mascaras.js";
-import {ESTAGIO_LABEL} from "../../utils/utils.js";
+import {
+    calcularIdade,
+    formatarData,
+    formatarEndereco,
+    formatarSrcFoto,
+    formatarTelefone,
+} from "../../utils/mascaras.js";
+import { ESTAGIO_LABEL, SEXO_LABEL } from "../../utils/utils.js";
 
 function InformacoesDependente() {
     const { id } = useParams();
@@ -128,13 +134,6 @@ function InformacoesDependente() {
     const nomeCompleto = dependente
         ? `${dependente.nome || ""} ${dependente.sobrenome || ""}`.trim()
         : "";
-    const dataNascFormatada = formatarData(dependente?.dataNascimento);
-    const idadeTexto = calcularIdade(dependente?.dataNascimento);
-
-    const nascimentoEIdade =
-        dataNascFormatada !== "Não informado" && idadeTexto !== "Não informado"
-            ? `${dataNascFormatada} (${idadeTexto})`
-            : dataNascFormatada;
 
     return (
         <div className="dep-info-container">
@@ -215,17 +214,52 @@ function InformacoesDependente() {
                                     <input
                                         type="text"
                                         disabled
-                                        value={dependente?.telefone || "Não informado"}
+                                        value={
+                                            formatarTelefone(dependente?.telefone) ||
+                                            "Não informado"
+                                        }
                                         className="dep-info-input"
                                     />
                                 </div>
 
                                 <div className="dep-info-field">
+                                    <label className="dep-info-label">Sexo</label>
+                                    <input
+                                        type="text"
+                                        disabled
+                                        value={
+                                            SEXO_LABEL?.[dependente?.sexo] ||
+                                            dependente?.sexo ||
+                                            "Não informado"
+                                        }
+                                        className="dep-info-input"
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="dep-info-row">
+                                <div className="dep-info-field">
                                     <label className="dep-info-label">Data de nascimento</label>
                                     <input
                                         type="text"
                                         disabled
-                                        value={nascimentoEIdade || "Não informado"}
+                                        value={
+                                            formatarData(dependente?.dataNascimento) ||
+                                            "Não informado"
+                                        }
+                                        className="dep-info-input"
+                                    />
+                                </div>
+
+                                <div className="dep-info-field">
+                                    <label className="dep-info-label">Idade</label>
+                                    <input
+                                        type="text"
+                                        disabled
+                                        value={
+                                            calcularIdade(dependente?.dataNascimento) ||
+                                            "Não informado"
+                                        }
                                         className="dep-info-input"
                                     />
                                 </div>
@@ -271,7 +305,6 @@ function InformacoesDependente() {
                         </div>
                     </div>
                 </div>
-
 
                 <div className="dep-info-grid">
                     <div className="dep-info-subcard">

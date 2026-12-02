@@ -22,5 +22,4 @@ public class DependenteResponseDTO {
     private String foto;
     private LocalDate dataDiagnostico;
     private EnderecoResponseDTO endereco;
-    private boolean google;
 }

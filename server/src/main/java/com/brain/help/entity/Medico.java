@@ -34,9 +34,6 @@ public class Medico implements UserDetails {
 	@Column(nullable = false)
 	private String senha;
 	
-	@Column(nullable = false)
-	private boolean google;
-	
 	@Column(nullable = false, length = 20)
 	private String telefone;
 

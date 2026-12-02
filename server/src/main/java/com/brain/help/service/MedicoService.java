@@ -187,7 +187,6 @@ public class MedicoService {
 		entity.setEspecializacao(dto.getEspecializacao());
 		entity.setSenha(passwordEncoder.encode(dto.getSenha()));
 		entity.setEnderecoConsultorio(enderecoMapper.toConsultorioEntity(dto.getEnderecoConsultorio()));
-		entity.setGoogle(false);
 
 		if (dto.getFoto() != null) {
 			entity.setFoto(dto.getFoto().isBlank() ? null : dto.getFoto());
@@ -211,7 +210,6 @@ public class MedicoService {
 		dto.setEspecializacao(entity.getEspecializacao());
 		dto.setFoto(entity.getFoto());
 		dto.setEnderecoConsultorio(enderecoMapper.toConsultorioDTO(entity.getEnderecoConsultorio()));
-		dto.setGoogle(entity.isGoogle());
 
 		return dto;
 	}

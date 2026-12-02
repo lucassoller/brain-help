@@ -14,5 +14,4 @@ public class MedicoResponseDTO {
     private String especializacao;
     private String foto;
     private EnderecoConsultorioDTO enderecoConsultorio;
-    private boolean google;
 }

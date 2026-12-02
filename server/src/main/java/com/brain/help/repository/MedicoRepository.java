@@ -11,5 +11,4 @@ public interface MedicoRepository extends JpaRepository<Medico, Long>{
 	boolean existsByEmailAndIdNot(String email, Long id);
 
 	Optional<Medico> findByEmail(String email);
-	Optional<Medico> findByEmailAndGoogle(String email, boolean google);
 }

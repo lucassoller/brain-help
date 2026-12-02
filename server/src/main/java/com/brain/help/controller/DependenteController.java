@@ -2,6 +2,7 @@ package com.brain.help.controller;
 
 import java.util.List;
 
+import com.brain.help.dto.dependente.DependenteCardResponseDTO;
 import com.brain.help.dto.dependente.DependenteDTO;
 import com.brain.help.dto.dependente.DependenteResponseDTO;
 import com.brain.help.dto.medico.MedicoResponseDTO;
@@ -46,22 +47,22 @@ public class DependenteController {
 	}
 
 	@GetMapping("/buscar/disponiveis/todos")
-	public ResponseEntity<List<DependenteResponseDTO>> buscarDisponiveis() {
+	public ResponseEntity<List<DependenteCardResponseDTO>> buscarDisponiveis() {
 		return ResponseEntity.ok(dependenteService.buscarDisponiveis());
 	}
 
 	@GetMapping("/buscar/disponiveis")
-	public ResponseEntity<List<DependenteResponseDTO>> buscarDisponiveisPorNomeOuEmail(@RequestParam String termo) {
+	public ResponseEntity<List<DependenteCardResponseDTO>> buscarDisponiveisPorNomeOuEmail(@RequestParam String termo) {
 		return ResponseEntity.ok(dependenteService.buscarDisponiveisPorNomeOuEmail(termo));
 	}
 
 	@GetMapping("/buscar/vinculados/todos")
-	public ResponseEntity<List<DependenteResponseDTO>> buscarVinculados() {
+	public ResponseEntity<List<DependenteCardResponseDTO>> buscarVinculados() {
 		return ResponseEntity.ok(dependenteService.buscarVinculados());
 	}
 
 	@GetMapping("/buscar/vinculados")
-	public ResponseEntity<List<DependenteResponseDTO>> buscarVinculadosPorNomeOuEmail(@RequestParam String termo) {
+	public ResponseEntity<List<DependenteCardResponseDTO>> buscarVinculadosPorNomeOuEmail(@RequestParam String termo) {
 		return ResponseEntity.ok(dependenteService.buscarVinculadosPorNomeOuEmail(termo));
 	}
 	

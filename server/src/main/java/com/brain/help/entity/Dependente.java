@@ -71,9 +71,6 @@ public class Dependente implements UserDetails {
 	@JoinColumn(name = "medico_id")
 	private Medico medico;
 
-	@Column(nullable = false)
-	private boolean google;
-
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
 		return List.of(new SimpleGrantedAuthority("ROLE_DEPENDENTE"));

@@ -1,5 +1,6 @@
 package com.brain.help.service;
 
+import com.brain.help.dto.dependente.DependenteCardResponseDTO;
 import com.brain.help.dto.dependente.DependenteDTO;
 import com.brain.help.dto.dependente.DependenteResponseDTO;
 import com.brain.help.dto.medico.MedicoResponseDTO;
@@ -146,43 +147,42 @@ public class DependenteService {
         dto.setTelefone(medico.getTelefone());
         dto.setEspecializacao(medico.getEspecializacao());
         dto.setFoto(medico.getFoto());
-        dto.setGoogle(medico.isGoogle());
         dto.setEnderecoConsultorio(enderecoMapper.toConsultorioDTO(medico.getEnderecoConsultorio()));
 
         return dto;
     }
 
     @Transactional(readOnly = true)
-    public List<DependenteResponseDTO> buscarDisponiveis() {
+    public List<DependenteCardResponseDTO> buscarDisponiveis() {
         return dependenteRepository.buscarDisponiveis()
                 .stream()
-                .map(this::toDTO)
+                .map(this::toShortDTO)
                 .toList();
     }
 
     @Transactional(readOnly = true)
-    public List<DependenteResponseDTO> buscarDisponiveisPorNomeOuEmail(String termo) {
+    public List<DependenteCardResponseDTO> buscarDisponiveisPorNomeOuEmail(String termo) {
         if (termo == null || termo.trim().length() < 2) {
             throw new BusinessException("Informe pelo menos 2 caracteres para a busca");
         }
 
         return dependenteRepository.buscarDisponiveisPorNomeOuEmail(termo.trim())
                 .stream()
-                .map(this::toDTO)
+                .map(this::toShortDTO)
                 .toList();
     }
 
     @Transactional(readOnly = true)
-    public List<DependenteResponseDTO> buscarVinculados() {
+    public List<DependenteCardResponseDTO> buscarVinculados() {
         Medico medicoLogado = usuarioLogadoService.getMedicoLogado();
         return dependenteRepository.findByMedicoIdOrderByNomeAsc(medicoLogado.getId())
                 .stream()
-                .map(this::toDTO)
+                .map(this::toShortDTO)
                 .toList();
     }
 
     @Transactional(readOnly = true)
-    public List<DependenteResponseDTO> buscarVinculadosPorNomeOuEmail(String termo) {
+    public List<DependenteCardResponseDTO> buscarVinculadosPorNomeOuEmail(String termo) {
         Medico medicoLogado = usuarioLogadoService.getMedicoLogado();
         if (termo == null || termo.trim().length() < 2) {
             throw new BusinessException("Informe pelo menos 2 caracteres para a busca");
@@ -190,7 +190,7 @@ public class DependenteService {
 
         return dependenteRepository.buscarVinculadosPorNomeOuEmail(medicoLogado.getId(), termo.trim())
                 .stream()
-                .map(this::toDTO)
+                .map(this::toShortDTO)
                 .toList();
     }
 
@@ -284,7 +284,6 @@ public class DependenteService {
         entity.setSexo(dto.getSexo());
         entity.setEstagioAlzheimer(dto.getEstagioAlzheimer());
         entity.setChaveSeguranca(dto.getChaveSeguranca());
-        entity.setGoogle(false);
 
         if (dto.getFoto() != null && !dto.getFoto().isBlank()) {
             entity.setFoto(ImageFileWriter.saveImageToFolder(null, dto.getFoto()));
@@ -307,12 +306,28 @@ public class DependenteService {
         dto.setEstagioAlzheimer(entity.getEstagioAlzheimer());
         dto.setDesempenhoAtual(entity.getDesempenhoAtual());
         dto.setFoto(entity.getFoto());
-        dto.setGoogle(entity.isGoogle());
 
         if (entity.getId() != null) {
             enderecoRepository.findByDependenteIdAndPrincipalTrue(entity.getId())
                     .ifPresent(end -> dto.setEndereco(enderecoMapper.toDTO(end)));
         }
+
+        return dto;
+    }
+
+    private DependenteCardResponseDTO toShortDTO(Dependente entity) {
+        DependenteCardResponseDTO dto = new DependenteCardResponseDTO();
+
+        dto.setId(entity.getId());
+        dto.setNome(entity.getNome());
+        dto.setSobrenome(entity.getSobrenome());
+        dto.setEmail(entity.getEmail());
+        dto.setTelefone(entity.getTelefone());
+        dto.setDataNascimento(entity.getDataNascimento());
+        dto.setSexo(entity.getSexo());
+        dto.setEstagioAlzheimer(entity.getEstagioAlzheimer());
+        dto.setDesempenhoAtual(entity.getDesempenhoAtual());
+        dto.setFoto(entity.getFoto());
 
         return dto;
     }

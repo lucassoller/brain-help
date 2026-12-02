@@ -11,3 +11,9 @@ export const DESEMPENHO_LABEL = {
     BOA: "Boa",
     EXCELENTE: "Excelente",
 };
+
+export const SEXO_LABEL = {
+    MASCULINO: "Masculino",
+    FEMININO: "Feminino",
+    OUTRO: "Outro",
+    NAO_INFORMADO: "Não informado"};
