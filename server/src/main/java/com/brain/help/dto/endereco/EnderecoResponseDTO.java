@@ -9,6 +9,7 @@ public class EnderecoResponseDTO {
     private String titulo;
     private String logradouro;
     private int numero;
+    private String complemento;
     private String bairro;
     private String cidade;
     private String estado;

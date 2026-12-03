@@ -109,31 +109,31 @@
                 android:textColorHint="#38B6FF" />
 
             <TextView
-                android:id="@+id/tv_data_nascimento"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/et_email"
-                android:layout_alignParentStart="true"
-                android:layout_alignParentLeft="true"
-                android:layout_marginStart="30dp"
-                android:layout_marginLeft="30dp"
-                android:layout_marginTop="20dp"
-                android:text="Idade"
-                android:textSize="9pt" />
+                    android:id="@+id/tv_data_nascimento"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/et_email"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentLeft="true"
+                    android:layout_marginStart="30dp"
+                    android:layout_marginLeft="30dp"
+                    android:layout_marginTop="20dp"
+                    android:text="Data de nascimento"
+                    android:textSize="9pt"/>
 
             <EditText
-                android:id="@+id/et_data_nascimento"
-                android:layout_width="350dp"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/tv_data_nascimento"
-                android:layout_centerHorizontal="true"
-                android:layout_marginTop="5dp"
-                android:background="#FFFFFF"
-                android:ems="10"
-                android:hint="Idade"
-                android:inputType="number"
-                android:padding="10dp"
-                android:textColorHint="#38B6FF" />
+                    android:id="@+id/et_data_nascimento"
+                    android:layout_width="350dp"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_data_nascimento"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="5dp"
+                    android:background="#FFFFFF"
+                    android:ems="10"
+                    android:hint="Data de nascimento"
+                    android:inputType="textPersonName"
+                    android:padding="10dp"
+                    android:textColorHint="#38B6FF"/>
 
             <TextView
                 android:id="@+id/tv_telefone"
@@ -237,6 +237,16 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Feminino" />
+                <RadioButton
+                        android:id="@+id/rb_outro"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Outro"/>
+                <RadioButton
+                        android:id="@+id/rb_nao_informar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Não informar"/>
             </RadioGroup>
 
             <TextView
@@ -349,10 +359,37 @@
                 android:textColorHint="#38B6FF" />
 
             <TextView
+                    android:id="@+id/tv_complemento"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/et_numero"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentLeft="true"
+                    android:layout_marginStart="30dp"
+                    android:layout_marginLeft="30dp"
+                    android:layout_marginTop="20dp"
+                    android:text="Complemento"
+                    android:textSize="9pt" />
+
+            <EditText
+                    android:id="@+id/et_complemento"
+                    android:layout_width="350dp"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_complemento"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="5dp"
+                    android:background="#FFFFFF"
+                    android:ems="10"
+                    android:hint="Complemento"
+                    android:inputType="textPersonName"
+                    android:padding="10dp"
+                    android:textColorHint="#38B6FF" />
+
+            <TextView
                 android:id="@+id/tv_estado"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/et_numero"
+                android:layout_below="@+id/et_complemento"
                 android:layout_alignParentStart="true"
                 android:layout_alignParentLeft="true"
                 android:layout_marginStart="30dp"

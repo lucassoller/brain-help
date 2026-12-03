@@ -9,6 +9,7 @@ public class EnderecoResponseDTO implements Serializable {
     private String titulo;
     private String logradouro;
     private int numero;
+    private String complemento;
     private String bairro;
     private String cidade;
     private String estado;
@@ -46,6 +47,14 @@ public class EnderecoResponseDTO implements Serializable {
 
     public void setNumero(int numero) {
         this.numero = numero;
+    }
+
+    public String getComplemento() {
+        return complemento;
+    }
+
+    public void setComplemento(String complemento) {
+        this.complemento = complemento;
     }
 
     public String getBairro() {
@@ -96,11 +105,13 @@ public class EnderecoResponseDTO implements Serializable {
         this.principal = principal;
     }
 
-    public EnderecoResponseDTO(Long id, String titulo, String logradouro, int numero, String bairro, String cidade, String estado, String cep, String foto, boolean principal) {
+    public EnderecoResponseDTO(Long id, String titulo, String logradouro, int numero, String complemento,
+                               String bairro, String cidade, String estado, String cep, String foto, boolean principal) {
         this.id = id;
         this.titulo = titulo;
         this.logradouro = logradouro;
         this.numero = numero;
+        this.complemento = complemento;
         this.bairro = bairro;
         this.cidade = cidade;
         this.estado = estado;

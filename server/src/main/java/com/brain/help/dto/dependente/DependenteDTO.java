@@ -53,4 +53,8 @@ public class DependenteDTO {
     @Size(max = 255, message = "A chave de segurança deve ter no máximo 255 caracteres")
     private String chaveSeguranca;
 
+    @Valid
+    @NotNull(message = "O endereço é obrigatório")
+    private EnderecoDTO enderecoDTO;
+
 }

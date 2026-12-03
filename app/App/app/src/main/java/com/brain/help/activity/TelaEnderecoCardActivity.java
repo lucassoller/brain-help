@@ -221,7 +221,7 @@ public class TelaEnderecoCardActivity extends AppCompatActivity implements Valid
 
     private void excluir(){
         EnderecoService enderecoService = RetrofitUtils.retrofit.create(EnderecoService.class);
-        enderecoService.deletarEndereco(TelaInicialActivity.sp.getString("token", null), enderecoDTO.getCodEndereco()).enqueue(new Callback<Void>() {
+        enderecoService.deletarEndereco(TelaInicialActivity.sp.getString("token", null), 1).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){

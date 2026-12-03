@@ -3,7 +3,7 @@ apply plugin: 'com.android.application'
 android {
     namespace 'com.brain.help'
     compileSdkVersion 35
-    buildToolsVersion "34.0.0"
+    buildToolsVersion "35.0.0"
     defaultConfig {
         applicationId "com.brain.help"
         minSdkVersion 23

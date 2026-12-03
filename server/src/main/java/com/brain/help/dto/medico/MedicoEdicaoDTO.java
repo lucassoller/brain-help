@@ -19,11 +19,6 @@ public class MedicoEdicaoDTO {
     @Size(max = 100, message = "O sobrenome deve ter no máximo 100 caracteres")
     private String sobrenome;
 
-    @NotBlank(message = "O email é obrigatório")
-    @Email(message = "Formato de email inválido")
-    @Size(max = 150, message = "O email deve ter no máximo 150 caracteres")
-    private String email;
-
     @NotBlank(message = "O telefone é obrigatório")
     @Size(max = 20, message = "O telefone deve ter no máximo 20 caracteres")
     private String telefone;

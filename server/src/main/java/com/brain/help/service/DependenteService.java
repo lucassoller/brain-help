@@ -2,10 +2,13 @@ package com.brain.help.service;
 
 import com.brain.help.dto.dependente.DependenteCardResponseDTO;
 import com.brain.help.dto.dependente.DependenteDTO;
+import com.brain.help.dto.dependente.DependenteEdicaoDTO;
 import com.brain.help.dto.dependente.DependenteResponseDTO;
+import com.brain.help.dto.endereco.EnderecoDTO;
 import com.brain.help.dto.medico.MedicoResponseDTO;
 import com.brain.help.dto.senha.MudancaSenhaDTO;
 import com.brain.help.entity.Dependente;
+import com.brain.help.entity.Endereco;
 import com.brain.help.entity.Medico;
 import com.brain.help.exception.BusinessException;
 import com.brain.help.exception.ConflictException;
@@ -14,7 +17,6 @@ import com.brain.help.mapper.EnderecoMapper;
 import com.brain.help.repository.DependenteRepository;
 import com.brain.help.repository.EnderecoRepository;
 import com.brain.help.security.UsuarioLogadoService;
-import com.brain.help.utils.ImageFileWriter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -44,6 +46,8 @@ public class DependenteService {
 
         Dependente entity = toEntity(dto);
         Dependente salvo = dependenteRepository.save(entity);
+
+        salvarOuAtualizarEnderecoPrincipal(salvo, dto.getEnderecoDTO());
 
         return toDTO(salvo);
     }
@@ -82,13 +86,13 @@ public class DependenteService {
     }
 
     @Transactional
-    public DependenteResponseDTO atualizarPerfilLogado(DependenteDTO dto) throws Exception {
+    public DependenteResponseDTO atualizarPerfilLogado(DependenteEdicaoDTO dto) throws Exception {
         Dependente entity = usuarioLogadoService.getDependenteLogado();
         return executarAtualizacao(entity, dto);
     }
 
     @Transactional
-    public DependenteResponseDTO atualizarPorId(Long id, DependenteDTO dto) throws Exception {
+    public DependenteResponseDTO atualizarPorId(Long id, DependenteEdicaoDTO dto) throws Exception {
         Dependente entity = buscarDependentePorId(id);
         return executarAtualizacao(entity, dto);
     }
@@ -206,12 +210,10 @@ public class DependenteService {
         dependenteRepository.delete(entity);
     }
 
-    private DependenteResponseDTO executarAtualizacao(Dependente entity, DependenteDTO dto) throws Exception {
-        validarDuplicidadeUpdate(dto, entity.getId());
+    private DependenteResponseDTO executarAtualizacao(Dependente entity, DependenteEdicaoDTO dto){
 
         entity.setNome(dto.getNome());
         entity.setSobrenome(dto.getSobrenome());
-        entity.setEmail(dto.getEmail());
         entity.setTelefone(dto.getTelefone());
         entity.setDataNascimento(dto.getDataNascimento());
         entity.setDataDiagnostico(dto.getDataDiagnostico());
@@ -219,12 +221,38 @@ public class DependenteService {
         entity.setEstagioAlzheimer(dto.getEstagioAlzheimer());
         entity.setChaveSeguranca(dto.getChaveSeguranca());
 
-        if (dto.getFoto() != null && !dto.getFoto().isBlank()) {
-            entity.setFoto(ImageFileWriter.saveImageToFolder(entity.getFoto(), dto.getFoto()));
+        if (dto.getFoto() != null) {
+            entity.setFoto(dto.getFoto().isBlank() ? null : dto.getFoto());
         }
 
         Dependente atualizado = dependenteRepository.save(entity);
+        salvarOuAtualizarEnderecoPrincipal(atualizado, dto.getEnderecoDTO());
+
         return toDTO(atualizado);
+    }
+
+    private void salvarOuAtualizarEnderecoPrincipal(Dependente dependente, EnderecoDTO enderecoDTO) {
+        if (enderecoDTO == null) {
+            return;
+        }
+
+        Endereco endereco = enderecoRepository.findByDependenteIdAndPrincipalTrue(dependente.getId())
+                .orElseGet(() -> {
+                    Endereco novo = new Endereco();
+                    novo.setDependente(dependente);
+                    novo.setPrincipal(true);
+                    return novo;
+                });
+
+        endereco.setLogradouro(enderecoDTO.getLogradouro());
+        endereco.setNumero(enderecoDTO.getNumero());
+        endereco.setComplemento(enderecoDTO.getComplemento());
+        endereco.setBairro(enderecoDTO.getBairro());
+        endereco.setCidade(enderecoDTO.getCidade());
+        endereco.setEstado(enderecoDTO.getEstado());
+        endereco.setCep(enderecoDTO.getCep());
+
+        enderecoRepository.save(endereco);
     }
 
     private DependenteResponseDTO executarAtualizacaoSenhaLogado(Dependente entity, MudancaSenhaDTO dto) {
@@ -260,18 +288,12 @@ public class DependenteService {
         }
     }
 
-    private void validarDuplicidadeUpdate(DependenteDTO dto, Long id) {
-        if (dependenteRepository.existsByEmailAndIdNot(dto.getEmail(), id)) {
-            throw new ConflictException("Email já cadastrado");
-        }
-    }
-
     private Dependente buscarDependentePorId(Long id) {
         return dependenteRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Dependente não encontrado"));
     }
 
-    private Dependente toEntity(DependenteDTO dto) throws Exception {
+    private Dependente toEntity(DependenteDTO dto) {
         Dependente entity = new Dependente();
 
         entity.setNome(dto.getNome());
@@ -285,8 +307,8 @@ public class DependenteService {
         entity.setEstagioAlzheimer(dto.getEstagioAlzheimer());
         entity.setChaveSeguranca(dto.getChaveSeguranca());
 
-        if (dto.getFoto() != null && !dto.getFoto().isBlank()) {
-            entity.setFoto(ImageFileWriter.saveImageToFolder(null, dto.getFoto()));
+        if (dto.getFoto() != null) {
+            entity.setFoto(dto.getFoto().isBlank() ? null : dto.getFoto());
         }
 
         return entity;

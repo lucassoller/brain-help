@@ -27,6 +27,9 @@ public class Endereco {
 	
 	@Column(nullable = false)
 	private int numero;
+
+	@Column(length = 100)
+	private String complemento;
 	
 	@Column(nullable = false, length = 100)
 	private String bairro;

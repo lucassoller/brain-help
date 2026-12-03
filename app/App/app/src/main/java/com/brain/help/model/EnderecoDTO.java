@@ -3,23 +3,15 @@ package com.brain.help.model;
 import java.io.Serializable;
 
 public class EnderecoDTO implements Serializable {
-    private Integer codEndereco;
     private String logradouro;
     private String cidade;
     private String estado;
-    private int numero;
+    private Integer numero;
+    private String complemento;
     private String bairro;
     private String cep;
     private String foto;
     private String titulo;
-
-    public Integer getCodEndereco() {
-        return codEndereco;
-    }
-
-    public void setCodEndereco(Integer codEndereco) {
-        this.codEndereco = codEndereco;
-    }
 
     public String getCidade() {
         return cidade;
@@ -37,12 +29,24 @@ public class EnderecoDTO implements Serializable {
         this.estado = estado;
     }
 
-    public int getNumero() {
+    public void setNumero(Integer numero) {
+        this.numero = numero;
+    }
+
+    public Integer getNumero() {
         return numero;
     }
 
     public void setNumero(int numero) {
         this.numero = numero;
+    }
+
+    public String getComplemento() {
+        return complemento;
+    }
+
+    public void setComplemento(String complemento) {
+        this.complemento = complemento;
     }
 
     public String getBairro() {
@@ -85,14 +89,14 @@ public class EnderecoDTO implements Serializable {
         this.titulo = titulo;
     }
 
-    public EnderecoDTO(Integer codEndereco, String logradouro, String cidade, String estado, int numero,
-                       String bairro, String cep, String foto, String titulo) {
+    public EnderecoDTO(String logradouro, String cidade, String estado, Integer numero,
+                       String complemento, String bairro, String cep, String foto, String titulo) {
         super();
-        this.codEndereco = codEndereco;
         this.logradouro = logradouro;
         this.cidade = cidade;
         this.estado = estado;
         this.numero = numero;
+        this.complemento = complemento;
         this.bairro = bairro;
         this.cep = cep;
         this.foto = foto;

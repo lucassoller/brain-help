@@ -107,11 +107,6 @@ public class MedicoService {
 	}
 
 	private MedicoResponseDTO executarAtualizacao(Medico entity, MedicoEdicaoDTO dto) {
-		if (dto.getEmail() != null && !dto.getEmail().isBlank()
-				&& !Objects.equals(dto.getEmail(), entity.getEmail())) {
-			validarDuplicidadeEmailEdicao(dto.getEmail(), entity.getId());
-			entity.setEmail(dto.getEmail());
-		}
 
 		entity.setNome(dto.getNome());
 		entity.setSobrenome(dto.getSobrenome());
@@ -162,12 +157,6 @@ public class MedicoService {
 
 	private void validarDuplicidadeEmail(String email) {
 		if (medicoRepository.existsByEmail(email)) {
-			throw new ConflictException("Email já cadastrado");
-		}
-	}
-
-	private void validarDuplicidadeEmailEdicao(String email, Long id) {
-		if (medicoRepository.existsByEmailAndIdNot(email, id)) {
 			throw new ConflictException("Email já cadastrado");
 		}
 	}

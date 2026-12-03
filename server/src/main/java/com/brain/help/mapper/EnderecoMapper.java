@@ -46,6 +46,7 @@ public class EnderecoMapper {
         dto.setId(entity.getId());
         dto.setTitulo(entity.getTitulo());
         dto.setLogradouro(entity.getLogradouro());
+        dto.setComplemento(entity.getComplemento());
         dto.setNumero(entity.getNumero());
         dto.setBairro(entity.getBairro());
         dto.setCidade(entity.getCidade());

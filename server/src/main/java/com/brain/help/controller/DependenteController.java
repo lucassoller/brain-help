@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.brain.help.dto.dependente.DependenteCardResponseDTO;
 import com.brain.help.dto.dependente.DependenteDTO;
+import com.brain.help.dto.dependente.DependenteEdicaoDTO;
 import com.brain.help.dto.dependente.DependenteResponseDTO;
 import com.brain.help.dto.senha.MudancaSenhaDTO;
 import com.brain.help.service.DependenteService;
@@ -61,12 +62,12 @@ public class DependenteController {
 	}
 	
 	@PutMapping("/editar")
-	public ResponseEntity<DependenteResponseDTO> editar(@Valid @RequestBody DependenteDTO dto) throws Exception {
+	public ResponseEntity<DependenteResponseDTO> editar(@Valid @RequestBody DependenteEdicaoDTO dto) throws Exception {
 		return ResponseEntity.ok(dependenteService.atualizarPerfilLogado(dto));
 	}
 
 	@PutMapping("/editar/{id}")
-	public ResponseEntity<DependenteResponseDTO> editarPorId(@Valid @RequestBody DependenteDTO dto,
+	public ResponseEntity<DependenteResponseDTO> editarPorId(@Valid @RequestBody DependenteEdicaoDTO dto,
 															 @PathVariable Long id) throws Exception {
 		return ResponseEntity.ok(dependenteService.atualizarPorId(id, dto));
 	}

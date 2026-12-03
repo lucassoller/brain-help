@@ -4,10 +4,12 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -15,6 +17,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.brain.help.R;
 import com.brain.help.model.DependenteDTO;
+import com.brain.help.model.EnderecoDTO;
 import com.brain.help.model.dto.LoginRequestDto;
 import com.brain.help.model.dto.LoginResponseDto;
 import com.brain.help.model.enumerated.EstagioAlzheimer;
@@ -85,6 +88,28 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
     private RadioButton rbEstagioSelecionado;
     private RadioButton rbSexoSelecionado;
 
+    private EditText etCep;
+
+    @NotEmpty(message = "Logradouro é obrigatório")
+    private EditText etLogradouro;
+
+    @NotEmpty(message = "Número é obrigatório")
+    private EditText etNumero;
+
+    private EditText etComplemento;
+
+    @NotEmpty(message = "Bairro é obrigatório")
+    private EditText etBairro;
+
+    @NotEmpty(message = "Cidade é obrigatória")
+    private EditText etCidade;
+
+    private Spinner spEstados;
+    private final String[] strEstados = {
+            "AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MT", "MS",
+            "PA", "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RS", "RR", "SC", "SE", "SP", "TO"
+    };
+
     private Button btCadastrar;
     private TextView tvLogar;
     private DependenteDTO dependenteDto;
@@ -99,6 +124,10 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
         RetrofitUtils.init(this);
         this.inicializaComponentes();
 
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, strEstados);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        this.spEstados.setAdapter(adapter);
+
         this.btCadastrar.setOnClickListener(view -> validator.validate());
 
         this.tvLogar.setOnClickListener(view -> {
@@ -108,7 +137,6 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
         });
 
         this.rgEstagio.setOnCheckedChangeListener((radioGroup, i) -> rbEstagioSelecionado = findViewById(i));
-
         this.rgSexo.setOnCheckedChangeListener((radioGroup, i) -> rbSexoSelecionado = findViewById(i));
 
         this.ivFoto.setOnClickListener(view -> {
@@ -129,6 +157,15 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
         this.etChaveSeguranca = findViewById(R.id.et_chave_seguranca);
         this.rgEstagio = findViewById(R.id.rg_estagio);
         this.rgSexo = findViewById(R.id.rg_sexo);
+
+        this.etCep = findViewById(R.id.et_cep);
+        this.etLogradouro = findViewById(R.id.et_logradouro);
+        this.etNumero = findViewById(R.id.et_numero);
+        this.etComplemento = findViewById(R.id.et_complemento);
+        this.etBairro = findViewById(R.id.et_bairro);
+        this.etCidade = findViewById(R.id.et_cidade);
+        this.spEstados = findViewById(R.id.sp_estados);
+
         this.btCadastrar = findViewById(R.id.bt_cadastrar);
         this.tvLogar = findViewById(R.id.tv_logar);
         this.ivFoto = findViewById(R.id.iv_foto);
@@ -148,6 +185,14 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
         String dataDiagIso = converterDataParaIso(etDataDiagnostico.getText().toString().trim());
         if (dataDiagIso == null) {
             etDataDiagnostico.setError("Data inválida. Use dd/MM/yyyy");
+            return;
+        }
+
+        int numeroEndereco;
+        try {
+            numeroEndereco = Integer.parseInt(etNumero.getText().toString().trim());
+        } catch (NumberFormatException e) {
+            etNumero.setError("Número inválido");
             return;
         }
 
@@ -176,15 +221,35 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
         }
 
         String sexoTexto = rbSexoSelecionado.getText().toString();
-        if (sexoTexto.equals("Masculino")) {
-            dependenteDto.setSexo(Sexo.MASCULINO);
-        } else if (sexoTexto.equals("Feminino")){
-            dependenteDto.setSexo(Sexo.FEMININO);
-        } else if (sexoTexto.equals("Outro")){
-            dependenteDto.setSexo(Sexo.OUTRO);
-        } else {
-            dependenteDto.setSexo(Sexo.NAO_INFORMADO);
+        switch (sexoTexto) {
+            case "Masculino":
+                dependenteDto.setSexo(Sexo.MASCULINO);
+                break;
+            case "Feminino":
+                dependenteDto.setSexo(Sexo.FEMININO);
+                break;
+            case "Outro":
+                dependenteDto.setSexo(Sexo.OUTRO);
+                break;
+            default:
+                dependenteDto.setSexo(Sexo.NAO_INFORMADO);
+                break;
         }
+
+        EnderecoDTO enderecoDto = new EnderecoDTO();
+        enderecoDto.setCep(etCep.getText().toString().trim());
+        enderecoDto.setLogradouro(etLogradouro.getText().toString().trim());
+        enderecoDto.setNumero(numeroEndereco);
+        enderecoDto.setBairro(etBairro.getText().toString().trim());
+        enderecoDto.setCidade(etCidade.getText().toString().trim());
+        enderecoDto.setEstado(spEstados.getSelectedItem().toString());
+
+        String complemento = etComplemento.getText().toString().trim();
+        if (!complemento.isEmpty()) {
+            enderecoDto.setComplemento(complemento);
+        }
+
+        dependenteDto.setEnderecoDTO(enderecoDto);
 
         if (foto != null) {
             dependenteDto.setFoto(BitmapUtils.bitmapToBase64(foto));

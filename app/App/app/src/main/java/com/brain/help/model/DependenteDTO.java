@@ -3,7 +3,6 @@ package com.brain.help.model;
 import com.brain.help.model.enumerated.EstagioAlzheimer;
 import com.brain.help.model.enumerated.Sexo;
 import java.io.Serializable;
-import java.time.LocalDate;
 
 public class DependenteDTO implements Serializable {
 
@@ -20,6 +19,7 @@ public class DependenteDTO implements Serializable {
     private EstagioAlzheimer estagioAlzheimer;
     private String foto;
     private String chaveSeguranca;
+    private EnderecoDTO enderecoDTO;
 
     public Integer getId() {
         return id;
@@ -125,7 +125,16 @@ public class DependenteDTO implements Serializable {
         this.chaveSeguranca = chaveSeguranca;
     }
 
-    public DependenteDTO(Integer id, String nome, String sobrenome, String email, String telefone, String senha, String confirmarSenha, String dataNascimento, String dataDiagnostico, Sexo sexo, EstagioAlzheimer estagioAlzheimer, String foto, String chaveSeguranca) {
+    public EnderecoDTO getEnderecoDTO() {
+        return enderecoDTO;
+    }
+
+    public void setEnderecoDTO(EnderecoDTO enderecoDTO) {
+        this.enderecoDTO = enderecoDTO;
+    }
+
+
+    public DependenteDTO(Integer id, String nome, String sobrenome, String email, String telefone, String senha, String confirmarSenha, String dataNascimento, String dataDiagnostico, Sexo sexo, EstagioAlzheimer estagioAlzheimer, String foto, String chaveSeguranca, EnderecoDTO enderecoDTO) {
         this.id = id;
         this.nome = nome;
         this.sobrenome = sobrenome;
@@ -139,6 +148,7 @@ public class DependenteDTO implements Serializable {
         this.estagioAlzheimer = estagioAlzheimer;
         this.foto = foto;
         this.chaveSeguranca = chaveSeguranca;
+        this.enderecoDTO = enderecoDTO;
     }
 
     public DependenteDTO() {
