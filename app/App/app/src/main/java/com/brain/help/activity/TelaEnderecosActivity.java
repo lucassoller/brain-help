@@ -1,4 +1,4 @@
-package com.example.help.activity;
+package com.brain.help.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -14,12 +14,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-import com.example.help.R;
-import com.example.help.adapter.EnderecosAdapter;
-import com.example.help.model.Endereco;
-import com.example.help.service.EnderecoService;
-import com.example.help.util.MyErrorMessage;
-import com.example.help.util.RetrofitUtils;
+import com.brain.help.R;
+import com.brain.help.adapter.EnderecosAdapter;
+import com.brain.help.model.EnderecoDTO;
+import com.brain.help.service.EnderecoService;
+import com.brain.help.util.MyErrorMessage;
+import com.brain.help.util.RetrofitUtils;
 import com.google.gson.Gson;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,7 +28,7 @@ public class TelaEnderecosActivity extends AppCompatActivity {
 
     private ListView lvEnderecos;
     private Button btAdicionarEndereco;
-    private List<Endereco> enderecos = new ArrayList<>();
+    private List<EnderecoDTO> enderecoDTOS = new ArrayList<>();
     public static EnderecosAdapter enderecosAdapter;
 
     @Override
@@ -39,9 +39,9 @@ public class TelaEnderecosActivity extends AppCompatActivity {
         this.lvEnderecos.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
-                Endereco endereco = enderecos.get(i);
+                EnderecoDTO enderecoDTO = enderecoDTOS.get(i);
                 Intent itTelaEnderecoCard = new Intent(TelaEnderecosActivity.this, TelaEnderecoCardActivity.class);
-                itTelaEnderecoCard.putExtra("endereco", endereco);
+                itTelaEnderecoCard.putExtra("endereco", enderecoDTO);
                 startActivity(itTelaEnderecoCard);
             }
         });
@@ -68,12 +68,12 @@ public class TelaEnderecosActivity extends AppCompatActivity {
 
     private void getEnderecos(){
         EnderecoService enderecoService = RetrofitUtils.retrofit.create(EnderecoService.class);
-        enderecoService.buscarTodosEnderecosDoUsuario(TelaInicialActivity.sp.getString("token", null)).enqueue(new Callback<List<Endereco>>() {
+        enderecoService.buscarTodosEnderecosDoUsuario(TelaInicialActivity.sp.getString("token", null)).enqueue(new Callback<List<EnderecoDTO>>() {
             @Override
-            public void onResponse(Call<List<Endereco>> call, Response<List<Endereco>> response) {
+            public void onResponse(Call<List<EnderecoDTO>> call, Response<List<EnderecoDTO>> response) {
                 if(response.isSuccessful()){
-                    enderecos = response.body();
-                    enderecosAdapter = new EnderecosAdapter(TelaEnderecosActivity.this, R.layout.list_enderecos, enderecos);
+                    enderecoDTOS = response.body();
+                    enderecosAdapter = new EnderecosAdapter(TelaEnderecosActivity.this, R.layout.list_enderecos, enderecoDTOS);
                     lvEnderecos.setAdapter(enderecosAdapter);
                 }else{
                     Gson gson = new Gson();
@@ -83,7 +83,7 @@ public class TelaEnderecosActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onFailure(Call<List<Endereco>> call, Throwable t) {
+            public void onFailure(Call<List<EnderecoDTO>> call, Throwable t) {
 
             }
         });

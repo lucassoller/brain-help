@@ -1,4 +1,4 @@
-package com.example.help.model;
+package com.brain.help.model;
 
 public class Card {
     private String id;

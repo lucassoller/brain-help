@@ -1,4 +1,4 @@
-package com.example.help.model;
+package com.brain.help.model;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -13,7 +13,7 @@ public class Fotografia   implements Serializable {
 
     private String lembrancas;
 
-    private Diagnosticado diagnosticado;
+    private DependenteDTO dependenteDto;
 
     private String foto;
 
@@ -57,20 +57,20 @@ public class Fotografia   implements Serializable {
         this.lembrancas = lembrancas;
     }
 
-    public Diagnosticado getDiagnosticado() {
-        return diagnosticado;
+    public DependenteDTO getDependente() {
+        return dependenteDto;
     }
 
-    public void setDiagnosticado(Diagnosticado diagnosticado) {
-        this.diagnosticado = diagnosticado;
+    public void setDependente(DependenteDTO dependenteDto) {
+        this.dependenteDto = dependenteDto;
     }
 
-    public Fotografia(Integer codFotografia, String lugar, Date data, String lembrancas, Diagnosticado diagnosticado, String foto) {
+    public Fotografia(Integer codFotografia, String lugar, Date data, String lembrancas, DependenteDTO dependenteDto, String foto) {
         this.codFotografia = codFotografia;
         this.lugar = lugar;
         this.data = data;
         this.lembrancas = lembrancas;
-        this.diagnosticado = diagnosticado;
+        this.dependenteDto = dependenteDto;
         this.foto = foto;
     }
 

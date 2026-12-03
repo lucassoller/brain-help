@@ -15,5 +15,5 @@ public class LoginResponseDTO {
 	private Long id;
 	private String nome;
 	private String email;
-	private String role; // "ROLE_MEDICO" ou "ROLE_DEPENDENTE"
+	private String role;
 }

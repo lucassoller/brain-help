@@ -1,4 +1,4 @@
-package com.example.help.model.enumerated;
+package com.brain.help.model.enumerated;
 
 import java.io.Serializable;
 

@@ -1,4 +1,4 @@
-package com.example.help;
+package com.brain.help;
 
 import org.junit.Test;
 

@@ -50,7 +50,7 @@ public class MedicoController {
 
 	@PutMapping("/editar/{id}")
 	public ResponseEntity<MedicoResponseDTO> editarPorId(@Valid @RequestBody MedicoEdicaoDTO dto,
-														 @PathVariable Long id) throws Exception {
+														 @PathVariable Long id) {
 		return ResponseEntity.ok(medicoService.atualizar(id, dto));
 	}
 

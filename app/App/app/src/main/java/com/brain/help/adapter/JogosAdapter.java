@@ -1,4 +1,4 @@
-package com.example.help.adapter;
+package com.brain.help.adapter;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -14,9 +14,9 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.example.help.R;
-import com.example.help.activity.JogoDaMemoriaActivity;
-import com.example.help.model.Atividade;
+import com.brain.help.R;
+import com.brain.help.activity.JogoDaMemoriaActivity;
+import com.brain.help.model.Atividade;
 import java.util.List;
 
 public class JogosAdapter extends ArrayAdapter<Atividade> {

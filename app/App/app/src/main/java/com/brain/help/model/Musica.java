@@ -1,4 +1,4 @@
-package com.example.help.model;
+package com.brain.help.model;
 
 import java.io.Serializable;
 
@@ -12,7 +12,7 @@ public class Musica implements Serializable {
 
     private String lembrancas;
 
-    private Diagnosticado diagnosticado;
+    private DependenteDTO dependenteDto;
 
     public Integer getCodMusica() {
         return codMusica;
@@ -46,22 +46,22 @@ public class Musica implements Serializable {
         this.lembrancas = lembrancas;
     }
 
-    public Diagnosticado getDiagnosticado() {
-        return diagnosticado;
+    public DependenteDTO getDependente() {
+        return dependenteDto;
     }
 
-    public void setDiagnosticado(Diagnosticado diagnosticado) {
-        this.diagnosticado = diagnosticado;
+    public void setDependente(DependenteDTO dependenteDto) {
+        this.dependenteDto = dependenteDto;
     }
 
     public Musica(Integer codMusica, String nome, String cantor, String lembrancas,
-                  Diagnosticado diagnosticado) {
+                  DependenteDTO dependenteDto) {
         super();
         this.codMusica = codMusica;
         this.nome = nome;
         this.cantor = cantor;
         this.lembrancas = lembrancas;
-        this.diagnosticado = diagnosticado;
+        this.dependenteDto = dependenteDto;
     }
 
     public Musica() {

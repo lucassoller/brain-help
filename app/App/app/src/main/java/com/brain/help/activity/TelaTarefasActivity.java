@@ -1,4 +1,4 @@
-package com.example.help.activity;
+package com.brain.help.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -14,12 +14,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-import com.example.help.R;
-import com.example.help.adapter.TarefasAdapter;
-import com.example.help.model.Tarefa;
-import com.example.help.service.TarefaService;
-import com.example.help.util.MyErrorMessage;
-import com.example.help.util.RetrofitUtils;
+import com.brain.help.R;
+import com.brain.help.adapter.TarefasAdapter;
+import com.brain.help.model.Tarefa;
+import com.brain.help.service.TarefaService;
+import com.brain.help.util.MyErrorMessage;
+import com.brain.help.util.RetrofitUtils;
 import com.google.gson.Gson;
 import java.util.ArrayList;
 import java.util.List;

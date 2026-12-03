@@ -1,6 +1,6 @@
-package com.example.help.data;
+package com.brain.help.data;
 
-import com.example.help.data.model.LoggedInUser;
+import com.brain.help.data.model.LoggedInUser;
 
 /**
  * Class that requests authentication and user information from the remote data source and

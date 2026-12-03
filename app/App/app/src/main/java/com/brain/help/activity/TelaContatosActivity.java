@@ -1,4 +1,4 @@
-package com.example.help.activity;
+package com.brain.help.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -11,12 +11,12 @@ import android.widget.Button;
 import android.widget.ListView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import com.example.help.R;
-import com.example.help.adapter.ContatosAdapter;
-import com.example.help.model.Vinculo;
-import com.example.help.service.VinculoService;
-import com.example.help.util.MyErrorMessage;
-import com.example.help.util.RetrofitUtils;
+import com.brain.help.R;
+import com.brain.help.adapter.ContatosAdapter;
+import com.brain.help.model.Vinculo;
+import com.brain.help.service.VinculoService;
+import com.brain.help.util.MyErrorMessage;
+import com.brain.help.util.RetrofitUtils;
 import com.google.gson.Gson;
 import java.util.List;
 import java.util.ArrayList;

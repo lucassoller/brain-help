@@ -1,4 +1,4 @@
-package com.example.help.activity;
+package com.brain.help.activity;
 
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -16,15 +16,15 @@ import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import com.example.help.R;
-import com.example.help.model.Endereco;
-import com.example.help.model.Vinculo;
-import com.example.help.model.enumerated.Sexo;
-import com.example.help.service.VinculoService;
-import com.example.help.util.BitmapUtils;
-import com.example.help.util.ImagePickerUtils;
-import com.example.help.util.MyErrorMessage;
-import com.example.help.util.RetrofitUtils;
+import com.brain.help.R;
+import com.brain.help.model.EnderecoDTO;
+import com.brain.help.model.Vinculo;
+import com.brain.help.model.enumerated.Sexo;
+import com.brain.help.service.VinculoService;
+import com.brain.help.util.BitmapUtils;
+import com.brain.help.util.ImagePickerUtils;
+import com.brain.help.util.MyErrorMessage;
+import com.brain.help.util.RetrofitUtils;
 import com.google.gson.Gson;
 import com.mobsandgeeks.saripaar.ValidationError;
 import com.mobsandgeeks.saripaar.Validator;
@@ -98,11 +98,17 @@ public class TelaContatoCardActivity extends AppCompatActivity implements Valida
             this.etCidade.setText(this.vinculo.getEndereco().getCidade());
             this.etBairro.setText(this.vinculo.getEndereco().getBairro());
             this.etCep.setText(this.vinculo.getEndereco().getCep());
-            if(this.vinculo.getSexo().equals(Sexo.M)){
+            if(this.vinculo.getSexo().equals(Sexo.MASCULINO)){
                 rbSexoSelecionado = findViewById(R.id.rb_masculino);
                 rbSexoSelecionado.setChecked(true);
-            }else {
+            }else if(this.vinculo.getSexo().equals(Sexo.FEMININO)){
                 rbSexoSelecionado = findViewById(R.id.rb_feminino);
+                rbSexoSelecionado.setChecked(true);
+            }else if(this.vinculo.getSexo().equals(Sexo.OUTRO)){
+                rbSexoSelecionado = findViewById(R.id.rb_outro);
+                rbSexoSelecionado.setChecked(true);
+            }else{
+                rbSexoSelecionado = findViewById(R.id.rb_nao_informar);
                 rbSexoSelecionado.setChecked(true);
             }
             for(int i = 0; i < strEstados.length; i++){
@@ -160,7 +166,7 @@ public class TelaContatoCardActivity extends AppCompatActivity implements Valida
         this.etSobrenome = findViewById(R.id.et_sobrenome);
         this.etVinculo = findViewById(R.id.et_vinculo);
         this.etTelefone = findViewById(R.id.et_telefone);
-        this.etIdade = findViewById(R.id.et_idade);
+        this.etIdade = findViewById(R.id.et_data_nascimento);
         this.etLembrancas = findViewById(R.id.et_lembrancas);
         this.etLogradouro = findViewById(R.id.et_logradouro);
         this.etNumero = findViewById(R.id.et_numero);
@@ -186,25 +192,29 @@ public class TelaContatoCardActivity extends AppCompatActivity implements Valida
         this.vinculo.setTelefone(this.etTelefone.getText().toString());
         this.vinculo.setIdade(Integer.parseInt(this.etIdade.getText().toString()));
         if(this.rbSexoSelecionado.getText().toString().equals("Masculino")){
-            this.vinculo.setSexo(Sexo.M);
+            this.vinculo.setSexo(Sexo.MASCULINO);
+        }else if(this.rbSexoSelecionado.getText().toString().equals("Feminino")){
+            this.vinculo.setSexo(Sexo.FEMININO);
+        }else if(this.rbSexoSelecionado.getText().toString().equals("Outro")){
+            this.vinculo.setSexo(Sexo.OUTRO);
         }else{
-            this.vinculo.setSexo(Sexo.F);
+            this.vinculo.setSexo(Sexo.NAO_INFORMADO);
         }
         this.vinculo.setLembrancas(this.etLembrancas.getText().toString());
-        Endereco endereco;
+        EnderecoDTO enderecoDTO;
         if(this.vinculo.getEndereco() == null){
-            endereco = new Endereco();
+            enderecoDTO = new EnderecoDTO();
         }else{
-            endereco = this.vinculo.getEndereco();
+            enderecoDTO = this.vinculo.getEndereco();
         }
-        endereco.setLogradouro(this.etLogradouro.getText().toString());
-        endereco.setNumero(Integer.parseInt(this.etNumero.getText().toString()));
-        endereco.setEstado(this.spEstados.getSelectedItem().toString());
-        endereco.setCidade(this.etCidade.getText().toString());
-        endereco.setBairro(this.etBairro.getText().toString());
-        endereco.setCep(this.etCep.getText().toString());
-        endereco.setTitulo("Endereço de "+ vinculo.getNome());
-        this.vinculo.setEndereco(endereco);
+        enderecoDTO.setLogradouro(this.etLogradouro.getText().toString());
+        enderecoDTO.setNumero(Integer.parseInt(this.etNumero.getText().toString()));
+        enderecoDTO.setEstado(this.spEstados.getSelectedItem().toString());
+        enderecoDTO.setCidade(this.etCidade.getText().toString());
+        enderecoDTO.setBairro(this.etBairro.getText().toString());
+        enderecoDTO.setCep(this.etCep.getText().toString());
+        enderecoDTO.setTitulo("Endereço de "+ vinculo.getNome());
+        this.vinculo.setEndereco(enderecoDTO);
         if(foto != null){
             vinculo.setFoto(BitmapUtils.bitmapToBase64(foto));
         }

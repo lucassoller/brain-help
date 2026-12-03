@@ -1,4 +1,4 @@
-package com.example.help.model.dto;
+package com.brain.help.model.dto;
 
 public class RedefinicaoSenhaRequestDto {
 

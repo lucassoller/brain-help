@@ -1,6 +1,6 @@
-package com.example.help.model;
+package com.brain.help.model;
 
-import com.example.help.model.enumerated.TipoAtividade;
+import com.brain.help.model.enumerated.TipoAtividade;
 import java.io.Serializable;
 
 public class Atividade implements Serializable {

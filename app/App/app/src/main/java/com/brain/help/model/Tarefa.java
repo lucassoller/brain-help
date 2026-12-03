@@ -1,6 +1,6 @@
-package com.example.help.model;
+package com.brain.help.model;
 
-import com.example.help.model.enumerated.StatusTarefa;
+import com.brain.help.model.enumerated.StatusTarefa;
 import java.io.Serializable;
 import java.util.Date;
 
@@ -11,7 +11,7 @@ public class Tarefa implements Serializable {
     private String descricao;
     private Date dataRealizacao;
     private StatusTarefa statusTarefa;
-    private Diagnosticado diagnosticado;
+    private DependenteDTO dependenteDto;
 
     public Integer getCodTarefa() {
         return codTarefa;
@@ -45,12 +45,12 @@ public class Tarefa implements Serializable {
         this.dataRealizacao = dataRealizacao;
     }
 
-    public Diagnosticado getDiagnosticado() {
-        return diagnosticado;
+    public DependenteDTO getDependente() {
+        return dependenteDto;
     }
 
-    public void setDiagnosticado(Diagnosticado diagnosticado) {
-        this.diagnosticado = diagnosticado;
+    public void setDependente(DependenteDTO dependenteDto) {
+        this.dependenteDto = dependenteDto;
     }
 
     public StatusTarefa getStatusTarefa() {
@@ -62,14 +62,14 @@ public class Tarefa implements Serializable {
     }
 
     public Tarefa(Integer codTarefa, String tarefa, String descricao, Date dataRealizacao, StatusTarefa statusTarefa,
-                  Diagnosticado diagnosticado) {
+                  DependenteDTO dependenteDto) {
         super();
         this.codTarefa = codTarefa;
         this.tarefa = tarefa;
         this.descricao = descricao;
         this.dataRealizacao = dataRealizacao;
         this.statusTarefa = statusTarefa;
-        this.diagnosticado = diagnosticado;
+        this.dependenteDto = dependenteDto;
     }
 
     public Tarefa() {

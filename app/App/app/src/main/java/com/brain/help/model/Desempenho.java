@@ -1,6 +1,6 @@
-package com.example.help.model;
+package com.brain.help.model;
 
-import com.example.help.model.enumerated.AvaliacaoDesempenho;
+import com.brain.help.model.enumerated.AvaliacaoDesempenho;
 import java.io.Serializable;
 import java.util.Date;
 
@@ -16,7 +16,7 @@ public class Desempenho implements Serializable {
 
     private AvaliacaoDesempenho avaliacaoDesempenho;
 
-    private Diagnosticado diagnosticado;
+    private DependenteDTO dependenteDto;
 
     public Integer getCodDesempenho() {
         return codDesempenho;
@@ -50,12 +50,12 @@ public class Desempenho implements Serializable {
         this.avaliacaoDesempenho = avaliacaoDesempenho;
     }
 
-    public Diagnosticado getDiagnosticado() {
-        return diagnosticado;
+    public DependenteDTO getDependente() {
+        return dependenteDto;
     }
 
-    public void setDiagnosticado(Diagnosticado diagnosticado) {
-        this.diagnosticado = diagnosticado;
+    public void setDependente(DependenteDTO dependenteDto) {
+        this.dependenteDto = dependenteDto;
     }
 
     public int getPontuacao() {
@@ -67,14 +67,14 @@ public class Desempenho implements Serializable {
     }
 
     public Desempenho(Integer codDesempenho, String atividade, int pontuacao, Date dataRealizacao,
-                      AvaliacaoDesempenho avaliacaoDesempenho, Diagnosticado diagnosticado) {
+                      AvaliacaoDesempenho avaliacaoDesempenho, DependenteDTO dependenteDto) {
         super();
         this.codDesempenho = codDesempenho;
         this.atividade = atividade;
         this.pontuacao = pontuacao;
         this.dataRealizacao = dataRealizacao;
         this.avaliacaoDesempenho = avaliacaoDesempenho;
-        this.diagnosticado = diagnosticado;
+        this.dependenteDto = dependenteDto;
     }
 
     public Desempenho() {

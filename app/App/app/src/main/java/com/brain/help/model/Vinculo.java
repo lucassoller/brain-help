@@ -1,6 +1,6 @@
-package com.example.help.model;
+package com.brain.help.model;
 
-import com.example.help.model.enumerated.Sexo;
+import com.brain.help.model.enumerated.Sexo;
 import java.io.Serializable;
 
 public class Vinculo implements Serializable {
@@ -14,8 +14,8 @@ public class Vinculo implements Serializable {
     private Sexo sexo;
     private int idade;
     private boolean contatoEmergencia;
-    private Endereco endereco;
-    private Diagnosticado diagnosticado;
+    private EnderecoDTO enderecoDTO;
+    private DependenteDTO dependenteDto;
     private Fotografia fotografia;
     private String foto;
 
@@ -75,12 +75,12 @@ public class Vinculo implements Serializable {
         this.idade = idade;
     }
 
-    public Diagnosticado getDiagnosticado() {
-        return diagnosticado;
+    public DependenteDTO getDependente() {
+        return dependenteDto;
     }
 
-    public void setDiagnosticado(Diagnosticado diagnosticado) {
-        this.diagnosticado = diagnosticado;
+    public void setDependente(DependenteDTO dependenteDto) {
+        this.dependenteDto = dependenteDto;
     }
 
     public String getLembrancas() {
@@ -99,12 +99,12 @@ public class Vinculo implements Serializable {
         this.contatoEmergencia = contatoEmergencia;
     }
 
-    public Endereco getEndereco() {
-        return endereco;
+    public EnderecoDTO getEndereco() {
+        return enderecoDTO;
     }
 
-    public void setEndereco(Endereco endereco) {
-        this.endereco = endereco;
+    public void setEndereco(EnderecoDTO enderecoDTO) {
+        this.enderecoDTO = enderecoDTO;
     }
 
     public Fotografia getFotografia() {
@@ -124,8 +124,8 @@ public class Vinculo implements Serializable {
     }
 
     public Vinculo(Integer codVinculo, String nome, String telefone, String sobrenome, String vinculo, Sexo sexo,
-                   int idade, boolean contatoEmergencia, Endereco endereco, String lembrancas,
-                   Diagnosticado diagnosticado, Fotografia fotografia, String foto) {
+                   int idade, boolean contatoEmergencia, EnderecoDTO enderecoDTO, String lembrancas,
+                   DependenteDTO dependenteDto, Fotografia fotografia, String foto) {
         super();
         this.codVinculo = codVinculo;
         this.nome = nome;
@@ -135,9 +135,9 @@ public class Vinculo implements Serializable {
         this.sexo = sexo;
         this.idade = idade;
         this.contatoEmergencia = contatoEmergencia;
-        this.endereco = endereco;
+        this.enderecoDTO = enderecoDTO;
         this.lembrancas = lembrancas;
-        this.diagnosticado = diagnosticado;
+        this.dependenteDto = dependenteDto;
         this.fotografia = fotografia;
         this.foto = foto;
     }

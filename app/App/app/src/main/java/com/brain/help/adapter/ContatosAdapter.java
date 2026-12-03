@@ -1,4 +1,4 @@
-package com.example.help.adapter;
+package com.brain.help.adapter;
 
 import android.app.Activity;
 import android.content.Context;
@@ -9,9 +9,9 @@ import android.widget.ArrayAdapter;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.example.help.R;
-import com.example.help.model.Vinculo;
-import com.example.help.util.BitmapUtils;
+import com.brain.help.R;
+import com.brain.help.model.Vinculo;
+import com.brain.help.util.BitmapUtils;
 import java.util.List;
 
 import de.hdodenhof.circleimageview.CircleImageView;

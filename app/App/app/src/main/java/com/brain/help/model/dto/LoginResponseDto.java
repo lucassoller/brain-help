@@ -1,9 +1,12 @@
-package com.example.help.model.dto;
+package com.brain.help.model.dto;
 
 public class LoginResponseDto {
 
     private String email;
     private String token;
+    private Long id;
+    private String nome;
+    private String role;
 
     public String getEmail() {
         return email;
@@ -21,10 +24,36 @@ public class LoginResponseDto {
         this.token = token;
     }
 
-    public LoginResponseDto(String email, String token) {
-        super();
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public LoginResponseDto(String email, String token, Long id, String nome, String role) {
         this.email = email;
         this.token = token;
+        this.id = id;
+        this.nome = nome;
+        this.role = role;
     }
 
     public LoginResponseDto() {

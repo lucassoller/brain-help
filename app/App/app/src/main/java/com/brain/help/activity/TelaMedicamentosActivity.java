@@ -1,4 +1,4 @@
-package com.example.help.activity;
+package com.brain.help.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -14,12 +14,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-import com.example.help.R;
-import com.example.help.adapter.MedicamentosAdapter;
-import com.example.help.model.Medicamento;
-import com.example.help.service.MedicamentoService;
-import com.example.help.util.MyErrorMessage;
-import com.example.help.util.RetrofitUtils;
+import com.brain.help.R;
+import com.brain.help.adapter.MedicamentosAdapter;
+import com.brain.help.model.Medicamento;
+import com.brain.help.service.MedicamentoService;
+import com.brain.help.util.MyErrorMessage;
+import com.brain.help.util.RetrofitUtils;
 import com.google.gson.Gson;
 import java.util.ArrayList;
 import java.util.List;

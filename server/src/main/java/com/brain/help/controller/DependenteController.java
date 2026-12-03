@@ -5,7 +5,6 @@ import java.util.List;
 import com.brain.help.dto.dependente.DependenteCardResponseDTO;
 import com.brain.help.dto.dependente.DependenteDTO;
 import com.brain.help.dto.dependente.DependenteResponseDTO;
-import com.brain.help.dto.medico.MedicoResponseDTO;
 import com.brain.help.dto.senha.MudancaSenhaDTO;
 import com.brain.help.service.DependenteService;
 import jakarta.validation.Valid;
@@ -20,11 +19,6 @@ import org.springframework.web.bind.annotation.*;
 public class DependenteController {
 
 	private final DependenteService dependenteService;
-
-	@PostMapping("/cadastrar")
-	public ResponseEntity<DependenteResponseDTO> cadastrar(@Valid @RequestBody DependenteDTO dto) throws Exception {
-		return ResponseEntity.status(HttpStatus.CREATED).body(dependenteService.criar(dto));
-	}
 
     @GetMapping("/buscar/todos")
 	public ResponseEntity<List<DependenteResponseDTO>> buscarTodos(){

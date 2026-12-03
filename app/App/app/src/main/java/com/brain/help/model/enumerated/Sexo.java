@@ -1,7 +1,10 @@
-package com.example.help.model.enumerated;
+package com.brain.help.model.enumerated;
 
 import java.io.Serializable;
 
 public enum Sexo implements Serializable {
-    M, F
+    MASCULINO,
+    FEMININO,
+    OUTRO,
+    NAO_INFORMADO
 }

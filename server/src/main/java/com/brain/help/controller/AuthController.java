@@ -1,11 +1,14 @@
 package com.brain.help.controller;
 
+import com.brain.help.dto.dependente.DependenteDTO;
+import com.brain.help.dto.dependente.DependenteResponseDTO;
 import com.brain.help.dto.login.LoginRequestDTO;
 import com.brain.help.dto.login.LoginResponseDTO;
 import com.brain.help.dto.medico.MedicoDTO;
 import com.brain.help.dto.medico.MedicoResponseDTO;
 import com.brain.help.dto.senha.RecuperarSenhaDTO;
 import com.brain.help.dto.senha.RedefinirSenhaDTO;
+import com.brain.help.service.DependenteService;
 import com.brain.help.service.LoginService;
 import com.brain.help.service.MedicoService;
 import com.brain.help.service.RecuperacaoSenhaService;
@@ -28,6 +31,7 @@ public class AuthController {
 	private final LoginService loginService;
 	private final RecuperacaoSenhaService recuperacaoSenhaService;
 	private final MedicoService medicoService;
+	private final DependenteService dependenteService;
 
 	@PostMapping("/login/medico")
 	public ResponseEntity<LoginResponseDTO> loginMedico(@Valid @RequestBody LoginRequestDTO dto) {
@@ -37,6 +41,11 @@ public class AuthController {
 	@PostMapping("/cadastrar/medico")
 	public ResponseEntity<MedicoResponseDTO> cadastrar(@Valid @RequestBody MedicoDTO dto) throws Exception {
 		return ResponseEntity.status(HttpStatus.CREATED).body(medicoService.criar(dto));
+	}
+
+	@PostMapping("/cadastrar/dependente")
+	public ResponseEntity<DependenteResponseDTO> cadastrar(@Valid @RequestBody DependenteDTO dto) throws Exception {
+		return ResponseEntity.status(HttpStatus.CREATED).body(dependenteService.criar(dto));
 	}
 
 	@PostMapping("/login/dependente")

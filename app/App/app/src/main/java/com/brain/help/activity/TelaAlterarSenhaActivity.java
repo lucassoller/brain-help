@@ -1,9 +1,5 @@
-package com.example.help.activity;
+package com.brain.help.activity;
 
-import androidx.appcompat.app.AppCompatActivity;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
@@ -13,91 +9,116 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
-import com.example.help.R;
-import com.example.help.model.dto.RedefinicaoSenhaRequestDto;
-import com.example.help.service.DiagnosticadoService;
-import com.example.help.util.MyErrorMessage;
-import com.example.help.util.RetrofitUtils;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.brain.help.R;
+import com.brain.help.model.MudancaSenhaDTO;
+import com.brain.help.service.DependenteService;
+import com.brain.help.util.MyErrorMessage;
+import com.brain.help.util.RetrofitUtils;
 import com.google.gson.Gson;
 import com.mobsandgeeks.saripaar.ValidationError;
 import com.mobsandgeeks.saripaar.Validator;
 import com.mobsandgeeks.saripaar.annotation.ConfirmPassword;
+import com.mobsandgeeks.saripaar.annotation.NotEmpty;
 import com.mobsandgeeks.saripaar.annotation.Password;
+
 import java.util.List;
 
-public class TelaAlterarSenhaActivity extends AppCompatActivity implements Validator.ValidationListener{
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
+public class TelaAlterarSenhaActivity extends AppCompatActivity implements Validator.ValidationListener {
 
     private Button btAlterar;
+
+    @NotEmpty(message = "Senha atual é obrigatória")
     private EditText etSenhaAtual;
-    @Password
+
+    @NotEmpty(message = "Nova senha é obrigatória")
+    @Password(message = "Senha inválida")
     private EditText etNovaSenha;
-    @ConfirmPassword
-    private EditText etConfimarSenha;
+
+    @ConfirmPassword(message = "As senhas não coincidem")
+    private EditText etConfirmarSenha;
+
     private Validator validator;
-    private RedefinicaoSenhaRequestDto redefinicaoSenha;
+    private MudancaSenhaDTO mudancaSenhaDTO;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_alterar_senha);
+        RetrofitUtils.init(this);
         this.inicializaComponentes();
-        btAlterar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                validator.validate();
-            }
-        });
+
+        btAlterar.setOnClickListener(v -> validator.validate());
     }
 
     @Override
     public void onValidationSucceeded() {
-        redefinicaoSenha = new RedefinicaoSenhaRequestDto();
-        redefinicaoSenha.setSenhaAtual(etSenhaAtual.getText().toString());
-        redefinicaoSenha.setSenha(etNovaSenha.getText().toString());
+        mudancaSenhaDTO = new MudancaSenhaDTO();
+        mudancaSenhaDTO.setSenhaAtual(etSenhaAtual.getText().toString());
+        mudancaSenhaDTO.setNovaSenha(etNovaSenha.getText().toString());
+        mudancaSenhaDTO.setConfirmarSenha(etConfirmarSenha.getText().toString());
         alterarSenha();
     }
 
     @Override
     public void onValidationFailed(List<ValidationError> listaErros) {
-        for(ValidationError erro:listaErros) {
+        for (ValidationError erro : listaErros) {
             View componente = erro.getView();
             String mensagem = erro.getCollatedErrorMessage(this);
-            if(componente instanceof EditText) {
-                // setar o erro no componente edittext
+            if (componente instanceof EditText) {
                 ((EditText) componente).setError(mensagem);
             }
         }
     }
 
-    private void inicializaComponentes(){
+    private void inicializaComponentes() {
         this.btAlterar = findViewById(R.id.bt_alterar_senha);
         this.etSenhaAtual = findViewById(R.id.et_senha_atual);
         this.etNovaSenha = findViewById(R.id.et_nova_senha);
-        this.etConfimarSenha = findViewById(R.id.et_confirmar_senha);
+        this.etConfirmarSenha = findViewById(R.id.et_confirmar_senha);
         this.validator = new Validator(this);
         validator.setValidationListener(this);
     }
 
-    private void alterarSenha(){
-        DiagnosticadoService diagnosticadoService = RetrofitUtils.retrofit.create(DiagnosticadoService.class);
-        diagnosticadoService.editarSenhaDiagnosticado(TelaInicialActivity.sp.getString("token", null), redefinicaoSenha).enqueue(new Callback<Void>() {
+    private void alterarSenha() {
+        DependenteService dependenteService = RetrofitUtils.retrofit.create(DependenteService.class);
+        dependenteService.editarSenha(mudancaSenhaDTO).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
-                if(response.isSuccessful()){
-                    Toast.makeText(TelaAlterarSenhaActivity.this, "Senha alterada!", Toast.LENGTH_SHORT).show();
+                if (response.isSuccessful()) {
+                    Toast.makeText(TelaAlterarSenhaActivity.this, "Senha alterada com sucesso!", Toast.LENGTH_SHORT).show();
                     finish();
-                }else{
-                    Gson gson = new Gson();
-                    MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                    Toast.makeText(TelaAlterarSenhaActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
+                } else {
+                    exibirErroApi(response);
                 }
             }
 
             @Override
             public void onFailure(Call<Void> call, Throwable t) {
-                Toast.makeText(getApplicationContext(), t.getMessage(), Toast.LENGTH_LONG).show();
+                Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    private void exibirErroApi(Response<?> response) {
+        try {
+            if (response.errorBody() != null) {
+                Gson gson = new Gson();
+                MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
+                if (message != null && message.getMessage() != null) {
+                    Toast.makeText(TelaAlterarSenhaActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
+                    return;
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        Toast.makeText(TelaAlterarSenhaActivity.this, "Erro ao alterar senha (" + response.code() + ")", Toast.LENGTH_SHORT).show();
     }
 
     @Override
@@ -111,25 +132,28 @@ public class TelaAlterarSenhaActivity extends AppCompatActivity implements Valid
     public boolean onOptionsItemSelected(MenuItem item) {
         int itemId = item.getItemId();
         if (itemId == R.id.perfil) {
-                Intent itTelaUsuario = new Intent(TelaAlterarSenhaActivity.this, TelaPerfilActivity.class);
-                itTelaUsuario.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaUsuario);
-                return true;
+            Intent itTelaUsuario = new Intent(TelaAlterarSenhaActivity.this, TelaPerfilActivity.class);
+            itTelaUsuario.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            startActivity(itTelaUsuario);
+            return true;
         } else if (itemId == R.id.desempenhos) {
-                Intent itTelaDesempenho = new Intent(TelaAlterarSenhaActivity.this, TelaDesempenhosActivity.class);
-                itTelaDesempenho.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaDesempenho);
-                return true;
+            Intent itTelaDesempenho = new Intent(TelaAlterarSenhaActivity.this, TelaDesempenhosActivity.class);
+            itTelaDesempenho.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            startActivity(itTelaDesempenho);
+            return true;
         } else if (itemId == R.id.sair) {
+            RetrofitUtils.limparToken();
+            if (TelaInicialActivity.editor != null) {
                 TelaInicialActivity.editor.remove("token");
                 TelaInicialActivity.editor.remove("email");
-                TelaInicialActivity.editor.commit();
+                TelaInicialActivity.editor.apply();
+            }
 
-                Intent itTelaInicial = new Intent(TelaAlterarSenhaActivity.this, TelaInicialActivity.class);
-                itTelaInicial.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaInicial);
-                finish();
-                return true;
+            Intent itTelaInicial = new Intent(TelaAlterarSenhaActivity.this, TelaInicialActivity.class);
+            itTelaInicial.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(itTelaInicial);
+            finish();
+            return true;
         }
         return false;
     }

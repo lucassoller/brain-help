@@ -1,11 +1,11 @@
-package com.example.help.util;
+package com.brain.help.util;
 
 import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
-import com.example.help.model.Medicamento;
-import com.example.help.model.Tarefa;
+import com.brain.help.model.Medicamento;
+import com.brain.help.model.Tarefa;
 
 import java.util.Date;
 

@@ -1,84 +1,499 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AndroidLayouts">
+    <shared>
+      <config>
+        <device id="Nexus 6" />
+        <device id="_device_class_phone" />
+        <device id="pixel_4" />
+        <device id="_device_class_tablet" />
+        <device id="pixel_9" />
+      </config>
+    </shared>
+    <layouts>
+      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/activity_alterar_senha.xml">
+        <config>
+          <theme>@style/AppTheme</theme>
+        </config>
+      </layout>
+      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/activity_jogo_da_memoria.xml">
+        <config>
+          <theme>@style/AppTheme</theme>
+        </config>
+      </layout>
+      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/activity_main.xml">
+        <config>
+          <theme>@style/AppTheme</theme>
+        </config>
+      </layout>
+      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/activity_tela_cadastro.xml">
+        <config>
+          <theme>@style/AppTheme</theme>
+        </config>
+      </layout>
+      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/activity_tela_cadastro_inicial.xml">
+        <config>
+          <theme>@style/AppTheme</theme>
+        </config>
+      </layout>
+      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/activity_tela_chatbot.xml">
+        <config>
+          <theme>@style/AppTheme</theme>
+        </config>
+      </layout>
+      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/activity_tela_contato_card.xml">
+        <config>
+          <theme>@style/AppTheme</theme>
+        </config>
+      </layout>
+      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/activity_tela_contatos.xml">
+        <config>
+          <theme>@style/AppTheme</theme>
+        </config>
+      </layout>
+      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/activity_tela_home.xml">
+        <config>
+          <theme>@style/AppTheme</theme>
+        </config>
+      </layout>
+      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/activity_tela_login.xml">
+        <config>
+          <theme>@style/AppTheme</theme>
+        </config>
+      </layout>
+    </layouts>
+  </component>
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="BackendCodeEditorMiscSettings">
+    <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="1c429428-5df5-4407-9baa-6fe12ccb7e3a" name="Default Changelist" comment="" />
-    <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
+    <list default="true" id="ddfb9aca-2396-4016-b8ae-a5a8c01716af" name="Changes" comment="atualizando android versao mais recente">
+      <change beforePath="$PROJECT_DIR$/.idea/BrainHelp App.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/codeStyles/Project.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/App/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/App/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/App/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/build.gradle" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/proguard-rules.pro" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/androidTest/java/com/brain/help/ExampleInstrumentedTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/AndroidManifest.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/ic_brain_help-web.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/JogoDaMemoriaActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaAlterarSenhaActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaCadastroActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaCadastroInicialActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaChatbotActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaContatoCardActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaContatosActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaDesempenhosActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaEnderecoCardActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaEnderecosActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaFotoCardActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaFotosActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaHomeActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaInicialActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaJogosActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaLoginActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaMedicamentoCardActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaMedicamentosActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaMusicaCardActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaMusicasActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaPerfilActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaTarefaCardActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/activity/TelaTarefasActivity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/adapter/ContatosAdapter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/adapter/DesempenhosAdapter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/adapter/EnderecosAdapter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/adapter/FotografiasAdapter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/adapter/JogosAdapter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/adapter/MedicamentosAdapter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/adapter/TarefasAdapter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/data/LoginDataSource.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/data/LoginRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/data/Result.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/data/model/LoggedInUser.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/Atividade.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/Card.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/Desempenho.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/Diagnosticado.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/Endereco.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/Fotografia.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/Medicamento.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/Medico.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/Musica.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/Tarefa.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/Vinculo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/dto/LoginRequestDto.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/dto/LoginResponseDto.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/dto/RedefinicaoSenhaRequestDto.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/enumerated/AvaliacaoDesempenho.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/enumerated/EstagioAlzheimer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/enumerated/Frequencia.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/enumerated/Medida.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/enumerated/Sexo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/enumerated/StatusTarefa.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/enumerated/TipoAtividade.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/model/enumerated/TipoDuracao.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/service/AtividadeService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/service/DesempenhoService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/service/DiagnosticadoService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/service/EnderecoService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/service/FotografiaService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/service/LoginService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/service/MedicamentoService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/service/MusicaService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/service/TarefaService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/service/VinculoService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/util/AlarmReceiver.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/util/AlarmSender.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/util/BitmapUtils.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/util/ImagePickerUtils.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/util/MyErrorMessage.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/util/RetrofitUtils.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/util/SharedPreferencesUtils.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable-v24/brain.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable-v24/ic_launcher_foreground.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/add_photo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/add_photo_128.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/album.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/border.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/button_corner.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/button_corner_purple.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/button_corner_red.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/button_corner_white.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/chatbot.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/contatos.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/google.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/house.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/ic_launcher_background.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/image_corner.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/image_corner_white.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/logo2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/logo_brain.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/medicine.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/memory_card.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/music.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/my_user.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/puzzle.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/search.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/search32.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/search64.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/sem_foto.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/tarefas.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/drawable/user.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_alterar_senha.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_jogo_da_memoria.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_main.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_cadastro.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_cadastro_inicial.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_chatbot.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_contato_card.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_contatos.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_desempenhos.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_edicao.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_endereco_card.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_enderecos.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_foto_card.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_fotos.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_home.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_jogos.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_login.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_medicamento_card.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_medicamentos.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_musica_card.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_musicas.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_tarefa_card.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/activity_tela_tarefas.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/list_contatos.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/list_desempenhos.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/list_enderecos.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/list_fotos.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/list_jogos.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/list_medicamentos.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/layout/list_tarefas.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/menu/navigation_menu.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-anydpi-v26/ic_brain_help.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-anydpi-v26/ic_brain_help_round.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-hdpi/ic_brain_help.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-hdpi/ic_brain_help_foreground.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-hdpi/ic_brain_help_round.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-hdpi/ic_launcher.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-hdpi/ic_launcher_round.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-mdpi/ic_brain_help.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-mdpi/ic_brain_help_foreground.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-mdpi/ic_brain_help_round.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-mdpi/ic_launcher.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-mdpi/ic_launcher_round.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-xhdpi/ic_brain_help.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-xhdpi/ic_brain_help_foreground.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-xhdpi/ic_brain_help_round.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-xhdpi/ic_launcher.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-xxhdpi/ic_brain_help.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-xxhdpi/ic_brain_help_foreground.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-xxhdpi/ic_brain_help_round.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-xxhdpi/ic_launcher.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-xxxhdpi/ic_brain_help.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-xxxhdpi/ic_brain_help_foreground.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-xxxhdpi/ic_brain_help_round.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/values/colors.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/values/dimens.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/values/ic_brain_help_background.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/values/strings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/values/styles.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/xml/network_security_config.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/res/xml/paths.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/test/java/com/brain/help/ExampleUnitTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="DefaultGradleProjectSettings">
-    <option name="testRunner" value="GRADLE" />
-    <option name="delegatedBuild" value="true" />
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="198" />
+    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
+  </component>
+  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[PhysicalDevice::serial=Y99XFIKN6PWOFAVK]" />
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="ExternalProjectsManager">
+    <system id="GRADLE">
+      <state>
+        <task path="$PROJECT_DIR$">
+          <activation />
+        </task>
+        <projects_view>
+          <tree_state>
+            <expand>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="App" type="f1a62948:ProjectNode" />
+              </path>
+            </expand>
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
-  <component name="ProjectFrameBounds" extendedState="6">
-    <option name="x" value="10" />
-    <option name="y" value="20" />
-    <option name="width" value="1346" />
-    <option name="height" value="728" />
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;lucassoller&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/lucassoller/brain-help.git&quot;,
+    &quot;accountId&quot;: &quot;0e8e125a-efd0-4f17-b19c-65ee64ace657&quot;
+  }
+}</component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
   </component>
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
-  <component name="ProjectView">
-    <navigator currentView="ProjectPane" proportions="" version="1">
-      <foldersAlwaysOnTop value="true" />
-    </navigator>
-    <panes>
-      <pane id="Scope" />
-      <pane id="ProjectPane" />
-      <pane id="PackagesPane" />
-    </panes>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="4.427631671854583E-76" />
+      <entry key="MS500" value="8.496387221262885E-16" />
+      <entry key="S2" value="1.7072950228740982E-4" />
+      <entry key="S5" value="0.031111677599631085" />
+      <entry key="S10" value="0.1763850291292768" />
+      <entry key="S30" value="0.5666602654413567" />
+      <entry key="S60" value="1.0657050491297553" />
+      <entry key="M2" value="3.566938405484235" />
+      <entry key="M5" value="11.320795879740421" />
+      <entry key="M10" value="17.77949261406267" />
+      <entry key="M15" value="21.441625538021924" />
+      <entry key="M30" value="27.80548907210839" />
+      <entry key="H1" value="33.51539101137859" />
+      <entry key="H2" value="37.618947199342664" />
+      <entry key="H4" value="40.12194077086815" />
+      <entry key="D1" value="42.491488445686066" />
+      <entry key="W1" value="42.926609667891256" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0" />
+      <entry key="M10" value="1.0" />
+      <entry key="M15" value="1.0" />
+      <entry key="M30" value="1.0" />
+      <entry key="H1" value="1.0" />
+      <entry key="H2" value="1.0" />
+      <entry key="H4" value="1.0" />
+      <entry key="D1" value="1.0" />
+      <entry key="W1" value="1.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.1075354320953773E-9" />
+      <entry key="MS500" value="0.016176014435021997" />
+      <entry key="S2" value="0.35677755733237165" />
+      <entry key="S5" value="0.6913923331329271" />
+      <entry key="S10" value="0.9849733688323495" />
+      <entry key="S30" value="1.494802502738569" />
+      <entry key="S60" value="2.0282344932719827" />
+      <entry key="M2" value="4.547497767431061" />
+      <entry key="M5" value="12.312421778641246" />
+      <entry key="M10" value="18.774644504310533" />
+      <entry key="M15" value="22.437824999611973" />
+      <entry key="M30" value="28.80288733449989" />
+      <entry key="H1" value="34.5137418977652" />
+      <entry key="H2" value="38.61799782233096" />
+      <entry key="H4" value="41.1214285526678" />
+      <entry key="D1" value="43.49139723040061" />
+      <entry key="W1" value="43.92659648498354" />
+    </decayedShown>
   </component>
-  <component name="PropertiesComponent">
-    <property name="android.sdk.path" value="$USER_HOME$/AppData/Local/Android/Sdk" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/App" />
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
-  <component name="RunDashboard">
-    <option name="ruleStates">
-      <list>
-        <RuleState>
-          <option name="name" value="ConfigurationTypeDashboardGroupingRule" />
-        </RuleState>
-        <RuleState>
-          <option name="name" value="StatusDashboardGroupingRule" />
-        </RuleState>
-      </list>
-    </option>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MTbSBd10SsjpmgRKRQk1xj2mx5" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
   </component>
-  <component name="SvnConfiguration">
-    <configuration />
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
+    "Android App.app.executor": "Run",
+    "CidrDebugProfileConversion": "true",
+    "Gradle.Upgrade Gradle wrapper.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.RadMigrateCodeStyle": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "master",
+    "ignore.virus.scanning.warn.message": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/Pichau/Desktop/brain-help/app",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "to.speed.mode.migration.done": "true"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="app" type="AndroidRunConfigurationType" factoryName="Android App" activateToolWindowBeforeRun="false">
+      <module name="App.app" />
+      <option name="ANDROID_RUN_CONFIGURATION_SCHEMA_VERSION" value="1" />
+      <option name="DEPLOY" value="true" />
+      <option name="DEPLOY_APK_FROM_BUNDLE" value="false" />
+      <option name="DEPLOY_AS_INSTANT" value="false" />
+      <option name="ARTIFACT_NAME" value="" />
+      <option name="PM_INSTALL_OPTIONS" value="" />
+      <option name="ALL_USERS" value="false" />
+      <option name="ALWAYS_INSTALL_WITH_PM" value="false" />
+      <option name="ALLOW_ASSUME_VERIFIED" value="false" />
+      <option name="CLEAR_APP_STORAGE" value="false" />
+      <option name="DYNAMIC_FEATURES_DISABLED_LIST" value="" />
+      <option name="ACTIVITY_EXTRA_FLAGS" value="" />
+      <option name="MODE" value="default_activity" />
+      <option name="RESTORE_ENABLED" value="false" />
+      <option name="RESTORE_FILE" value="" />
+      <option name="RESTORE_FRESH_INSTALL_ONLY" value="false" />
+      <option name="CLEAR_LOGCAT" value="false" />
+      <option name="SHOW_LOGCAT_AUTOMATICALLY" value="false" />
+      <option name="TARGET_SELECTION_MODE" value="DEVICE_AND_SNAPSHOT_COMBO_BOX" />
+      <option name="DEBUGGER_TYPE" value="Java" />
+      <Java>
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+        <option name="DEBUG_SANDBOX_SDK" value="false" />
+      </Java>
+      <Profilers>
+        <option name="ADVANCED_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_CPU_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_CPU_PROFILING_CONFIGURATION_NAME" value="Java/Kotlin Method Sample (legacy)" />
+        <option name="STARTUP_NATIVE_MEMORY_PROFILING_ENABLED" value="false" />
+        <option name="NATIVE_MEMORY_SAMPLE_RATE_BYTES" value="2048" />
+      </Profilers>
+      <option name="DEEP_LINK" value="" />
+      <option name="ACTIVITY" value="" />
+      <option name="ACTIVITY_CLASS" value="" />
+      <option name="SEARCH_ACTIVITY_IN_GLOBAL_SCOPE" value="false" />
+      <option name="SKIP_ACTIVITY_VALIDATION" value="false" />
+      <method v="2">
+        <option name="Android.Gradle.BeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-34e2839f716b-intellij.indexing.shared.core-IU-262.9437.185" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.9437.185" />
+      </set>
+    </attachedChunks>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="1c429428-5df5-4407-9baa-6fe12ccb7e3a" name="Default Changelist" comment="" />
-      <created>1571655116517</created>
+      <changelist id="ddfb9aca-2396-4016-b8ae-a5a8c01716af" name="Changes" comment="" />
+      <created>1795377503367</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1571655116517</updated>
+      <updated>1795377503367</updated>
     </task>
     <servers />
   </component>
-  <component name="ToolWindowManager">
-    <frame x="-8" y="-8" width="1168" height="840" extended-state="6" />
-    <layout>
-      <window_info id="Captures" order="0" weight="0.25" />
-      <window_info active="true" content_ui="combo" id="Project" order="1" visible="true" weight="0.32920355" />
-      <window_info id="Structure" order="2" side_tool="true" />
-      <window_info id="Image Layers" order="3" />
-      <window_info id="Designer" order="4" />
-      <window_info id="Resources Explorer" order="5" />
-      <window_info id="Capture Tool" order="6" />
-      <window_info id="Favorites" order="7" side_tool="true" />
-      <window_info anchor="bottom" id="Version Control" order="0" />
-      <window_info anchor="bottom" id="TODO" order="1" />
-      <window_info anchor="bottom" id="Terminal" order="2" />
-      <window_info anchor="bottom" id="Event Log" order="3" side_tool="true" />
-      <window_info anchor="right" id="Capture Analysis" order="0" />
-      <window_info anchor="right" id="Theme Preview" order="1" />
-      <window_info anchor="right" id="Palette&#9;" order="2" />
-    </layout>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.facetType" implementationName="android" />
+    <option featureType="dependencySupport" implementationName="executable:docker" />
+    <option featureType="com.intellij.configurationType" implementationName="AndroidRunConfigurationType" />
+    <option featureType="dependencySupport" implementationName="executable:kubectl" />
+    <option featureType="com.intellij.facetType" implementationName="android-gradle" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="atualizando android versao mais recente" />
+    <option name="LAST_COMMIT_MESSAGE" value="atualizando android versao mais recente" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

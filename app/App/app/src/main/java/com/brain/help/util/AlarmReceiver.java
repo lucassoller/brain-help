@@ -1,4 +1,4 @@
-package com.example.help.util;
+package com.brain.help.util;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -10,10 +10,10 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.os.Build;
 import android.provider.Settings;
-import com.example.help.activity.TelaHomeActivity;
-import com.example.help.activity.TelaMedicamentosActivity;
-import com.example.help.activity.TelaTarefasActivity;
-import com.example.help.R;
+import com.brain.help.activity.TelaHomeActivity;
+import com.brain.help.activity.TelaMedicamentosActivity;
+import com.brain.help.activity.TelaTarefasActivity;
+import com.brain.help.R;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 

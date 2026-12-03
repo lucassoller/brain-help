@@ -1,4 +1,4 @@
-package com.example.help.util;
+package com.brain.help.util;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ResolveInfo;
@@ -28,7 +28,7 @@ public class ImagePickerUtils {
         try {
             File fotoFile = createImageFile(ctx);
             if (fotoFile != null) {
-                Uri photoUri = FileProvider.getUriForFile(ctx, "com.example.app", fotoFile);
+                Uri photoUri = FileProvider.getUriForFile(ctx, "com.brain.help", fotoFile);
                 Intent takePhotoIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
                 takePhotoIntent.putExtra("return-data", true);
                 takePhotoIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoUri);

@@ -1,4 +1,4 @@
-package com.example.help.util;
+package com.brain.help.util;
 
 public class MyErrorMessage {
     private int code;

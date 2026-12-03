@@ -1,6 +1,6 @@
-package com.example.help.service;
+package com.brain.help.service;
 
-import com.example.help.model.Medicamento;
+import com.brain.help.model.Medicamento;
 import java.util.List;
 import retrofit2.Call;
 import retrofit2.http.Body;

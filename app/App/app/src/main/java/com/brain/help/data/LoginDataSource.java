@@ -1,6 +1,6 @@
-package com.example.help.data;
+package com.brain.help.data;
 
-import com.example.help.data.model.LoggedInUser;
+import com.brain.help.data.model.LoggedInUser;
 
 import java.io.IOException;
 

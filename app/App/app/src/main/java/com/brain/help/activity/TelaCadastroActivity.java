@@ -1,31 +1,30 @@
-package com.example.help.activity;
+package com.brain.help.activity;
 
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
-import com.example.help.R;
-import com.example.help.model.Diagnosticado;
-import com.example.help.model.Endereco;
-import com.example.help.model.dto.LoginRequestDto;
-import com.example.help.model.dto.LoginResponseDto;
-import com.example.help.model.enumerated.EstagioAlzheimer;
-import com.example.help.model.enumerated.Sexo;
-import com.example.help.service.DiagnosticadoService;
-import com.example.help.service.LoginService;
-import com.example.help.util.BitmapUtils;
-import com.example.help.util.ImagePickerUtils;
-import com.example.help.util.MyErrorMessage;
-import com.example.help.util.RetrofitUtils;
+
+import com.brain.help.R;
+import com.brain.help.model.DependenteDTO;
+import com.brain.help.model.dto.LoginRequestDto;
+import com.brain.help.model.dto.LoginResponseDto;
+import com.brain.help.model.enumerated.EstagioAlzheimer;
+import com.brain.help.model.enumerated.Sexo;
+import com.brain.help.service.DependenteService;
+import com.brain.help.service.LoginService;
+import com.brain.help.util.BitmapUtils;
+import com.brain.help.util.ImagePickerUtils;
+import com.brain.help.util.MyErrorMessage;
+import com.brain.help.util.RetrofitUtils;
 import com.google.gson.Gson;
 import com.mobsandgeeks.saripaar.ValidationError;
 import com.mobsandgeeks.saripaar.Validator;
@@ -34,58 +33,62 @@ import com.mobsandgeeks.saripaar.annotation.ConfirmPassword;
 import com.mobsandgeeks.saripaar.annotation.Email;
 import com.mobsandgeeks.saripaar.annotation.NotEmpty;
 import com.mobsandgeeks.saripaar.annotation.Password;
+
 import java.io.File;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
+
 import de.hdodenhof.circleimageview.CircleImageView;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class TelaCadastroActivity extends AppCompatActivity implements Validator.ValidationListener{
+public class TelaCadastroActivity extends AppCompatActivity implements Validator.ValidationListener {
 
     @NotEmpty(message = "Nome é obrigatório")
     private EditText etNome;
+
     @NotEmpty(message = "Sobrenome é obrigatório")
     private EditText etSobrenome;
+
     @NotEmpty(message = "Email é obrigatório")
     @Email(message = "Email incorreto")
     private EditText etEmail;
+
     @NotEmpty(message = "Senha é obrigatória")
     @Password
     private EditText etSenha;
+
     @ConfirmPassword(message = "As senhas não coincidem")
     private EditText etConfirmarSenha;
-    @NotEmpty(message = "Idade é obrigatória")
-    private EditText etIdade;
+
+    @NotEmpty(message = "Data de nascimento é obrigatória")
+    private EditText etDataNascimento;
+
     @NotEmpty(message = "Telefone é obrigatório")
     private EditText etTelefone;
+
     @NotEmpty(message = "Data do diagnóstico é obrigatória")
     private EditText etDataDiagnostico;
+
     private EditText etChaveSeguranca;
+
     @Checked(message = "Estágio Alzheimer é obrigatório")
     private RadioGroup rgEstagio;
+
     @Checked(message = "Sexo é obrigatório")
     private RadioGroup rgSexo;
+
     private RadioButton rbEstagioSelecionado;
     private RadioButton rbSexoSelecionado;
-    @NotEmpty(message = "Logradouro é obrigatório")
-    private EditText etLogradouro;
-    @NotEmpty(message = "Número é obrigatório")
-    private EditText etNumero;
-    @NotEmpty(message = "Cidade é obrigatória")
-    private EditText etCidade;
-    @NotEmpty(message = "Bairro é obrigatório")
-    private EditText etBairro;
-    private EditText etCep;
+
     private Button btCadastrar;
     private TextView tvLogar;
-    private Diagnosticado diagnosticado;
+    private DependenteDTO dependenteDto;
     private Validator validator;
-    private String [] strEstados = {"AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MT", "MS", "PA",
-            "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RS", "RR", "SC", "SE", "SP", "TO"};
-    private Spinner spEstados;
     private CircleImageView ivFoto;
     private Bitmap foto;
 
@@ -93,152 +96,139 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tela_cadastro);
+        RetrofitUtils.init(this);
         this.inicializaComponentes();
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, strEstados);
-        this.spEstados.setAdapter(adapter);
-        this.btCadastrar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                validator.validate();
-            }
+
+        this.btCadastrar.setOnClickListener(view -> validator.validate());
+
+        this.tvLogar.setOnClickListener(view -> {
+            Intent itTelaLogin = new Intent(TelaCadastroActivity.this, TelaLoginActivity.class);
+            startActivity(itTelaLogin);
+            finish();
         });
 
-        this.tvLogar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent itTelaLogin = new Intent(TelaCadastroActivity.this, TelaLoginActivity.class);
-                startActivity(itTelaLogin);
-                finish();
-            }
-        });
+        this.rgEstagio.setOnCheckedChangeListener((radioGroup, i) -> rbEstagioSelecionado = findViewById(i));
 
-        this.rgEstagio.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(RadioGroup radioGroup, int i) {
-                rbEstagioSelecionado = findViewById(i);
-            }
-        });
+        this.rgSexo.setOnCheckedChangeListener((radioGroup, i) -> rbSexoSelecionado = findViewById(i));
 
-        this.rgSexo.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(RadioGroup radioGroup, int i) {
-                rbSexoSelecionado = findViewById(i);
-            }
-        });
-
-        this.ivFoto.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent i = ImagePickerUtils.getPickImageIntent(TelaCadastroActivity.this);
-                startActivityForResult(i, ImagePickerUtils.PICK_FOTO_FROM_AVATAR);
-            }
+        this.ivFoto.setOnClickListener(view -> {
+            Intent i = ImagePickerUtils.getPickImageIntent(TelaCadastroActivity.this);
+            startActivityForResult(i, ImagePickerUtils.PICK_FOTO_FROM_AVATAR);
         });
     }
 
-    private void inicializaComponentes(){
+    private void inicializaComponentes() {
         this.etNome = findViewById(R.id.et_nome);
         this.etSobrenome = findViewById(R.id.et_sobrenome);
         this.etEmail = findViewById(R.id.et_email);
         this.etSenha = findViewById(R.id.et_senha);
         this.etConfirmarSenha = findViewById(R.id.et_confirmar_senha);
-        this.etIdade = findViewById(R.id.et_idade);
+        this.etDataNascimento = findViewById(R.id.et_data_nascimento);
         this.etTelefone = findViewById(R.id.et_telefone);
         this.etDataDiagnostico = findViewById(R.id.et_data_diagnostico);
         this.etChaveSeguranca = findViewById(R.id.et_chave_seguranca);
         this.rgEstagio = findViewById(R.id.rg_estagio);
         this.rgSexo = findViewById(R.id.rg_sexo);
-        this.etLogradouro = findViewById(R.id.et_logradouro);
-        this.etNumero = findViewById(R.id.et_numero);
-        this.etCidade = findViewById(R.id.et_cidade);
-        this.etBairro = findViewById(R.id.et_bairro);
-        this.etCep = findViewById(R.id.et_cep);
         this.btCadastrar = findViewById(R.id.bt_cadastrar);
         this.tvLogar = findViewById(R.id.tv_logar);
-        this.spEstados = findViewById(R.id.sp_estados);
         this.ivFoto = findViewById(R.id.iv_foto);
+
         this.validator = new Validator(this);
         validator.setValidationListener(this);
     }
 
     @Override
     public void onValidationSucceeded() {
-        diagnosticado = new Diagnosticado();
-        diagnosticado.setNome(etNome.getText().toString());
-        diagnosticado.setSobrenome(etSobrenome.getText().toString());
-        diagnosticado.setEmail(etEmail.getText().toString());
-        diagnosticado.setSenha(etSenha.getText().toString());
-        diagnosticado.setTelefone(etTelefone.getText().toString());
-        diagnosticado.setIdade(Integer.parseInt(etIdade.getText().toString()));
-        diagnosticado.setTelefone(etTelefone.getText().toString());
-
-        if(!etChaveSeguranca.getText().toString().equals("")){
-            diagnosticado.setChaveSeguranca(etChaveSeguranca.getText().toString());
+        String dataNascIso = converterDataParaIso(etDataNascimento.getText().toString().trim());
+        if (dataNascIso == null) {
+            etDataNascimento.setError("Data inválida. Use dd/MM/yyyy");
+            return;
         }
 
-        if(rbEstagioSelecionado.getText().toString().equals("Inicial")){
-            diagnosticado.setEstagioAlzheimer(EstagioAlzheimer.INICIAL);
-        }else if (rbEstagioSelecionado.getText().toString().equals("Intermediário")){
-            diagnosticado.setEstagioAlzheimer(EstagioAlzheimer.INTERMEDIARIO);
-        }else{
-            diagnosticado.setEstagioAlzheimer(EstagioAlzheimer.AVANCADO);
+        String dataDiagIso = converterDataParaIso(etDataDiagnostico.getText().toString().trim());
+        if (dataDiagIso == null) {
+            etDataDiagnostico.setError("Data inválida. Use dd/MM/yyyy");
+            return;
         }
 
-        if(rbSexoSelecionado.getText().toString().equals("Masculino")){
-            diagnosticado.setSexo(Sexo.M);
-        }else{
-            diagnosticado.setSexo(Sexo.F);
+        dependenteDto = new DependenteDTO();
+        dependenteDto.setNome(etNome.getText().toString().trim());
+        dependenteDto.setSobrenome(etSobrenome.getText().toString().trim());
+        dependenteDto.setEmail(etEmail.getText().toString().trim());
+        dependenteDto.setSenha(etSenha.getText().toString());
+        dependenteDto.setConfirmarSenha(etConfirmarSenha.getText().toString());
+        dependenteDto.setTelefone(etTelefone.getText().toString().trim());
+        dependenteDto.setDataNascimento(dataNascIso);
+        dependenteDto.setDataDiagnostico(dataDiagIso);
+
+        String chave = etChaveSeguranca.getText().toString().trim();
+        if (!chave.isEmpty()) {
+            dependenteDto.setChaveSeguranca(chave);
         }
 
-        SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
-        try {
-            diagnosticado.setDataDiagnostico(format.parse(etDataDiagnostico.getText().toString()));
-        } catch (ParseException e) {
-            e.printStackTrace();
+        String estagioTexto = rbEstagioSelecionado.getText().toString();
+        if (estagioTexto.equals("Inicial")) {
+            dependenteDto.setEstagioAlzheimer(EstagioAlzheimer.INICIAL);
+        } else if (estagioTexto.equals("Intermediário")) {
+            dependenteDto.setEstagioAlzheimer(EstagioAlzheimer.INTERMEDIARIO);
+        } else {
+            dependenteDto.setEstagioAlzheimer(EstagioAlzheimer.AVANCADO);
         }
-        Endereco endereco = new Endereco();
-        endereco.setLogradouro(etLogradouro.getText().toString());
-        endereco.setNumero(Integer.parseInt(etNumero.getText().toString()));
-        endereco.setEstado(spEstados.getSelectedItem().toString());
-        endereco.setCidade(etCidade.getText().toString());
-        endereco.setBairro(etBairro.getText().toString());
-        endereco.setCep(etCep.getText().toString());
-        diagnosticado.setEndereco(endereco);
-        if(foto != null){
-            diagnosticado.setFoto(BitmapUtils.bitmapToBase64(foto));
+
+        String sexoTexto = rbSexoSelecionado.getText().toString();
+        if (sexoTexto.equals("Masculino")) {
+            dependenteDto.setSexo(Sexo.MASCULINO);
+        } else if (sexoTexto.equals("Feminino")){
+            dependenteDto.setSexo(Sexo.FEMININO);
+        } else if (sexoTexto.equals("Outro")){
+            dependenteDto.setSexo(Sexo.OUTRO);
+        } else {
+            dependenteDto.setSexo(Sexo.NAO_INFORMADO);
+        }
+
+        if (foto != null) {
+            dependenteDto.setFoto(BitmapUtils.bitmapToBase64(foto));
         }
 
         cadastrar();
     }
 
+    private String converterDataParaIso(String dataBr) {
+        SimpleDateFormat formatoEntrada = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+        formatoEntrada.setLenient(false);
+        SimpleDateFormat formatoSaida = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+        try {
+            Date data = formatoEntrada.parse(dataBr);
+            return data != null ? formatoSaida.format(data) : null;
+        } catch (ParseException e) {
+            return null;
+        }
+    }
+
     @Override
     public void onValidationFailed(List<ValidationError> listaErros) {
-        for(ValidationError erro:listaErros) {
+        for (ValidationError erro : listaErros) {
             View componente = erro.getView();
             String mensagem = erro.getCollatedErrorMessage(this);
-            if(componente instanceof EditText) {
-                // setar o erro no componente edittext
+            if (componente instanceof EditText) {
                 ((EditText) componente).setError(mensagem);
             } else if (componente instanceof RadioGroup) {
-                // exibe um toast
                 Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show();
             }
         }
     }
 
-    private void cadastrar(){
-        DiagnosticadoService diagnosticadoService = RetrofitUtils.retrofit.create(DiagnosticadoService.class);
-        diagnosticadoService.cadastrarDiagnosticado(diagnosticado).enqueue(new Callback<Void>() {
+    private void cadastrar() {
+        DependenteService dependenteService = RetrofitUtils.retrofit.create(DependenteService.class);
+        dependenteService.cadastrar(dependenteDto).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
-                if(response.isSuccessful()){
-                    Toast.makeText(TelaCadastroActivity.this, "cadastrado!", Toast.LENGTH_SHORT).show();
+                if (response.isSuccessful()) {
+                    Toast.makeText(TelaCadastroActivity.this, "Cadastrado com sucesso!", Toast.LENGTH_SHORT).show();
                     logar();
-                }else{
-                    Gson gson = new Gson();
-                    MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                    Toast.makeText(TelaCadastroActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
+                } else {
+                    exibirErroApi(response);
                 }
-
             }
 
             @Override
@@ -248,30 +238,46 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
         });
     }
 
-    private void logar(){
+    private void logar() {
         LoginService loginService = RetrofitUtils.retrofit.create(LoginService.class);
-        loginService.logarDiagnosticado(new LoginRequestDto(diagnosticado.getEmail(), diagnosticado.getSenha())).enqueue(new Callback<LoginResponseDto>() {
-            @Override
-            public void onResponse(Call<LoginResponseDto> call, Response<LoginResponseDto> response) {
-                if(response.isSuccessful()){
-                    TelaInicialActivity.editor.putString("email", response.body().getEmail());
-                    TelaInicialActivity.editor.putString("token", response.body().getToken());
-                    TelaInicialActivity.editor.commit();
-                    Intent itTelaHome = new Intent(TelaCadastroActivity.this, TelaHomeActivity.class);
-                    startActivity(itTelaHome);
-                    finish();
-                }else{
-                    Gson gson = new Gson();
-                    MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
+        loginService.logarDependente(new LoginRequestDto(dependenteDto.getEmail(), dependenteDto.getSenha()))
+                .enqueue(new Callback<LoginResponseDto>() {
+                    @Override
+                    public void onResponse(Call<LoginResponseDto> call, Response<LoginResponseDto> response) {
+                        if (response.isSuccessful() && response.body() != null) {
+                            RetrofitUtils.salvarToken(response.body().getToken());
+                            if (TelaInicialActivity.editor != null) {
+                                TelaInicialActivity.editor.putString("email", response.body().getEmail());
+                                TelaInicialActivity.editor.putString("token", response.body().getToken());
+                                TelaInicialActivity.editor.apply();
+                            }
+                            Intent itTelaHome = new Intent(TelaCadastroActivity.this, TelaHomeActivity.class);
+                            startActivity(itTelaHome);
+                            finish();
+                        } else {
+                            exibirErroApi(response);
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(Call<LoginResponseDto> call, Throwable t) {
+                        Toast.makeText(getApplicationContext(), t.toString(), Toast.LENGTH_LONG).show();
+                    }
+                });
+    }
+
+    private void exibirErroApi(Response<?> response) {
+        try {
+            if (response.errorBody() != null) {
+                Gson gson = new Gson();
+                MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
+                if (message != null && message.getMessage() != null) {
                     Toast.makeText(TelaCadastroActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
+                    return;
                 }
             }
-
-            @Override
-            public void onFailure(Call<LoginResponseDto> call, Throwable t) {
-                Toast.makeText(getApplicationContext(), t.toString(), Toast.LENGTH_LONG).show();
-            }
-        });
+        } catch (Exception ignored) {}
+        Toast.makeText(TelaCadastroActivity.this, "Erro na requisição (" + response.code() + ")", Toast.LENGTH_SHORT).show();
     }
 
     @Override

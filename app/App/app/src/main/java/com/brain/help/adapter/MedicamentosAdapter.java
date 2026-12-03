@@ -1,4 +1,4 @@
-package com.example.help.adapter;
+package com.brain.help.adapter;
 
 import android.app.Activity;
 import android.content.Context;
@@ -8,10 +8,10 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
-import com.example.help.R;
-import com.example.help.model.Medicamento;
-import com.example.help.model.enumerated.Frequencia;
-import com.example.help.util.BitmapUtils;
+import com.brain.help.R;
+import com.brain.help.model.Medicamento;
+import com.brain.help.model.enumerated.Frequencia;
+import com.brain.help.util.BitmapUtils;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.List;

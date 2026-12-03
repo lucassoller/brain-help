@@ -1,4 +1,4 @@
-package com.example.help.activity;
+package com.brain.help.activity;
 
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -16,13 +16,13 @@ import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import com.example.help.R;
-import com.example.help.model.Endereco;
-import com.example.help.service.EnderecoService;
-import com.example.help.util.BitmapUtils;
-import com.example.help.util.ImagePickerUtils;
-import com.example.help.util.MyErrorMessage;
-import com.example.help.util.RetrofitUtils;
+import com.brain.help.R;
+import com.brain.help.model.EnderecoDTO;
+import com.brain.help.service.EnderecoService;
+import com.brain.help.util.BitmapUtils;
+import com.brain.help.util.ImagePickerUtils;
+import com.brain.help.util.MyErrorMessage;
+import com.brain.help.util.RetrofitUtils;
 import com.google.gson.Gson;
 import com.mobsandgeeks.saripaar.ValidationError;
 import com.mobsandgeeks.saripaar.Validator;
@@ -36,7 +36,7 @@ import retrofit2.Response;
 
 public class TelaEnderecoCardActivity extends AppCompatActivity implements Validator.ValidationListener {
 
-    private Endereco endereco;
+    private EnderecoDTO enderecoDTO;
     private String [] strEstados = {"AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MT", "MS", "PA",
             "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RS", "RR", "SC", "SE", "SP", "TO"};
     @NotEmpty(message = "Título é obrigatório")
@@ -68,26 +68,26 @@ public class TelaEnderecoCardActivity extends AppCompatActivity implements Valid
         this.inicializaComponentes();
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, strEstados);
         this.spEstados.setAdapter(adapter);
-        if(endereco != null){
-            if(endereco.getFoto() != null && !endereco.getFoto().isEmpty()){
-                ivFoto.setImageBitmap(BitmapUtils.base64ToBitmap(endereco.getFoto()));
+        if(enderecoDTO != null){
+            if(enderecoDTO.getFoto() != null && !enderecoDTO.getFoto().isEmpty()){
+                ivFoto.setImageBitmap(BitmapUtils.base64ToBitmap(enderecoDTO.getFoto()));
             }
-            this.etTitulo.setText(this.endereco.getTitulo());
-            this.etLogradouro.setText(this.endereco.getLogradouro());
-            this.etNumero.setText(String.valueOf(this.endereco.getNumero()));
-            this.etCidade.setText(this.endereco.getCidade());
-            this.etBairro.setText(this.endereco.getBairro());
-            this.etCep.setText(this.endereco.getCep());
+            this.etTitulo.setText(this.enderecoDTO.getTitulo());
+            this.etLogradouro.setText(this.enderecoDTO.getLogradouro());
+            this.etNumero.setText(String.valueOf(this.enderecoDTO.getNumero()));
+            this.etCidade.setText(this.enderecoDTO.getCidade());
+            this.etBairro.setText(this.enderecoDTO.getBairro());
+            this.etCep.setText(this.enderecoDTO.getCep());
 
             for(int i = 0; i < strEstados.length; i++){
-                if(this.endereco.getEstado().equals(strEstados[i])){
+                if(this.enderecoDTO.getEstado().equals(strEstados[i])){
                     this.spEstados.setSelection(i);
                 }
             }
             this.acao = "editar";
             relativeLayout.removeView(this.btCadastrar);
         }else{
-            this.endereco = new Endereco();
+            this.enderecoDTO = new EnderecoDTO();
             this.acao = "cadastrar";
             relativeLayout.removeView(this.btEditar);
             relativeLayout.removeView(this.btExcluir);
@@ -123,7 +123,7 @@ public class TelaEnderecoCardActivity extends AppCompatActivity implements Valid
     }
 
     private void inicializaComponentes() {
-        this.endereco = (Endereco) getIntent().getSerializableExtra("endereco");
+        this.enderecoDTO = (EnderecoDTO) getIntent().getSerializableExtra("endereco");
         this.etTitulo = findViewById(R.id.et_titulo);
         this.etLogradouro = findViewById(R.id.et_logradouro);
         this.etNumero = findViewById(R.id.et_numero);
@@ -142,15 +142,15 @@ public class TelaEnderecoCardActivity extends AppCompatActivity implements Valid
 
     @Override
     public void onValidationSucceeded() {
-        endereco.setLogradouro(this.etLogradouro.getText().toString());
-        endereco.setNumero(Integer.parseInt(this.etNumero.getText().toString()));
-        endereco.setEstado(this.spEstados.getSelectedItem().toString());
-        endereco.setCidade(this.etCidade.getText().toString());
-        endereco.setBairro(this.etBairro.getText().toString());
-        endereco.setCep(this.etCep.getText().toString());
-        endereco.setTitulo(this.etTitulo.getText().toString());
+        enderecoDTO.setLogradouro(this.etLogradouro.getText().toString());
+        enderecoDTO.setNumero(Integer.parseInt(this.etNumero.getText().toString()));
+        enderecoDTO.setEstado(this.spEstados.getSelectedItem().toString());
+        enderecoDTO.setCidade(this.etCidade.getText().toString());
+        enderecoDTO.setBairro(this.etBairro.getText().toString());
+        enderecoDTO.setCep(this.etCep.getText().toString());
+        enderecoDTO.setTitulo(this.etTitulo.getText().toString());
         if(foto != null){
-            endereco.setFoto(BitmapUtils.bitmapToBase64(foto));
+            enderecoDTO.setFoto(BitmapUtils.bitmapToBase64(foto));
         }
 
         if(this.acao.equals("cadastrar")){
@@ -177,7 +177,7 @@ public class TelaEnderecoCardActivity extends AppCompatActivity implements Valid
 
     private void cadastrar(){
         EnderecoService enderecoService = RetrofitUtils.retrofit.create(EnderecoService.class);
-        enderecoService.cadastrarEndereco(TelaInicialActivity.sp.getString("token", null), endereco).enqueue(new Callback<Void>() {
+        enderecoService.cadastrarEndereco(TelaInicialActivity.sp.getString("token", null), enderecoDTO).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){
@@ -199,7 +199,7 @@ public class TelaEnderecoCardActivity extends AppCompatActivity implements Valid
 
     private void editar(){
         EnderecoService enderecoService = RetrofitUtils.retrofit.create(EnderecoService.class);
-        enderecoService.editarEndereco(TelaInicialActivity.sp.getString("token", null), endereco).enqueue(new Callback<Void>() {
+        enderecoService.editarEndereco(TelaInicialActivity.sp.getString("token", null), enderecoDTO).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){
@@ -221,7 +221,7 @@ public class TelaEnderecoCardActivity extends AppCompatActivity implements Valid
 
     private void excluir(){
         EnderecoService enderecoService = RetrofitUtils.retrofit.create(EnderecoService.class);
-        enderecoService.deletarEndereco(TelaInicialActivity.sp.getString("token", null), endereco.getCodEndereco()).enqueue(new Callback<Void>() {
+        enderecoService.deletarEndereco(TelaInicialActivity.sp.getString("token", null), enderecoDTO.getCodEndereco()).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){

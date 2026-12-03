@@ -1,4 +1,4 @@
-package com.example.help.activity;
+package com.brain.help.activity;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
@@ -18,14 +18,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-import com.example.help.R;
-import com.example.help.model.Atividade;
-import com.example.help.model.Card;
-import com.example.help.model.Desempenho;
-import com.example.help.model.enumerated.AvaliacaoDesempenho;
-import com.example.help.service.DesempenhoService;
-import com.example.help.util.MyErrorMessage;
-import com.example.help.util.RetrofitUtils;
+import com.brain.help.R;
+import com.brain.help.model.Atividade;
+import com.brain.help.model.Card;
+import com.brain.help.model.Desempenho;
+import com.brain.help.model.enumerated.AvaliacaoDesempenho;
+import com.brain.help.service.DesempenhoService;
+import com.brain.help.util.MyErrorMessage;
+import com.brain.help.util.RetrofitUtils;
 import com.google.gson.Gson;
 import java.util.ArrayList;
 import java.util.Collections;

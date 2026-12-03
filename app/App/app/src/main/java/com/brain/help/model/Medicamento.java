@@ -1,7 +1,7 @@
-package com.example.help.model;
+package com.brain.help.model;
 
-import com.example.help.model.enumerated.Frequencia;
-import com.example.help.model.enumerated.Medida;
+import com.brain.help.model.enumerated.Frequencia;
+import com.brain.help.model.enumerated.Medida;
 import java.io.Serializable;
 import java.util.Date;
 
@@ -16,7 +16,7 @@ public class Medicamento implements Serializable {
     private Medida medida;
     private Date horario;
     private Frequencia frequencia;
-    private Diagnosticado diagnosticado;
+    private DependenteDTO dependenteDto;
     private String foto;
 
     public String getFoto() {
@@ -91,12 +91,12 @@ public class Medicamento implements Serializable {
         this.horario = horario;
     }
 
-    public Diagnosticado getDiagnosticado() {
-        return diagnosticado;
+    public DependenteDTO getDependente() {
+        return dependenteDto;
     }
 
-    public void setDiagnosticado(Diagnosticado diagnosticado) {
-        this.diagnosticado = diagnosticado;
+    public void setDependente(DependenteDTO dependenteDto) {
+        this.dependenteDto = dependenteDto;
     }
     public Frequencia getFrequencia() {
         return frequencia;
@@ -106,7 +106,7 @@ public class Medicamento implements Serializable {
         this.frequencia = frequencia;
     }
 
-    public Medicamento(Integer codMedicamento, String nomeMedicamento, String funcao, String contraIndicacoes, String efeitosColaterais, int quantidade, Medida medida, Date horario, Frequencia frequencia, Diagnosticado diagnosticado, String foto) {
+    public Medicamento(Integer codMedicamento, String nomeMedicamento, String funcao, String contraIndicacoes, String efeitosColaterais, int quantidade, Medida medida, Date horario, Frequencia frequencia, DependenteDTO dependenteDto, String foto) {
         this.codMedicamento = codMedicamento;
         this.nomeMedicamento = nomeMedicamento;
         this.funcao = funcao;
@@ -116,7 +116,7 @@ public class Medicamento implements Serializable {
         this.medida = medida;
         this.horario = horario;
         this.frequencia = frequencia;
-        this.diagnosticado = diagnosticado;
+        this.dependenteDto = dependenteDto;
         this.foto = foto;
     }
 

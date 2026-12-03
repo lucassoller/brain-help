@@ -134,7 +134,7 @@
                 android:textColorHint="#38B6FF" />
 
             <TextView
-                android:id="@+id/tv_idade"
+                android:id="@+id/tv_data_nascimento"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/et_telefone"
@@ -147,10 +147,10 @@
                 android:textSize="9pt" />
 
             <EditText
-                android:id="@+id/et_idade"
+                android:id="@+id/et_data_nascimento"
                 android:layout_width="350dp"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/tv_idade"
+                android:layout_below="@+id/tv_data_nascimento"
                 android:layout_centerHorizontal="true"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
@@ -164,7 +164,7 @@
                 android:id="@+id/tv_sexo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/et_idade"
+                android:layout_below="@+id/et_data_nascimento"
                 android:layout_alignParentStart="true"
                 android:layout_alignParentLeft="true"
                 android:layout_marginStart="30dp"

@@ -1,8 +1,8 @@
-package com.example.help.model;
+package com.brain.help.model;
 
 import java.io.Serializable;
 
-public class Endereco implements Serializable {
+public class EnderecoDTO implements Serializable {
     private Integer codEndereco;
     private String logradouro;
     private String cidade;
@@ -85,8 +85,8 @@ public class Endereco implements Serializable {
         this.titulo = titulo;
     }
 
-    public Endereco(Integer codEndereco, String logradouro, String cidade, String estado, int numero,
-                    String bairro, String cep, String foto, String titulo) {
+    public EnderecoDTO(Integer codEndereco, String logradouro, String cidade, String estado, int numero,
+                       String bairro, String cep, String foto, String titulo) {
         super();
         this.codEndereco = codEndereco;
         this.logradouro = logradouro;
@@ -99,7 +99,7 @@ public class Endereco implements Serializable {
         this.titulo = titulo;
     }
 
-    public Endereco() {
+    public EnderecoDTO() {
         super();
         // TODO Auto-generated constructor stub
     }

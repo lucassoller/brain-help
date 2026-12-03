@@ -1,16 +1,16 @@
-package com.example.help.model.dto;
+package com.brain.help.model.dto;
 
 public class LoginRequestDto {
 
-    private String identificacao;
+    private String email;
     private String senha;
 
-    public String getIdentificacao() {
-        return identificacao;
+    public String getEmail() {
+        return email;
     }
 
-    public void setIdentificacao(String identificacao) {
-        this.identificacao = identificacao;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getSenha() {
@@ -21,9 +21,8 @@ public class LoginRequestDto {
         this.senha = senha;
     }
 
-    public LoginRequestDto(String identificacao, String senha) {
-        super();
-        this.identificacao = identificacao;
+    public LoginRequestDto(String email, String senha) {
+        this.email = email;
         this.senha = senha;
     }
 

@@ -1,4 +1,4 @@
-package com.example.help.activity;
+package com.brain.help.activity;
 
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -14,15 +14,15 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.Toast;
-import com.example.help.R;
-import com.example.help.model.Diagnosticado;
-import com.example.help.model.enumerated.EstagioAlzheimer;
-import com.example.help.model.enumerated.Sexo;
-import com.example.help.service.DiagnosticadoService;
-import com.example.help.util.BitmapUtils;
-import com.example.help.util.ImagePickerUtils;
-import com.example.help.util.MyErrorMessage;
-import com.example.help.util.RetrofitUtils;
+import com.brain.help.R;
+import com.brain.help.model.DependenteDTO;
+import com.brain.help.model.enumerated.EstagioAlzheimer;
+import com.brain.help.model.enumerated.Sexo;
+import com.brain.help.service.DependenteService;
+import com.brain.help.util.BitmapUtils;
+import com.brain.help.util.ImagePickerUtils;
+import com.brain.help.util.MyErrorMessage;
+import com.brain.help.util.RetrofitUtils;
 import com.google.gson.Gson;
 import com.mobsandgeeks.saripaar.ValidationError;
 import com.mobsandgeeks.saripaar.Validator;
@@ -74,7 +74,7 @@ public class TelaPerfilActivity extends AppCompatActivity  implements Validator.
     private EditText etCep;
     private Button btEditar;
     private Button btExcluir;
-    private Diagnosticado diagnosticado;
+    private DependenteDTO dependenteDto;
     private Validator validator;
     private String [] strEstados = {"AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MT", "MS", "PA",
             "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RS", "RR", "SC", "SE", "SP", "TO"};
@@ -128,11 +128,11 @@ public class TelaPerfilActivity extends AppCompatActivity  implements Validator.
     }
 
     private void inicializaComponentes(){
-        getDiagnosticado();
+        getDependente();
         this.etNome = findViewById(R.id.et_nome);
         this.etSobrenome = findViewById(R.id.et_sobrenome);
         this.etEmail = findViewById(R.id.et_email);
-        this.etIdade = findViewById(R.id.et_idade);
+        this.etIdade = findViewById(R.id.et_data_nascimento);
         this.etTelefone = findViewById(R.id.et_telefone);
         this.etDataDiagnostico = findViewById(R.id.et_data_diagnostico);
         this.etChaveSeguranca = findViewById(R.id.et_chave_seguranca);
@@ -152,21 +152,21 @@ public class TelaPerfilActivity extends AppCompatActivity  implements Validator.
     }
 
     private void inicializaEditText(){
-        if(diagnosticado.getFoto() != null && !diagnosticado.getFoto().isEmpty()){
-            ivFoto.setImageBitmap(BitmapUtils.base64ToBitmap(diagnosticado.getFoto()));
+        if(dependenteDto.getFoto() != null && !dependenteDto.getFoto().isEmpty()){
+            ivFoto.setImageBitmap(BitmapUtils.base64ToBitmap(dependenteDto.getFoto()));
         }
-        this.etNome.setText(diagnosticado.getNome());
-        this.etSobrenome.setText(diagnosticado.getSobrenome());
-        this.etEmail.setText(diagnosticado.getEmail());
-        this.etIdade.setText(String.valueOf(diagnosticado.getIdade()));
-        this.etTelefone.setText(diagnosticado.getTelefone());
+        this.etNome.setText(dependenteDto.getNome());
+        this.etSobrenome.setText(dependenteDto.getSobrenome());
+        this.etEmail.setText(dependenteDto.getEmail());
+        this.etIdade.setText(String.valueOf(dependenteDto.getIdade()));
+        this.etTelefone.setText(dependenteDto.getTelefone());
 
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", new Locale("pt", "BR"));
-        String data = dateFormat.format(diagnosticado.getDataDiagnostico());
+        String data = dateFormat.format(dependenteDto.getDataDiagnostico());
 
         this.etDataDiagnostico.setText(data);
-        this.etChaveSeguranca.setText(diagnosticado.getChaveSeguranca());
-        if(this.diagnosticado.getSexo().equals(Sexo.M)){
+        this.etChaveSeguranca.setText(dependenteDto.getChaveSeguranca());
+        if(this.dependenteDto.getSexo().equals(Sexo.M)){
             rbSexoSelecionado = findViewById(R.id.rb_masculino);
             rbSexoSelecionado.setChecked(true);
         }else {
@@ -174,69 +174,69 @@ public class TelaPerfilActivity extends AppCompatActivity  implements Validator.
             rbSexoSelecionado.setChecked(true);
         }
         for(int i = 0; i < strEstados.length; i++){
-            if(this.diagnosticado.getEndereco().getEstado().equals(strEstados[i])){
+            if(this.dependenteDto.getEndereco().getEstado().equals(strEstados[i])){
                 this.spEstados.setSelection(i);
             }
         }
-        if(diagnosticado.getEstagioAlzheimer().equals(EstagioAlzheimer.INICIAL)){
+        if(dependenteDto.getEstagioAlzheimer().equals(EstagioAlzheimer.INICIAL)){
             rbEstagioSelecionado = findViewById(R.id.rb_inicial);
             rbEstagioSelecionado.setChecked(true);
-        }else if (diagnosticado.getEstagioAlzheimer().equals(EstagioAlzheimer.INTERMEDIARIO)){
+        }else if (dependenteDto.getEstagioAlzheimer().equals(EstagioAlzheimer.INTERMEDIARIO)){
             rbEstagioSelecionado = findViewById(R.id.rb_intermediario);
             rbEstagioSelecionado.setChecked(true);
         }else{
             rbEstagioSelecionado = findViewById(R.id.rb_avancado);
             rbEstagioSelecionado.setChecked(true);
         }
-        this.etLogradouro.setText(diagnosticado.getEndereco().getLogradouro());
-        this.etNumero.setText(String.valueOf(diagnosticado.getEndereco().getNumero()));
-        this.etCidade.setText(diagnosticado.getEndereco().getCidade());
-        this.etBairro.setText(diagnosticado.getEndereco().getBairro());
-        this.etCep.setText(diagnosticado.getEndereco().getCep());
+        this.etLogradouro.setText(dependenteDto.getEndereco().getLogradouro());
+        this.etNumero.setText(String.valueOf(dependenteDto.getEndereco().getNumero()));
+        this.etCidade.setText(dependenteDto.getEndereco().getCidade());
+        this.etBairro.setText(dependenteDto.getEndereco().getBairro());
+        this.etCep.setText(dependenteDto.getEndereco().getCep());
 
     }
 
     @Override
     public void onValidationSucceeded() {
-        diagnosticado.setNome(etNome.getText().toString());
-        diagnosticado.setSobrenome(etSobrenome.getText().toString());
-        diagnosticado.setEmail(etEmail.getText().toString());
-        diagnosticado.setTelefone(etTelefone.getText().toString());
-        diagnosticado.setIdade(Integer.parseInt(etIdade.getText().toString()));
-        diagnosticado.setTelefone(etTelefone.getText().toString());
+        dependenteDto.setNome(etNome.getText().toString());
+        dependenteDto.setSobrenome(etSobrenome.getText().toString());
+        dependenteDto.setEmail(etEmail.getText().toString());
+        dependenteDto.setTelefone(etTelefone.getText().toString());
+        dependenteDto.setIdade(Integer.parseInt(etIdade.getText().toString()));
+        dependenteDto.setTelefone(etTelefone.getText().toString());
 
         if(!etChaveSeguranca.getText().toString().equals("")){
-            diagnosticado.setChaveSeguranca(etChaveSeguranca.getText().toString());
+            dependenteDto.setChaveSeguranca(etChaveSeguranca.getText().toString());
         }
 
         if(rbSexoSelecionado.getText().toString().equals("Masculino")){
-            diagnosticado.setSexo(Sexo.M);
+            dependenteDto.setSexo(Sexo.M);
         }else{
-            diagnosticado.setSexo(Sexo.F);
+            dependenteDto.setSexo(Sexo.F);
         }
 
         if(rbEstagioSelecionado.getText().toString().equals("Inicial")){
-            diagnosticado.setEstagioAlzheimer(EstagioAlzheimer.INICIAL);
+            dependenteDto.setEstagioAlzheimer(EstagioAlzheimer.INICIAL);
         }else if (rbEstagioSelecionado.getText().toString().equals("Intermediário")){
-            diagnosticado.setEstagioAlzheimer(EstagioAlzheimer.INTERMEDIARIO);
+            dependenteDto.setEstagioAlzheimer(EstagioAlzheimer.INTERMEDIARIO);
         }else{
-            diagnosticado.setEstagioAlzheimer(EstagioAlzheimer.AVANCADO);
+            dependenteDto.setEstagioAlzheimer(EstagioAlzheimer.AVANCADO);
         }
 
         SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
         try {
-            diagnosticado.setDataDiagnostico(format.parse(etDataDiagnostico.getText().toString()));
+            dependenteDto.setDataDiagnostico(format.parse(etDataDiagnostico.getText().toString()));
         } catch (ParseException e) {
             e.printStackTrace();
         }
-        diagnosticado.getEndereco().setLogradouro(etLogradouro.getText().toString());
-        diagnosticado.getEndereco().setNumero(Integer.parseInt(etNumero.getText().toString()));
-        diagnosticado.getEndereco().setEstado(spEstados.getSelectedItem().toString());
-        diagnosticado.getEndereco().setCidade(etCidade.getText().toString());
-        diagnosticado.getEndereco().setBairro(etBairro.getText().toString());
-        diagnosticado.getEndereco().setCep(etCep.getText().toString());
+        dependenteDto.getEndereco().setLogradouro(etLogradouro.getText().toString());
+        dependenteDto.getEndereco().setNumero(Integer.parseInt(etNumero.getText().toString()));
+        dependenteDto.getEndereco().setEstado(spEstados.getSelectedItem().toString());
+        dependenteDto.getEndereco().setCidade(etCidade.getText().toString());
+        dependenteDto.getEndereco().setBairro(etBairro.getText().toString());
+        dependenteDto.getEndereco().setCep(etCep.getText().toString());
         if(foto != null){
-            diagnosticado.setFoto(BitmapUtils.bitmapToBase64(foto));
+            dependenteDto.setFoto(BitmapUtils.bitmapToBase64(foto));
         }
         editar();
     }
@@ -272,8 +272,8 @@ public class TelaPerfilActivity extends AppCompatActivity  implements Validator.
     }
 
     private void editar(){
-        DiagnosticadoService diagnosticadoService = RetrofitUtils.retrofit.create(DiagnosticadoService.class);
-        diagnosticadoService.editarDiagnosticado(TelaInicialActivity.sp.getString("token", null), diagnosticado).enqueue(new Callback<Void>() {
+        DependenteService dependenteService = RetrofitUtils.retrofit.create(DependenteService.class);
+        dependenteService.editarDependente(TelaInicialActivity.sp.getString("token", null), dependenteDto).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){
@@ -293,8 +293,8 @@ public class TelaPerfilActivity extends AppCompatActivity  implements Validator.
     }
 
     private void excluir(){
-        DiagnosticadoService diagnosticadoService = RetrofitUtils.retrofit.create(DiagnosticadoService.class);
-        diagnosticadoService.deletarDiagnosticado(TelaInicialActivity.sp.getString("token", null)).enqueue(new Callback<Void>() {
+        DependenteService dependenteService = RetrofitUtils.retrofit.create(DependenteService.class);
+        dependenteService.deletarDependente(TelaInicialActivity.sp.getString("token", null)).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){
@@ -322,13 +322,13 @@ public class TelaPerfilActivity extends AppCompatActivity  implements Validator.
     }
 
 
-    private void getDiagnosticado(){
-        DiagnosticadoService diagnosticadoService = RetrofitUtils.retrofit.create(DiagnosticadoService.class);
-        diagnosticadoService.buscarLogado(TelaInicialActivity.sp.getString("token", null)).enqueue(new Callback<Diagnosticado>() {
+    private void getDependente(){
+        DependenteService dependenteService = RetrofitUtils.retrofit.create(DependenteService.class);
+        dependenteService.buscarLogado(TelaInicialActivity.sp.getString("token", null)).enqueue(new Callback<DependenteDTO>() {
             @Override
-            public void onResponse(Call<Diagnosticado> call, Response<Diagnosticado> response) {
+            public void onResponse(Call<DependenteDTO> call, Response<DependenteDTO> response) {
                 if(response.isSuccessful()){
-                    diagnosticado = response.body();
+                    dependenteDto = response.body();
                     inicializaEditText();
                 }else{
                     Toast.makeText(getApplicationContext(), response.errorBody().toString(), Toast.LENGTH_LONG).show();
@@ -336,7 +336,7 @@ public class TelaPerfilActivity extends AppCompatActivity  implements Validator.
             }
 
             @Override
-            public void onFailure(Call<Diagnosticado> call, Throwable t) {
+            public void onFailure(Call<DependenteDTO> call, Throwable t) {
 
             }
         });

@@ -1,4 +1,4 @@
-package com.example.help.activity;
+package com.brain.help.activity;
 
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -15,13 +15,13 @@ import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import com.example.help.R;
-import com.example.help.model.Fotografia;
-import com.example.help.service.FotografiaService;
-import com.example.help.util.BitmapUtils;
-import com.example.help.util.ImagePickerUtils;
-import com.example.help.util.MyErrorMessage;
-import com.example.help.util.RetrofitUtils;
+import com.brain.help.R;
+import com.brain.help.model.Fotografia;
+import com.brain.help.service.FotografiaService;
+import com.brain.help.util.BitmapUtils;
+import com.brain.help.util.ImagePickerUtils;
+import com.brain.help.util.MyErrorMessage;
+import com.brain.help.util.RetrofitUtils;
 import com.google.gson.Gson;
 import com.mobsandgeeks.saripaar.ValidationError;
 import com.mobsandgeeks.saripaar.Validator;

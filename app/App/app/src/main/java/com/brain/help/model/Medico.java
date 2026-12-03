@@ -1,4 +1,4 @@
-package com.example.help.model;
+package com.brain.help.model;
 
 
 import java.io.Serializable;
@@ -20,11 +20,11 @@ public class Medico implements Serializable {
 
     private String foto;
 
-    private Endereco endereco;
+    private EnderecoDTO enderecoDTO;
 
     private String especializacao;
 
-    private List<Diagnosticado> diagnosticados;
+    private List<DependenteDTO> dependenteDTOS;
 
     public String getNome() {
         return nome;
@@ -52,12 +52,12 @@ public class Medico implements Serializable {
         this.senha = senha;
     }
 
-    public List<Diagnosticado> getDiagnosticados() {
-        return diagnosticados;
+    public List<DependenteDTO> getDependentes() {
+        return dependenteDTOS;
     }
 
-    public void setDiagnosticados(List<Diagnosticado> diagnosticados) {
-        this.diagnosticados = diagnosticados;
+    public void setDependentes(List<DependenteDTO> dependenteDTOS) {
+        this.dependenteDTOS = dependenteDTOS;
     }
 
     public boolean isGoogle() {
@@ -79,13 +79,13 @@ public class Medico implements Serializable {
     }
 
 
-    public Endereco getEndereco() {
-        return endereco;
+    public EnderecoDTO getEndereco() {
+        return enderecoDTO;
     }
 
 
-    public void setEndereco(Endereco endereco) {
-        this.endereco = endereco;
+    public void setEndereco(EnderecoDTO enderecoDTO) {
+        this.enderecoDTO = enderecoDTO;
     }
 
 
@@ -115,17 +115,17 @@ public class Medico implements Serializable {
     }
 
     public Medico(String email, String senha, String nome, String sobrenome,
-                  boolean google, String telefone, Endereco endereco, String especializacao,
-                  List<Diagnosticado> diagnosticados, String foto) {
+                  boolean google, String telefone, EnderecoDTO enderecoDTO, String especializacao,
+                  List<DependenteDTO> dependenteDTOS, String foto) {
         this.nome = nome;
         this.sobrenome = sobrenome;
         this.email = email;
         this.senha = senha;
         this.google = google;
         this.telefone = telefone;
-        this.endereco = endereco;
+        this.enderecoDTO = enderecoDTO;
         this.especializacao = especializacao;
-        this.diagnosticados = diagnosticados;
+        this.dependenteDTOS = dependenteDTOS;
         this.foto = foto;
     }
 
