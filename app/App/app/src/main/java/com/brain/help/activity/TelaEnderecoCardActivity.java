@@ -3,9 +3,6 @@ package com.brain.help.activity;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -15,9 +12,8 @@ import android.widget.RadioGroup;
 import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.Toast;
-import androidx.appcompat.app.AppCompatActivity;
 import com.brain.help.R;
-import com.brain.help.model.EnderecoDTO;
+import com.brain.help.model.dto.endereco.EnderecoDTO;
 import com.brain.help.service.EnderecoService;
 import com.brain.help.util.BitmapUtils;
 import com.brain.help.util.ImagePickerUtils;
@@ -34,7 +30,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class TelaEnderecoCardActivity extends AppCompatActivity implements Validator.ValidationListener {
+public class TelaEnderecoCardActivity extends BaseActivity implements Validator.ValidationListener {
 
     private EnderecoDTO enderecoDTO;
     private String [] strEstados = {"AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MT", "MS", "PA",
@@ -92,33 +88,15 @@ public class TelaEnderecoCardActivity extends AppCompatActivity implements Valid
             relativeLayout.removeView(this.btEditar);
             relativeLayout.removeView(this.btExcluir);
         }
-        this.btCadastrar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                validator.validate();
-            }
-        });
+        this.btCadastrar.setOnClickListener(v -> validator.validate());
 
-        this.btEditar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                validator.validate();
-            }
-        });
+        this.btEditar.setOnClickListener(v -> validator.validate());
 
-        this.btExcluir.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                excluir();
-            }
-        });
+        this.btExcluir.setOnClickListener(v -> excluir());
 
-        this.ivFoto.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent i = ImagePickerUtils.getPickImageIntent(TelaEnderecoCardActivity.this);
-                startActivityForResult(i, ImagePickerUtils.PICK_FOTO_FROM_AVATAR);
-            }
+        this.ivFoto.setOnClickListener(view -> {
+            Intent i = ImagePickerUtils.getPickImageIntent(TelaEnderecoCardActivity.this);
+            startActivityForResult(i, ImagePickerUtils.PICK_FOTO_FROM_AVATAR);
         });
     }
 
@@ -177,7 +155,7 @@ public class TelaEnderecoCardActivity extends AppCompatActivity implements Valid
 
     private void cadastrar(){
         EnderecoService enderecoService = RetrofitUtils.retrofit.create(EnderecoService.class);
-        enderecoService.cadastrarEndereco(TelaInicialActivity.sp.getString("token", null), enderecoDTO).enqueue(new Callback<Void>() {
+        enderecoService.cadastrarEndereco(enderecoDTO).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){
@@ -199,7 +177,7 @@ public class TelaEnderecoCardActivity extends AppCompatActivity implements Valid
 
     private void editar(){
         EnderecoService enderecoService = RetrofitUtils.retrofit.create(EnderecoService.class);
-        enderecoService.editarEndereco(TelaInicialActivity.sp.getString("token", null), enderecoDTO).enqueue(new Callback<Void>() {
+        enderecoService.editarEndereco(enderecoDTO).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){
@@ -221,7 +199,7 @@ public class TelaEnderecoCardActivity extends AppCompatActivity implements Valid
 
     private void excluir(){
         EnderecoService enderecoService = RetrofitUtils.retrofit.create(EnderecoService.class);
-        enderecoService.deletarEndereco(TelaInicialActivity.sp.getString("token", null), 1).enqueue(new Callback<Void>() {
+        enderecoService.deletarEndereco(1L).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){
@@ -253,44 +231,5 @@ public class TelaEnderecoCardActivity extends AppCompatActivity implements Valid
                 Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         }
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.navigation_menu, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int itemId = item.getItemId();
-        if (itemId == R.id.perfil) {
-                Intent itTelaUsuario = new Intent(TelaEnderecoCardActivity.this, TelaPerfilActivity.class);
-                itTelaUsuario.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaUsuario);
-                return true;
-        } else if (itemId == R.id.alterar_senha) {
-                Intent itTelaSenha = new Intent(TelaEnderecoCardActivity.this, TelaEnderecoCardActivity.class);
-                itTelaSenha.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaSenha);
-                return true;
-        } else if (itemId == R.id.desempenhos) {
-                Intent itTelaDesempenho = new Intent(TelaEnderecoCardActivity.this, TelaDesempenhosActivity.class);
-                itTelaDesempenho.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaDesempenho);
-                return true;
-        } else if (itemId == R.id.sair) {
-                TelaInicialActivity.editor.remove("token");
-                TelaInicialActivity.editor.remove("email");
-                TelaInicialActivity.editor.commit();
-
-                Intent itTelaInicial = new Intent(TelaEnderecoCardActivity.this, TelaInicialActivity.class);
-                itTelaInicial.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaInicial);
-                finish();
-                return true;
-        }
-        return false;
     }
 }

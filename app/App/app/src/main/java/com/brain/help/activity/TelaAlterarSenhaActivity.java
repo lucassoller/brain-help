@@ -1,19 +1,13 @@
 package com.brain.help.activity;
 
-import android.content.Intent;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import com.brain.help.R;
-import com.brain.help.model.MudancaSenhaDTO;
+import com.brain.help.model.dto.senha.MudancaSenhaDTO;
 import com.brain.help.service.DependenteService;
 import com.brain.help.util.MyErrorMessage;
 import com.brain.help.util.RetrofitUtils;
@@ -30,7 +24,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class TelaAlterarSenhaActivity extends AppCompatActivity implements Validator.ValidationListener {
+public class TelaAlterarSenhaActivity extends BaseActivity implements Validator.ValidationListener {
 
     private Button btAlterar;
 
@@ -119,42 +113,5 @@ public class TelaAlterarSenhaActivity extends AppCompatActivity implements Valid
         } catch (Exception ignored) {
         }
         Toast.makeText(TelaAlterarSenhaActivity.this, "Erro ao alterar senha (" + response.code() + ")", Toast.LENGTH_SHORT).show();
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.navigation_menu, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int itemId = item.getItemId();
-        if (itemId == R.id.perfil) {
-            Intent itTelaUsuario = new Intent(TelaAlterarSenhaActivity.this, TelaPerfilActivity.class);
-            itTelaUsuario.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            startActivity(itTelaUsuario);
-            return true;
-        } else if (itemId == R.id.desempenhos) {
-            Intent itTelaDesempenho = new Intent(TelaAlterarSenhaActivity.this, TelaDesempenhosActivity.class);
-            itTelaDesempenho.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            startActivity(itTelaDesempenho);
-            return true;
-        } else if (itemId == R.id.sair) {
-            RetrofitUtils.limparToken();
-            if (TelaInicialActivity.editor != null) {
-                TelaInicialActivity.editor.remove("token");
-                TelaInicialActivity.editor.remove("email");
-                TelaInicialActivity.editor.apply();
-            }
-
-            Intent itTelaInicial = new Intent(TelaAlterarSenhaActivity.this, TelaInicialActivity.class);
-            itTelaInicial.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(itTelaInicial);
-            finish();
-            return true;
-        }
-        return false;
     }
 }

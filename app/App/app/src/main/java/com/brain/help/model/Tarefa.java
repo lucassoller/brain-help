@@ -1,5 +1,6 @@
 package com.brain.help.model;
 
+import com.brain.help.model.dto.dependente.DependenteDTO;
 import com.brain.help.model.enumerated.StatusTarefa;
 import java.io.Serializable;
 import java.util.Date;

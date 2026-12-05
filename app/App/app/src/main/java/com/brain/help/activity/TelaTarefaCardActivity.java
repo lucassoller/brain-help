@@ -1,10 +1,6 @@
 package com.brain.help.activity;
 
-import android.content.Intent;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -13,7 +9,6 @@ import android.widget.RadioGroup;
 import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.Toast;
-import androidx.appcompat.app.AppCompatActivity;
 import com.brain.help.R;
 import com.brain.help.model.Tarefa;
 import com.brain.help.model.enumerated.StatusTarefa;
@@ -33,7 +28,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class TelaTarefaCardActivity extends AppCompatActivity implements Validator.ValidationListener {
+public class TelaTarefaCardActivity extends BaseActivity implements Validator.ValidationListener {
     @NotEmpty(message = "O título da tarefa é obrigatório")
     private EditText etTarefa;
     @NotEmpty(message = "A data é obrigatório")
@@ -83,31 +78,11 @@ public class TelaTarefaCardActivity extends AppCompatActivity implements Validat
             this.relativeLayout.removeView(btExcluir);
         }
 
-        this.rbStatus.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(RadioGroup radioGroup, int i) {
-                rbSelecionado = findViewById(i);
-            }
-        });
+        this.rbStatus.setOnCheckedChangeListener((radioGroup, i) -> rbSelecionado = findViewById(i));
 
-        this.btCadastrar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                validator.validate();
-            }
-        });
-        this.btEditar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                validator.validate();
-            }
-        });
-        this.btExcluir.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                excluir();
-            }
-        });
+        this.btCadastrar.setOnClickListener(view -> validator.validate());
+        this.btEditar.setOnClickListener(view -> validator.validate());
+        this.btExcluir.setOnClickListener(view -> excluir());
     }
 
     private void inicializaComponentes(){
@@ -165,7 +140,7 @@ public class TelaTarefaCardActivity extends AppCompatActivity implements Validat
 
     private void cadastrar(){
         TarefaService tarefaService = RetrofitUtils.retrofit.create(TarefaService.class);
-        tarefaService.cadastrarTarefa(TelaInicialActivity.sp.getString("token", null), tarefa).enqueue(new Callback<Void>() {
+        tarefaService.cadastrarTarefa(tarefa).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){
@@ -188,7 +163,7 @@ public class TelaTarefaCardActivity extends AppCompatActivity implements Validat
 
     private void editar(){
         TarefaService tarefaService = RetrofitUtils.retrofit.create(TarefaService.class);
-        tarefaService.editarTarefa(TelaInicialActivity.sp.getString("token", null), tarefa).enqueue(new Callback<Void>() {
+        tarefaService.editarTarefa(tarefa).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){
@@ -210,7 +185,7 @@ public class TelaTarefaCardActivity extends AppCompatActivity implements Validat
 
     private void excluir() {
         TarefaService tarefaService = RetrofitUtils.retrofit.create(TarefaService.class);
-        tarefaService.deletarTarefa(TelaInicialActivity.sp.getString("token", null), tarefa.getCodTarefa()).enqueue(new Callback<Void>() {
+        tarefaService.deletarTarefa(1L).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){
@@ -228,44 +203,5 @@ public class TelaTarefaCardActivity extends AppCompatActivity implements Validat
                 Toast.makeText(getApplicationContext(), t.toString(), Toast.LENGTH_LONG).show();
             }
         });
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.navigation_menu, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int itemId = item.getItemId();
-        if (itemId == R.id.perfil) {
-                Intent itTelaUsuario = new Intent(TelaTarefaCardActivity.this, TelaPerfilActivity.class);
-                itTelaUsuario.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaUsuario);
-                return true;
-        } else if (itemId == R.id.alterar_senha) {
-                Intent itTelaSenha = new Intent(TelaTarefaCardActivity.this, TelaAlterarSenhaActivity.class);
-                itTelaSenha.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaSenha);
-                return true;
-        } else if (itemId == R.id.desempenhos) {
-                Intent itTelaDesempenho = new Intent(TelaTarefaCardActivity.this, TelaDesempenhosActivity.class);
-                itTelaDesempenho.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaDesempenho);
-                return true;
-        } else if (itemId == R.id.sair) {
-                TelaInicialActivity.editor.remove("token");
-                TelaInicialActivity.editor.remove("email");
-                TelaInicialActivity.editor.commit();
-
-                Intent itTelaInicial = new Intent(TelaTarefaCardActivity.this, TelaInicialActivity.class);
-                itTelaInicial.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaInicial);
-                finish();
-                return true;
-        }
-        return false;
     }
 }

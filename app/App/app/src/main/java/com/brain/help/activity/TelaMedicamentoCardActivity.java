@@ -3,9 +3,6 @@ package com.brain.help.activity;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -15,7 +12,6 @@ import android.widget.RadioGroup;
 import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.Toast;
-import androidx.appcompat.app.AppCompatActivity;
 import com.brain.help.R;
 import com.brain.help.model.Medicamento;
 import com.brain.help.model.enumerated.Frequencia;
@@ -40,7 +36,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class TelaMedicamentoCardActivity extends AppCompatActivity implements Validator.ValidationListener {
+public class TelaMedicamentoCardActivity extends BaseActivity implements Validator.ValidationListener {
 
     private Medicamento medicamento;
     private String [] strMedidas = {"ML", "L", "MG", "G", "Gotas", "Comprimidos"};
@@ -282,7 +278,7 @@ public class TelaMedicamentoCardActivity extends AppCompatActivity implements Va
 
     private void cadastrar(){
         MedicamentoService medicamentoService = RetrofitUtils.retrofit.create(MedicamentoService.class);
-        medicamentoService.cadastrarMedicamento(TelaInicialActivity.sp.getString("token", null), medicamento).enqueue(new Callback<Void>() {
+        medicamentoService.cadastrarMedicamento(medicamento).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){
@@ -305,7 +301,7 @@ public class TelaMedicamentoCardActivity extends AppCompatActivity implements Va
 
     private void editar(){
         MedicamentoService medicamentoService = RetrofitUtils.retrofit.create(MedicamentoService.class);
-        medicamentoService.editarMedicamento(TelaInicialActivity.sp.getString("token", null), medicamento).enqueue(new Callback<Void>() {
+        medicamentoService.editarMedicamento(medicamento).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){
@@ -327,7 +323,7 @@ public class TelaMedicamentoCardActivity extends AppCompatActivity implements Va
 
     private void excluir(){
         MedicamentoService medicamentoService = RetrofitUtils.retrofit.create(MedicamentoService.class);
-        medicamentoService.deletarMedicamento(TelaInicialActivity.sp.getString("token", null), medicamento.getCodMedicamento()).enqueue(new Callback<Void>() {
+        medicamentoService.deletarMedicamento(1L).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){
@@ -360,44 +356,5 @@ public class TelaMedicamentoCardActivity extends AppCompatActivity implements Va
                 Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         }
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.navigation_menu, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int itemId = item.getItemId();
-        if (itemId == R.id.perfil) {
-                Intent itTelaUsuario = new Intent(TelaMedicamentoCardActivity.this, TelaPerfilActivity.class);
-                itTelaUsuario.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaUsuario);
-                return true;
-        } else if (itemId == R.id.alterar_senha) {
-                Intent itTelaSenha = new Intent(TelaMedicamentoCardActivity.this, TelaAlterarSenhaActivity.class);
-                itTelaSenha.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaSenha);
-                return true;
-        } else if (itemId == R.id.desempenhos) {
-                Intent itTelaDesempenho = new Intent(TelaMedicamentoCardActivity.this, TelaDesempenhosActivity.class);
-                itTelaDesempenho.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaDesempenho);
-                return true;
-        } else if (itemId == R.id.sair) {
-                TelaInicialActivity.editor.remove("token");
-                TelaInicialActivity.editor.remove("email");
-                TelaInicialActivity.editor.commit();
-
-                Intent itTelaInicial = new Intent(TelaMedicamentoCardActivity.this, TelaInicialActivity.class);
-                itTelaInicial.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaInicial);
-                finish();
-                return true;
-        }
-        return false;
     }
 }

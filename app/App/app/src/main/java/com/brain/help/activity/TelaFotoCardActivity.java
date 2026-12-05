@@ -3,9 +3,6 @@ package com.brain.help.activity;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -14,7 +11,6 @@ import android.widget.RadioGroup;
 import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.Toast;
-import androidx.appcompat.app.AppCompatActivity;
 import com.brain.help.R;
 import com.brain.help.model.Fotografia;
 import com.brain.help.service.FotografiaService;
@@ -35,7 +31,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class TelaFotoCardActivity extends AppCompatActivity implements Validator.ValidationListener {
+public class TelaFotoCardActivity extends BaseActivity implements Validator.ValidationListener {
 
     private Fotografia fotografia;
     @NotEmpty(message = "Lugar é obrigatório")
@@ -74,33 +70,15 @@ public class TelaFotoCardActivity extends AppCompatActivity implements Validator
             relativeLayout.removeView(this.btEditar);
             relativeLayout.removeView(this.btExcluir);
         }
-        this.btCadastrar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                validator.validate();
-            }
-        });
+        this.btCadastrar.setOnClickListener(v -> validator.validate());
 
-        this.btEditar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                validator.validate();
-            }
-        });
+        this.btEditar.setOnClickListener(v -> validator.validate());
 
-        this.btExcluir.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                excluir();
-            }
-        });
+        this.btExcluir.setOnClickListener(v -> excluir());
 
-        this.ivFoto.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent i = ImagePickerUtils.getPickImageIntent(TelaFotoCardActivity.this);
-                startActivityForResult(i, ImagePickerUtils.PICK_FOTO_FROM_AVATAR);
-            }
+        this.ivFoto.setOnClickListener(view -> {
+            Intent i = ImagePickerUtils.getPickImageIntent(TelaFotoCardActivity.this);
+            startActivityForResult(i, ImagePickerUtils.PICK_FOTO_FROM_AVATAR);
         });
     }
 
@@ -155,7 +133,7 @@ public class TelaFotoCardActivity extends AppCompatActivity implements Validator
 
     private void cadastrar(){
         FotografiaService fotografiaService = RetrofitUtils.retrofit.create(FotografiaService.class);
-        fotografiaService.cadastrarFotografia(TelaInicialActivity.sp.getString("token", null), fotografia).enqueue(new Callback<Void>() {
+        fotografiaService.cadastrarFotografia(fotografia).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){
@@ -177,7 +155,7 @@ public class TelaFotoCardActivity extends AppCompatActivity implements Validator
 
     private void editar(){
         FotografiaService fotografiaService = RetrofitUtils.retrofit.create(FotografiaService.class);
-        fotografiaService.editarFotografia(TelaInicialActivity.sp.getString("token", null), fotografia).enqueue(new Callback<Void>() {
+        fotografiaService.editarFotografia(fotografia).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){
@@ -199,7 +177,7 @@ public class TelaFotoCardActivity extends AppCompatActivity implements Validator
 
     private void excluir(){
         FotografiaService fotografiaService = RetrofitUtils.retrofit.create(FotografiaService.class);
-        fotografiaService.deletarFotografia(TelaInicialActivity.sp.getString("token", null), fotografia.getCodFotografia()).enqueue(new Callback<Void>() {
+        fotografiaService.deletarFotografia(1L).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){
@@ -232,44 +210,5 @@ public class TelaFotoCardActivity extends AppCompatActivity implements Validator
                 Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         }
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.navigation_menu, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int itemId = item.getItemId();
-        if (itemId == R.id.perfil) {
-                Intent itTelaUsuario = new Intent(TelaFotoCardActivity.this, TelaPerfilActivity.class);
-                itTelaUsuario.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaUsuario);
-                return true;
-        } else if (itemId == R.id.alterar_senha) {
-                Intent itTelaSenha = new Intent(TelaFotoCardActivity.this, TelaFotoCardActivity.class);
-                itTelaSenha.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaSenha);
-                return true;
-        } else if (itemId == R.id.desempenhos) {
-                Intent itTelaDesempenho = new Intent(TelaFotoCardActivity.this, TelaDesempenhosActivity.class);
-                itTelaDesempenho.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaDesempenho);
-                return true;
-        } else if (itemId == R.id.sair) {
-                TelaInicialActivity.editor.remove("token");
-                TelaInicialActivity.editor.remove("email");
-                TelaInicialActivity.editor.commit();
-
-                Intent itTelaInicial = new Intent(TelaFotoCardActivity.this, TelaInicialActivity.class);
-                itTelaInicial.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaInicial);
-                finish();
-                return true;
-        }
-        return false;
     }
 }

@@ -11,8 +11,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.brain.help.R;
-import com.brain.help.model.dto.LoginRequestDto;
-import com.brain.help.model.dto.LoginResponseDto;
+import com.brain.help.model.dto.login.LoginRequestDTO;
+import com.brain.help.model.dto.login.LoginResponseDTO;
 import com.brain.help.service.LoginService;
 import com.brain.help.util.MyErrorMessage;
 import com.brain.help.util.RetrofitUtils;
@@ -65,25 +65,11 @@ public class TelaLoginActivity extends AppCompatActivity implements Validator.Va
         String senha = etSenha.getText().toString();
 
         LoginService loginService = RetrofitUtils.retrofit.create(LoginService.class);
-        loginService.logarDependente(new LoginRequestDto(email, senha)).enqueue(new Callback<LoginResponseDto>() {
+        loginService.logarDependente(new LoginRequestDTO(email, senha)).enqueue(new Callback<LoginResponseDTO>() {
             @Override
-            public void onResponse(Call<LoginResponseDto> call, Response<LoginResponseDto> response) {
+            public void onResponse(Call<LoginResponseDTO> call, Response<LoginResponseDTO> response) {
                 if (response.isSuccessful() && response.body() != null) {
-                    LoginResponseDto dados = response.body();
-
-                    // Salva o token para o Interceptor do Retrofit injetar automaticamente
-                    RetrofitUtils.salvarToken(dados.getToken());
-
-                    if (TelaInicialActivity.editor != null) {
-                        TelaInicialActivity.editor.putString("email", dados.getEmail());
-                        TelaInicialActivity.editor.putString("token", dados.getToken());
-                        TelaInicialActivity.editor.putString("nome", dados.getNome());
-                        TelaInicialActivity.editor.putString("role", dados.getRole());
-                        if (dados.getId() != null) {
-                            TelaInicialActivity.editor.putLong("id", dados.getId());
-                        }
-                        TelaInicialActivity.editor.apply();
-                    }
+                    RetrofitUtils.salvarSessao(response.body());
 
                     Intent itTelaHome = new Intent(TelaLoginActivity.this, TelaHomeActivity.class);
                     startActivity(itTelaHome);
@@ -94,7 +80,7 @@ public class TelaLoginActivity extends AppCompatActivity implements Validator.Va
             }
 
             @Override
-            public void onFailure(Call<LoginResponseDto> call, Throwable t) {
+            public void onFailure(Call<LoginResponseDTO> call, Throwable t) {
                 Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });

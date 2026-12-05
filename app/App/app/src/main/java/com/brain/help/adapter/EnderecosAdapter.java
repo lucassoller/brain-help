@@ -9,7 +9,7 @@ import android.widget.ArrayAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 import com.brain.help.R;
-import com.brain.help.model.EnderecoDTO;
+import com.brain.help.model.dto.endereco.EnderecoDTO;
 import com.brain.help.util.BitmapUtils;
 import java.util.List;
 import androidx.annotation.NonNull;

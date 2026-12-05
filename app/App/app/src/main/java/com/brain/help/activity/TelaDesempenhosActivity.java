@@ -1,37 +1,32 @@
 package com.brain.help.activity;
 
-import androidx.appcompat.app.AppCompatActivity;
-import android.content.Intent;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.widget.ListView;
 import android.widget.Toast;
 import com.brain.help.R;
 import com.brain.help.adapter.DesempenhosAdapter;
-import com.brain.help.model.Desempenho;
+import com.brain.help.model.dto.desempenho.DesempenhoDTO;
 import com.brain.help.service.DesempenhoService;
 import com.brain.help.util.MyErrorMessage;
 import com.brain.help.util.RetrofitUtils;
 import com.google.gson.Gson;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class TelaDesempenhosActivity extends AppCompatActivity {
+public class TelaDesempenhosActivity extends BaseActivity {
 
     private ListView lvDesempenhos;
-    private List<Desempenho> desempenhos = new ArrayList<>();
+    private List<DesempenhoDTO> desempenhos = new ArrayList<>();
     public static DesempenhosAdapter desempenhosAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tela_desempenhos);
+        RetrofitUtils.init(this);
         this.inicializaComponentes();
     }
 
@@ -41,65 +36,43 @@ public class TelaDesempenhosActivity extends AppCompatActivity {
         getDesempenhos();
     }
 
-    private void inicializaComponentes(){
+    private void inicializaComponentes() {
         this.lvDesempenhos = findViewById(R.id.lv_desempenhos);
     }
 
-    private void getDesempenhos(){
+    private void getDesempenhos() {
         DesempenhoService desempenhoService = RetrofitUtils.retrofit.create(DesempenhoService.class);
-        desempenhoService.buscarTodosDesempenhosDoUsuario(TelaInicialActivity.sp.getString("token", null)).enqueue(new Callback<List<Desempenho>>() {
+        desempenhoService.buscarTodosDesempenhosDoUsuario().enqueue(new Callback<List<DesempenhoDTO>>() {
             @Override
-            public void onResponse(Call<List<Desempenho>> call, Response<List<Desempenho>> response) {
-                if(response.isSuccessful()){
+            public void onResponse(Call<List<DesempenhoDTO>> call, Response<List<DesempenhoDTO>> response) {
+                if (response.isSuccessful() && response.body() != null) {
                     desempenhos = response.body();
-                    Collections.reverse(desempenhos);
                     desempenhosAdapter = new DesempenhosAdapter(TelaDesempenhosActivity.this, R.layout.list_desempenhos, desempenhos);
                     lvDesempenhos.setAdapter(desempenhosAdapter);
-                }else{
-                    Gson gson = new Gson();
-                    MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                    Toast.makeText(TelaDesempenhosActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
+                } else {
+                    exibirErroApi(response);
                 }
             }
 
             @Override
-            public void onFailure(Call<List<Desempenho>> call, Throwable t) {
-
+            public void onFailure(Call<List<DesempenhoDTO>> call, Throwable t) {
+                Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
     }
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.navigation_menu, menu);
-        return true;
-    }
 
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int itemId = item.getItemId();
-        if (itemId == R.id.perfil) {
-                Intent itTelaUsuario = new Intent(TelaDesempenhosActivity.this, TelaPerfilActivity.class);
-                itTelaUsuario.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaUsuario);
-                return true;
-        } else if (itemId == R.id.alterar_senha) {
-                Intent itTelaSenha = new Intent(TelaDesempenhosActivity.this, TelaDesempenhosActivity.class);
-                itTelaSenha.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaSenha);
-                return true;
-        } else if (itemId == R.id.sair) {
-                TelaInicialActivity.editor.remove("token");
-                TelaInicialActivity.editor.remove("email");
-                TelaInicialActivity.editor.commit();
-
-                Intent itTelaInicial = new Intent(TelaDesempenhosActivity.this, TelaInicialActivity.class);
-                itTelaInicial.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaInicial);
-                finish();
-                return true;
+    private void exibirErroApi(Response<?> response) {
+        try {
+            if (response.errorBody() != null) {
+                Gson gson = new Gson();
+                MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
+                if (message != null && message.getMessage() != null) {
+                    Toast.makeText(TelaDesempenhosActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
+                    return;
+                }
+            }
+        } catch (Exception ignored) {
         }
-        return false;
+        Toast.makeText(TelaDesempenhosActivity.this, "Erro ao carregar desempenhos (" + response.code() + ")", Toast.LENGTH_SHORT).show();
     }
-    
 }

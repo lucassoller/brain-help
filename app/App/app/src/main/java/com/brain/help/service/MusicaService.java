@@ -6,7 +6,6 @@ import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
 import retrofit2.http.GET;
-import retrofit2.http.Header;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
 import retrofit2.http.Path;
@@ -14,20 +13,20 @@ import retrofit2.http.Path;
 public interface MusicaService {
 
     @GET("musica/buscar/todos")
-    Call<List<Musica>> buscarTodasMusicas(@Header("Authorization") String token);
+    Call<List<Musica>> buscarTodasMusicas();
 
     @GET("musica/buscar/todos/usuario")
-    Call<List<Musica>> buscarTodasMusicasDoUsuario(@Header("Authorization") String token);
+    Call<List<Musica>> buscarTodasMusicasDoUsuario();
 
-    @GET("musica/buscar/{ID}")
-    Call<Musica> buscarMusicaPorId(@Header("Authorization") String token, @Path("ID") Integer codMusica);
+    @GET("musica/buscar/{id}")
+    Call<Musica> buscarMusicaPorId(@Path("id") Long id);
 
     @POST("musica/cadastrar")
-    Call<Void> cadastrarMusica(@Header("Authorization") String token, @Body Musica musica);
+    Call<Void> cadastrarMusica(@Body Musica musica);
 
     @PUT("musica/editar")
-    Call<Void> editarMusica(@Header("Authorization") String token, @Body Musica musica);
+    Call<Void> editarMusica(@Body Musica musica);
 
-    @DELETE("musica/deletar/{ID}")
-    Call<Void> deletarMusica(@Header("Authorization") String token, @Path("ID") Integer codMusica);
+    @DELETE("musica/deletar/{id}")
+    Call<Void> deletarMusica(@Path("id") Long id);
 }

@@ -1,27 +1,21 @@
 package com.brain.help.activity;
 
 import android.app.AlertDialog;
-import android.content.DialogInterface;
-import android.content.Intent;
 import android.os.Bundle;
 import android.os.SystemClock;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.Chronometer;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
-import androidx.appcompat.app.AppCompatActivity;
+import com.brain.help.model.dto.desempenho.DesempenhoDTO;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 import com.brain.help.R;
 import com.brain.help.model.Atividade;
 import com.brain.help.model.Card;
-import com.brain.help.model.Desempenho;
 import com.brain.help.model.enumerated.AvaliacaoDesempenho;
 import com.brain.help.service.DesempenhoService;
 import com.brain.help.util.MyErrorMessage;
@@ -31,7 +25,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 
-public class JogoDaMemoriaActivity extends AppCompatActivity {
+public class JogoDaMemoriaActivity extends BaseActivity {
     private Chronometer cronometro;
     private TextView tvNomeJogo;
     private Button btIniciar;
@@ -47,7 +41,7 @@ public class JogoDaMemoriaActivity extends AppCompatActivity {
     private Card c1;
     private AlertDialog alerta;
     private int pontuacao = 0;
-    private Desempenho desempenho;
+    private DesempenhoDTO desempenhoDTO;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,28 +51,13 @@ public class JogoDaMemoriaActivity extends AppCompatActivity {
         this.tvNomeJogo.setText(atividade.getNome());
         this.btParar.setClickable(false);
         this.btParar.setVisibility(View.INVISIBLE);
-        this.btIniciar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                iniciar();
-            }
-        });
+        this.btIniciar.setOnClickListener(view -> iniciar());
 
-        this.btParar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                reiniciar();
-            }
-        });
+        this.btParar.setOnClickListener(view -> reiniciar());
 
         for (int i = 0; i < 12; i++) {
             final int y = i;
-            this.ivCards.get(i).setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    virar(y);
-                }
-            });
+            this.ivCards.get(i).setOnClickListener(view -> virar(y));
         }
     }
 
@@ -130,18 +109,18 @@ public class JogoDaMemoriaActivity extends AppCompatActivity {
         this.atividade = (Atividade) getIntent().getSerializableExtra("atividade");
         this.cronometro = findViewById(R.id.chronometer);
 
-        this.ivCards.add((ImageView) findViewById(R.id.iv_card1));
-        this.ivCards.add((ImageView) findViewById(R.id.iv_card2));
-        this.ivCards.add((ImageView) findViewById(R.id.iv_card3));
-        this.ivCards.add((ImageView) findViewById(R.id.iv_card4));
-        this.ivCards.add((ImageView) findViewById(R.id.iv_card5));
-        this.ivCards.add((ImageView) findViewById(R.id.iv_card6));
-        this.ivCards.add((ImageView) findViewById(R.id.iv_card7));
-        this.ivCards.add((ImageView) findViewById(R.id.iv_card8));
-        this.ivCards.add((ImageView) findViewById(R.id.iv_card9));
-        this.ivCards.add((ImageView) findViewById(R.id.iv_card10));
-        this.ivCards.add((ImageView) findViewById(R.id.iv_card11));
-        this.ivCards.add((ImageView) findViewById(R.id.iv_card12));
+        this.ivCards.add(findViewById(R.id.iv_card1));
+        this.ivCards.add(findViewById(R.id.iv_card2));
+        this.ivCards.add(findViewById(R.id.iv_card3));
+        this.ivCards.add(findViewById(R.id.iv_card4));
+        this.ivCards.add(findViewById(R.id.iv_card5));
+        this.ivCards.add(findViewById(R.id.iv_card6));
+        this.ivCards.add(findViewById(R.id.iv_card7));
+        this.ivCards.add(findViewById(R.id.iv_card8));
+        this.ivCards.add(findViewById(R.id.iv_card9));
+        this.ivCards.add(findViewById(R.id.iv_card10));
+        this.ivCards.add(findViewById(R.id.iv_card11));
+        this.ivCards.add(findViewById(R.id.iv_card12));
 
         this.cards.add(new Card("A", R.drawable.house));
         this.cards.add(new Card("A", R.drawable.house));
@@ -183,8 +162,8 @@ public class JogoDaMemoriaActivity extends AppCompatActivity {
     }
 
     private void calcularDesempenho(){
-        desempenho = new Desempenho();
-        desempenho.setAtividade(atividade.getNome());
+        desempenhoDTO = new DesempenhoDTO();
+        desempenhoDTO.setAtividade(atividade.getNome());
         String [] tempo = cronometro.getText().toString().split(":");
         int minutos = Integer.parseInt(tempo[0]);
         int segundos = Integer.parseInt(tempo[1]);
@@ -197,19 +176,17 @@ public class JogoDaMemoriaActivity extends AppCompatActivity {
             pontuacao = pontuacaoMaxima;
         }
 
-        desempenho.setPontuacao(pontuacao);
+        desempenhoDTO.setPontuacao(pontuacao);
 
         if(pontuacao <= pontuacaoMaxima/4){
-            desempenho.setAvaliacaoDesempenho(AvaliacaoDesempenho.RUIM);
+            desempenhoDTO.setAvaliacaoDesempenho(AvaliacaoDesempenho.RUIM);
         }else if(pontuacao <= (pontuacaoMaxima * 2) / 4) {
-            desempenho.setAvaliacaoDesempenho(AvaliacaoDesempenho.REGULAR);
+            desempenhoDTO.setAvaliacaoDesempenho(AvaliacaoDesempenho.REGULAR);
         }else if(pontuacao <= (pontuacaoMaxima * 3) / 4) {
-            desempenho.setAvaliacaoDesempenho(AvaliacaoDesempenho.BOA);
+            desempenhoDTO.setAvaliacaoDesempenho(AvaliacaoDesempenho.BOA);
         }else{
-            desempenho.setAvaliacaoDesempenho(AvaliacaoDesempenho.EXCELENTE);
+            desempenhoDTO.setAvaliacaoDesempenho(AvaliacaoDesempenho.EXCELENTE);
         }
-
-        desempenho.setDataRealizacao(new Date());
 
         cadastrarDesempenho();
     }
@@ -218,11 +195,9 @@ public class JogoDaMemoriaActivity extends AppCompatActivity {
         calcularDesempenho();
         AlertDialog.Builder builder = new AlertDialog.Builder(JogoDaMemoriaActivity.this);
         builder.setTitle("Desempenho");
-        builder.setMessage("Você obteve " + pontuacao + " pontos e uma avaliação " + desempenho.getAvaliacaoDesempenho().toString() + " na atividade " + atividade.getNome());
-        builder.setPositiveButton("Fechar", new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface arg0, int arg1) {
+        builder.setMessage("Você obteve " + pontuacao + " pontos e uma avaliação " + desempenhoDTO.getAvaliacaoDesempenho().toString() + " na atividade " + atividade.getNome());
+        builder.setPositiveButton("Fechar", (arg0, arg1) -> {
 
-            }
         });
 
         alerta = builder.create();
@@ -231,7 +206,7 @@ public class JogoDaMemoriaActivity extends AppCompatActivity {
 
     private void cadastrarDesempenho(){
         DesempenhoService desempenhoService = RetrofitUtils.retrofit.create(DesempenhoService.class);
-        desempenhoService.cadastrarDesempenho(TelaInicialActivity.sp.getString("token", null), desempenho).enqueue(new Callback<Void>() {
+        desempenhoService.cadastrarDesempenho(desempenhoDTO).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(!response.isSuccessful()){
@@ -246,43 +221,5 @@ public class JogoDaMemoriaActivity extends AppCompatActivity {
                 Toast.makeText(getApplicationContext(), t.toString(), Toast.LENGTH_LONG).show();
             }
         });
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.navigation_menu, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if(item.getItemId() == R.id.perfil){
-            Intent itTelaUsuario = new Intent(JogoDaMemoriaActivity.this, TelaPerfilActivity.class);
-            itTelaUsuario.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            startActivity(itTelaUsuario);
-            return true;
-        }else if (item.getItemId() == R.id.alterar_senha){
-            Intent itTelaSenha = new Intent(JogoDaMemoriaActivity.this, TelaAlterarSenhaActivity.class);
-            itTelaSenha.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            startActivity(itTelaSenha);
-            return true;
-        }else if (item.getItemId() == R.id.desempenhos){
-            Intent itTelaDesempenho = new Intent(JogoDaMemoriaActivity.this, TelaDesempenhosActivity.class);
-            itTelaDesempenho.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            startActivity(itTelaDesempenho);
-            return true;
-        }else if (item.getItemId() == R.id.sair){
-            TelaInicialActivity.editor.remove("token");
-            TelaInicialActivity.editor.remove("email");
-            TelaInicialActivity.editor.commit();
-
-            Intent itTelaInicial = new Intent(JogoDaMemoriaActivity.this, TelaInicialActivity.class);
-            itTelaInicial.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            startActivity(itTelaInicial);
-            finish();
-            return true;
-        }
-        return false;
     }
 }

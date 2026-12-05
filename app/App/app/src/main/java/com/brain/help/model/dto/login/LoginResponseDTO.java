@@ -1,6 +1,6 @@
-package com.brain.help.model.dto;
+package com.brain.help.model.dto.login;
 
-public class LoginResponseDto {
+public class LoginResponseDTO {
 
     private String email;
     private String token;
@@ -48,7 +48,7 @@ public class LoginResponseDto {
         this.role = role;
     }
 
-    public LoginResponseDto(String email, String token, Long id, String nome, String role) {
+    public LoginResponseDTO(String email, String token, Long id, String nome, String role) {
         this.email = email;
         this.token = token;
         this.id = id;
@@ -56,7 +56,7 @@ public class LoginResponseDto {
         this.role = role;
     }
 
-    public LoginResponseDto() {
+    public LoginResponseDTO() {
         super();
         // TODO Auto-generated constructor stub
     }

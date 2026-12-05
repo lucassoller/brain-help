@@ -2,7 +2,6 @@ package com.brain.help.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.TextView;
 import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,20 +18,14 @@ public class TelaCadastroInicialActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tela_cadastro_inicial);
         this.inicializaComponentes();
-        this.btCadastrar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent itTelaCadastro = new Intent(TelaCadastroInicialActivity.this, TelaCadastroActivity.class);
-                startActivity(itTelaCadastro);
-            }
+        this.btCadastrar.setOnClickListener(view -> {
+            Intent itTelaCadastro = new Intent(TelaCadastroInicialActivity.this, TelaCadastroActivity.class);
+            startActivity(itTelaCadastro);
         });
 
-        this.tvLogar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent itTelaLogin = new Intent(TelaCadastroInicialActivity.this, TelaLoginActivity.class);
-                startActivity(itTelaLogin);
-            }
+        this.tvLogar.setOnClickListener(view -> {
+            Intent itTelaLogin = new Intent(TelaCadastroInicialActivity.this, TelaLoginActivity.class);
+            startActivity(itTelaLogin);
         });
     }
 

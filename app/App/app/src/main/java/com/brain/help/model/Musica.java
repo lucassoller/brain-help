@@ -1,5 +1,7 @@
 package com.brain.help.model;
 
+import com.brain.help.model.dto.dependente.DependenteDTO;
+
 import java.io.Serializable;
 
 public class Musica implements Serializable {

@@ -6,7 +6,6 @@ import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
 import retrofit2.http.GET;
-import retrofit2.http.Header;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
 import retrofit2.http.Path;
@@ -14,20 +13,20 @@ import retrofit2.http.Path;
 public interface MedicamentoService {
 
     @GET("medicamento/buscar/todos")
-    Call<List<Medicamento>> buscarTodosMedicamentos(@Header("Authorization") String token);
+    Call<List<Medicamento>> buscarTodosMedicamentos();
 
     @GET("medicamento/buscar/todos/usuario")
-    Call<List<Medicamento>> buscarTodosMedicamentosDoUsuario(@Header("Authorization") String token);
+    Call<List<Medicamento>> buscarTodosMedicamentosDoUsuario();
 
-    @GET("medicamento/buscar/{ID}")
-    Call<Medicamento> buscarMedicamentoPorId(@Header("Authorization") String token, @Path("ID") Integer codMedicamento);
+    @GET("medicamento/buscar/{id}")
+    Call<Medicamento> buscarMedicamentoPorId(@Path("id") Long id);
 
     @POST("medicamento/cadastrar")
-    Call<Void> cadastrarMedicamento(@Header("Authorization") String token, @Body Medicamento medicamento);
+    Call<Void> cadastrarMedicamento(@Body Medicamento medicamento);
 
     @PUT("medicamento/editar")
-    Call<Void> editarMedicamento(@Header("Authorization") String token, @Body Medicamento medicamento);
+    Call<Void> editarMedicamento(@Body Medicamento medicamento);
 
-    @DELETE("medicamento/deletar/{ID}")
-    Call<Void> deletarMedicamento(@Header("Authorization") String token, @Path("ID") Integer codMedicamento);
+    @DELETE("medicamento/deletar/{id}")
+    Call<Void> deletarMedicamento(@Path("id") Long id);
 }

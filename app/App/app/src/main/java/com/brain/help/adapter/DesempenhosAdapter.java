@@ -7,24 +7,29 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.TextView;
-import com.brain.help.R;
-import com.brain.help.model.Desempenho;
-import java.text.SimpleDateFormat;
-import java.util.List;
-import java.util.Locale;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-public class DesempenhosAdapter extends ArrayAdapter<Desempenho> {
+import com.brain.help.R;
+import com.brain.help.model.dto.desempenho.DesempenhoDTO;
 
-    Context context;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
 
-    public DesempenhosAdapter(Context context, int resource, List<Desempenho> desempenhos) {
+public class DesempenhosAdapter extends ArrayAdapter<DesempenhoDTO> {
+
+    private final Context context;
+
+    public DesempenhosAdapter(Context context, int resource, List<DesempenhoDTO> desempenhos) {
         super(context, resource, desempenhos);
         this.context = context;
     }
 
-    private class ViewHolder{
+    private static class ViewHolder {
         TextView tvAtividade;
         TextView tvPontuacao;
         TextView tvDesempenho;
@@ -35,28 +40,43 @@ public class DesempenhosAdapter extends ArrayAdapter<Desempenho> {
     @Override
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
         ViewHolder holder;
-        Desempenho desempenho = getItem(position);
-        LayoutInflater mInflater = (LayoutInflater) context.getSystemService(Activity.LAYOUT_INFLATER_SERVICE);
-        if(convertView == null){
-            convertView = mInflater.inflate(R.layout.list_desempenhos, null);
+        DesempenhoDTO desempenho = getItem(position);
+
+        if (convertView == null) {
+            LayoutInflater mInflater = (LayoutInflater) context.getSystemService(Activity.LAYOUT_INFLATER_SERVICE);
+            convertView = mInflater.inflate(R.layout.list_desempenhos, parent, false);
             holder = new ViewHolder();
             holder.tvAtividade = convertView.findViewById(R.id.tv_atividade);
             holder.tvPontuacao = convertView.findViewById(R.id.tv_pontuacao);
             holder.tvDesempenho = convertView.findViewById(R.id.tv_desempenho);
             holder.tvDataRealizacao = convertView.findViewById(R.id.tv_data_realizacao);
-
             convertView.setTag(holder);
-        }else{
+        } else {
             holder = (ViewHolder) convertView.getTag();
         }
 
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm", new Locale("pt", "BR"));
-        String data = dateFormat.format(desempenho.getDataRealizacao());
+        if (desempenho != null) {
+            holder.tvAtividade.setText("Atividade: " + desempenho.getAtividade());
+            holder.tvPontuacao.setText("Pontuação: " + desempenho.getPontuacao() + " pontos");
+            holder.tvDesempenho.setText("Desempenho: " + desempenho.getAvaliacaoDesempenho());
+            holder.tvDataRealizacao.setText("Data realização: " + formatarDataIso(desempenho.getDataRealizacao()));
+        }
 
-        holder.tvAtividade.setText("Atividade: "+desempenho.getAtividade());
-        holder.tvPontuacao.setText("Pontuação: "+desempenho.getPontuacao()+ " pontos");
-        holder.tvDesempenho.setText("Desempenho: "+desempenho.getAvaliacaoDesempenho());
-        holder.tvDataRealizacao.setText("Data realização: "+data);
         return convertView;
+    }
+
+    private String formatarDataIso(String dataIso) {
+        if (dataIso == null || dataIso.isEmpty()) {
+            return "";
+        }
+        String limpo = dataIso.length() >= 19 ? dataIso.substring(0, 19) : dataIso;
+        SimpleDateFormat entrada = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault());
+        SimpleDateFormat saida = new SimpleDateFormat("dd/MM/yyyy HH:mm", new Locale("pt", "BR"));
+        try {
+            Date date = entrada.parse(limpo);
+            return date != null ? saida.format(date) : dataIso;
+        } catch (ParseException e) {
+            return dataIso;
+        }
     }
 }

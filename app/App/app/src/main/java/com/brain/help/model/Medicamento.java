@@ -1,5 +1,6 @@
 package com.brain.help.model;
 
+import com.brain.help.model.dto.dependente.DependenteDTO;
 import com.brain.help.model.enumerated.Frequencia;
 import com.brain.help.model.enumerated.Medida;
 import java.io.Serializable;

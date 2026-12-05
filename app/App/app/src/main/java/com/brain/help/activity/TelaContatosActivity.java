@@ -2,15 +2,9 @@ package com.brain.help.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
-import android.view.View;
-import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.ListView;
 import android.widget.Toast;
-import androidx.appcompat.app.AppCompatActivity;
 import com.brain.help.R;
 import com.brain.help.adapter.ContatosAdapter;
 import com.brain.help.model.Vinculo;
@@ -24,7 +18,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class TelaContatosActivity extends AppCompatActivity {
+public class TelaContatosActivity extends BaseActivity {
 
     private ListView lvContatos;
     private Button btAdicionarContato;
@@ -36,22 +30,16 @@ public class TelaContatosActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tela_contatos);
         this.inicializaComponentes();
-        this.lvContatos.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
-                Vinculo vinculo = vinculos.get(i);
-                Intent itTelaContatoCard = new Intent(TelaContatosActivity.this, TelaContatoCardActivity.class);
-                itTelaContatoCard.putExtra("vinculo", vinculo);
-                startActivity(itTelaContatoCard);
-            }
+        this.lvContatos.setOnItemClickListener((adapterView, view, i, l) -> {
+            Vinculo vinculo = vinculos.get(i);
+            Intent itTelaContatoCard = new Intent(TelaContatosActivity.this, TelaContatoCardActivity.class);
+            itTelaContatoCard.putExtra("vinculo", vinculo);
+            startActivity(itTelaContatoCard);
         });
 
-        this.btAdicionarContato.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent itTelaContatoCard = new Intent(TelaContatosActivity.this, TelaContatoCardActivity.class);
-                startActivity(itTelaContatoCard);
-            }
+        this.btAdicionarContato.setOnClickListener(view -> {
+            Intent itTelaContatoCard = new Intent(TelaContatosActivity.this, TelaContatoCardActivity.class);
+            startActivity(itTelaContatoCard);
         });
     }
 
@@ -68,7 +56,7 @@ public class TelaContatosActivity extends AppCompatActivity {
 
     private void getVinculos(){
         VinculoService vinculoService = RetrofitUtils.retrofit.create(VinculoService.class);
-        vinculoService.buscarTodosVinculosDoUsuario(TelaInicialActivity.sp.getString("token", null)).enqueue(new Callback<List<Vinculo>>() {
+        vinculoService.buscarTodosVinculosDoUsuario().enqueue(new Callback<List<Vinculo>>() {
             @Override
             public void onResponse(Call<List<Vinculo>> call, Response<List<Vinculo>> response) {
                 if(response.isSuccessful()){
@@ -87,44 +75,5 @@ public class TelaContatosActivity extends AppCompatActivity {
 
             }
         });
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.navigation_menu, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int itemId = item.getItemId();
-        if (itemId == R.id.perfil) {
-                Intent itTelaUsuario = new Intent(TelaContatosActivity.this, TelaPerfilActivity.class);
-                itTelaUsuario.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaUsuario);
-                return true;
-        } else if (itemId == R.id.alterar_senha) {
-                Intent itTelaSenha = new Intent(TelaContatosActivity.this, TelaContatosActivity.class);
-                itTelaSenha.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaSenha);
-                return true;
-        } else if (itemId == R.id.desempenhos) {
-                Intent itTelaDesempenho = new Intent(TelaContatosActivity.this, TelaDesempenhosActivity.class);
-                itTelaDesempenho.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaDesempenho);
-                return true;
-        } else if (itemId == R.id.sair) {
-                TelaInicialActivity.editor.remove("token");
-                TelaInicialActivity.editor.remove("email");
-                TelaInicialActivity.editor.commit();
-
-                Intent itTelaInicial = new Intent(TelaContatosActivity.this, TelaInicialActivity.class);
-                itTelaInicial.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaInicial);
-                finish();
-                return true;
-        }
-        return false;
     }
 }

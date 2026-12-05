@@ -16,10 +16,10 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.brain.help.R;
-import com.brain.help.model.DependenteDTO;
-import com.brain.help.model.EnderecoDTO;
-import com.brain.help.model.dto.LoginRequestDto;
-import com.brain.help.model.dto.LoginResponseDto;
+import com.brain.help.model.dto.dependente.DependenteDTO;
+import com.brain.help.model.dto.endereco.EnderecoDTO;
+import com.brain.help.model.dto.login.LoginRequestDTO;
+import com.brain.help.model.dto.login.LoginResponseDTO;
 import com.brain.help.model.enumerated.EstagioAlzheimer;
 import com.brain.help.model.enumerated.Sexo;
 import com.brain.help.service.DependenteService;
@@ -112,7 +112,7 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
 
     private Button btCadastrar;
     private TextView tvLogar;
-    private DependenteDTO dependenteDto;
+    private DependenteDTO dependenteDTO;
     private Validator validator;
     private CircleImageView ivFoto;
     private Bitmap foto;
@@ -196,43 +196,43 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
             return;
         }
 
-        dependenteDto = new DependenteDTO();
-        dependenteDto.setNome(etNome.getText().toString().trim());
-        dependenteDto.setSobrenome(etSobrenome.getText().toString().trim());
-        dependenteDto.setEmail(etEmail.getText().toString().trim());
-        dependenteDto.setSenha(etSenha.getText().toString());
-        dependenteDto.setConfirmarSenha(etConfirmarSenha.getText().toString());
-        dependenteDto.setTelefone(etTelefone.getText().toString().trim());
-        dependenteDto.setDataNascimento(dataNascIso);
-        dependenteDto.setDataDiagnostico(dataDiagIso);
+        dependenteDTO = new DependenteDTO();
+        dependenteDTO.setNome(etNome.getText().toString().trim());
+        dependenteDTO.setSobrenome(etSobrenome.getText().toString().trim());
+        dependenteDTO.setEmail(etEmail.getText().toString().trim());
+        dependenteDTO.setSenha(etSenha.getText().toString());
+        dependenteDTO.setConfirmarSenha(etConfirmarSenha.getText().toString());
+        dependenteDTO.setTelefone(etTelefone.getText().toString().trim());
+        dependenteDTO.setDataNascimento(dataNascIso);
+        dependenteDTO.setDataDiagnostico(dataDiagIso);
 
         String chave = etChaveSeguranca.getText().toString().trim();
         if (!chave.isEmpty()) {
-            dependenteDto.setChaveSeguranca(chave);
+            dependenteDTO.setChaveSeguranca(chave);
         }
 
         String estagioTexto = rbEstagioSelecionado.getText().toString();
         if (estagioTexto.equals("Inicial")) {
-            dependenteDto.setEstagioAlzheimer(EstagioAlzheimer.INICIAL);
+            dependenteDTO.setEstagioAlzheimer(EstagioAlzheimer.INICIAL);
         } else if (estagioTexto.equals("Intermediário")) {
-            dependenteDto.setEstagioAlzheimer(EstagioAlzheimer.INTERMEDIARIO);
+            dependenteDTO.setEstagioAlzheimer(EstagioAlzheimer.INTERMEDIARIO);
         } else {
-            dependenteDto.setEstagioAlzheimer(EstagioAlzheimer.AVANCADO);
+            dependenteDTO.setEstagioAlzheimer(EstagioAlzheimer.AVANCADO);
         }
 
         String sexoTexto = rbSexoSelecionado.getText().toString();
         switch (sexoTexto) {
             case "Masculino":
-                dependenteDto.setSexo(Sexo.MASCULINO);
+                dependenteDTO.setSexo(Sexo.MASCULINO);
                 break;
             case "Feminino":
-                dependenteDto.setSexo(Sexo.FEMININO);
+                dependenteDTO.setSexo(Sexo.FEMININO);
                 break;
             case "Outro":
-                dependenteDto.setSexo(Sexo.OUTRO);
+                dependenteDTO.setSexo(Sexo.OUTRO);
                 break;
             default:
-                dependenteDto.setSexo(Sexo.NAO_INFORMADO);
+                dependenteDTO.setSexo(Sexo.NAO_INFORMADO);
                 break;
         }
 
@@ -249,10 +249,10 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
             enderecoDto.setComplemento(complemento);
         }
 
-        dependenteDto.setEnderecoDTO(enderecoDto);
+        dependenteDTO.setEnderecoDTO(enderecoDto);
 
         if (foto != null) {
-            dependenteDto.setFoto(BitmapUtils.bitmapToBase64(foto));
+            dependenteDTO.setFoto(BitmapUtils.bitmapToBase64(foto));
         }
 
         cadastrar();
@@ -285,7 +285,7 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
 
     private void cadastrar() {
         DependenteService dependenteService = RetrofitUtils.retrofit.create(DependenteService.class);
-        dependenteService.cadastrar(dependenteDto).enqueue(new Callback<Void>() {
+        dependenteService.cadastrar(dependenteDTO).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if (response.isSuccessful()) {
@@ -305,17 +305,13 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
 
     private void logar() {
         LoginService loginService = RetrofitUtils.retrofit.create(LoginService.class);
-        loginService.logarDependente(new LoginRequestDto(dependenteDto.getEmail(), dependenteDto.getSenha()))
-                .enqueue(new Callback<LoginResponseDto>() {
+        loginService.logarDependente(new LoginRequestDTO(dependenteDTO.getEmail(), dependenteDTO.getSenha()))
+                .enqueue(new Callback<LoginResponseDTO>() {
                     @Override
-                    public void onResponse(Call<LoginResponseDto> call, Response<LoginResponseDto> response) {
+                    public void onResponse(Call<LoginResponseDTO> call, Response<LoginResponseDTO> response) {
                         if (response.isSuccessful() && response.body() != null) {
-                            RetrofitUtils.salvarToken(response.body().getToken());
-                            if (TelaInicialActivity.editor != null) {
-                                TelaInicialActivity.editor.putString("email", response.body().getEmail());
-                                TelaInicialActivity.editor.putString("token", response.body().getToken());
-                                TelaInicialActivity.editor.apply();
-                            }
+                            RetrofitUtils.salvarSessao(response.body());
+
                             Intent itTelaHome = new Intent(TelaCadastroActivity.this, TelaHomeActivity.class);
                             startActivity(itTelaHome);
                             finish();
@@ -325,7 +321,7 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
                     }
 
                     @Override
-                    public void onFailure(Call<LoginResponseDto> call, Throwable t) {
+                    public void onFailure(Call<LoginResponseDTO> call, Throwable t) {
                         Toast.makeText(getApplicationContext(), t.toString(), Toast.LENGTH_LONG).show();
                     }
                 });
@@ -341,7 +337,8 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
                     return;
                 }
             }
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+        }
         Toast.makeText(TelaCadastroActivity.this, "Erro na requisição (" + response.code() + ")", Toast.LENGTH_SHORT).show();
     }
 

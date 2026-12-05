@@ -2,15 +2,9 @@ package com.brain.help.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
-import android.view.View;
-import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.ListView;
 import android.widget.Toast;
-import androidx.appcompat.app.AppCompatActivity;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -24,7 +18,7 @@ import com.google.gson.Gson;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TelaTarefasActivity extends AppCompatActivity {
+public class TelaTarefasActivity extends BaseActivity {
 
     private ListView lvTarefas;
     private Button btAdicionarTarefa;
@@ -36,22 +30,16 @@ public class TelaTarefasActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tela_tarefas);
         this.inicializaComponentes();
-        this.lvTarefas.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
-                Tarefa tarefa = tarefas.get(i);
-                Intent itTelaTarefaCard = new Intent(TelaTarefasActivity.this, TelaTarefaCardActivity.class);
-                itTelaTarefaCard.putExtra("tarefa", tarefa);
-                startActivity(itTelaTarefaCard);
-            }
+        this.lvTarefas.setOnItemClickListener((adapterView, view, i, l) -> {
+            Tarefa tarefa = tarefas.get(i);
+            Intent itTelaTarefaCard = new Intent(TelaTarefasActivity.this, TelaTarefaCardActivity.class);
+            itTelaTarefaCard.putExtra("tarefa", tarefa);
+            startActivity(itTelaTarefaCard);
         });
 
-        this.btAdicionarTarefa.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent itTelaTarefaCard = new Intent(TelaTarefasActivity.this, TelaTarefaCardActivity.class);
-                startActivity(itTelaTarefaCard);
-            }
+        this.btAdicionarTarefa.setOnClickListener(view -> {
+            Intent itTelaTarefaCard = new Intent(TelaTarefasActivity.this, TelaTarefaCardActivity.class);
+            startActivity(itTelaTarefaCard);
         });
     }
 
@@ -68,7 +56,7 @@ public class TelaTarefasActivity extends AppCompatActivity {
 
     private void getTarefas(){
         TarefaService tarefaService = RetrofitUtils.retrofit.create(TarefaService.class);
-        tarefaService.buscarTodasTarefas(TelaInicialActivity.sp.getString("token", null)).enqueue(new Callback<List<Tarefa>>() {
+        tarefaService.buscarTodasTarefas().enqueue(new Callback<List<Tarefa>>() {
             @Override
             public void onResponse(Call<List<Tarefa>> call, Response<List<Tarefa>> response) {
                 if(response.isSuccessful()){
@@ -87,44 +75,5 @@ public class TelaTarefasActivity extends AppCompatActivity {
 
             }
         });
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.navigation_menu, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int itemId = item.getItemId();
-        if (itemId == R.id.perfil) {
-                Intent itTelaUsuario = new Intent(TelaTarefasActivity.this, TelaPerfilActivity.class);
-                itTelaUsuario.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaUsuario);
-                return true;
-        } else if (itemId == R.id.alterar_senha) {
-                Intent itTelaSenha = new Intent(TelaTarefasActivity.this, TelaAlterarSenhaActivity.class);
-                itTelaSenha.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaSenha);
-                return true;
-        } else if (itemId == R.id.desempenhos) {
-                Intent itTelaDesempenho = new Intent(TelaTarefasActivity.this, TelaDesempenhosActivity.class);
-                itTelaDesempenho.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaDesempenho);
-                return true;
-        } else if (itemId == R.id.sair) {
-                TelaInicialActivity.editor.remove("token");
-                TelaInicialActivity.editor.remove("email");
-                TelaInicialActivity.editor.commit();
-
-                Intent itTelaInicial = new Intent(TelaTarefasActivity.this, TelaInicialActivity.class);
-                itTelaInicial.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(itTelaInicial);
-                finish();
-                return true;
-        }
-        return false;
     }
 }

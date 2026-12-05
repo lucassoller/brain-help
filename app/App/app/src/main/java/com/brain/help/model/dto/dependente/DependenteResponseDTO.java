@@ -1,9 +1,9 @@
-package com.brain.help.model;
+package com.brain.help.model.dto.dependente;
 
+import com.brain.help.model.dto.endereco.EnderecoResponseDTO;
 import com.brain.help.model.enumerated.EstagioAlzheimer;
 import com.brain.help.model.enumerated.Sexo;
 import java.io.Serializable;
-import java.time.LocalDate;
 
 public class DependenteResponseDTO implements Serializable {
 

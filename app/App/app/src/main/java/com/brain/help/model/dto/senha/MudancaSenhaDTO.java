@@ -1,4 +1,4 @@
-package com.brain.help.model;
+package com.brain.help.model.dto.senha;
 
 public class MudancaSenhaDTO {
 

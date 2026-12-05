@@ -96,7 +96,7 @@ public class DesempenhoService {
         Desempenho entity = new Desempenho();
         entity.setAtividade(dto.getAtividade());
         entity.setPontuacao(dto.getPontuacao());
-        entity.setDataRealizacao(dto.getDataRealizacao() != null ? dto.getDataRealizacao() : LocalDateTime.now());
+        entity.setDataRealizacao(LocalDateTime.now());
         entity.setAvaliacaoDesempenho(dto.getAvaliacaoDesempenho());
         entity.setDependente(dependente);
         return entity;

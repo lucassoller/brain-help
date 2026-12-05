@@ -1,9 +1,10 @@
-package com.brain.help.model.dto;
+package com.brain.help.model.dto.senha;
 
-public class LoginRequestDto {
+public class RedefinicaoSenhaRequestDto {
 
     private String email;
     private String senha;
+    private String senhaAtual;
 
     public String getEmail() {
         return email;
@@ -21,12 +22,22 @@ public class LoginRequestDto {
         this.senha = senha;
     }
 
-    public LoginRequestDto(String email, String senha) {
-        this.email = email;
-        this.senha = senha;
+    public String getSenhaAtual() {
+        return senhaAtual;
     }
 
-    public LoginRequestDto() {
+    public void setSenhaAtual(String senhaAtual) {
+        this.senhaAtual = senhaAtual;
+    }
+
+    public RedefinicaoSenhaRequestDto(String email, String senha, String senhaAtual) {
+        super();
+        this.email = email;
+        this.senha = senha;
+        this.senhaAtual = senhaAtual;
+    }
+
+    public RedefinicaoSenhaRequestDto() {
         super();
         // TODO Auto-generated constructor stub
     }

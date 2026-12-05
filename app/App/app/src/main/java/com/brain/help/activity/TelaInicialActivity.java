@@ -1,54 +1,29 @@
 package com.brain.help.activity;
 
-import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
+
+import androidx.appcompat.app.AppCompatActivity;
+
 import com.brain.help.R;
 
-public class TelaInicialActivity extends AppCompatActivity{
-
-    private Button btLogin;
-    private Button btCadastrar;
-    public static SharedPreferences sp;
-    public static SharedPreferences.Editor editor;
+public class TelaInicialActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        this.inicializaComponentes();
 
-        String emailLogado = this.sp.getString("email", null);
-        if(emailLogado != null){
-            Intent itTelaLogado = new Intent(TelaInicialActivity.this, TelaHomeActivity.class);
-            startActivity(itTelaLogado);
-            finish();
-        }
+        Button btLogin = findViewById(R.id.bt_entrar);
+        Button btCadastrar = findViewById(R.id.bt_cadastrar);
 
-        this.btLogin.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent itTelaLogin = new Intent(TelaInicialActivity.this, TelaLoginActivity.class);
-                startActivity(itTelaLogin);
-            }
+        btLogin.setOnClickListener(v -> {
+            startActivity(new Intent(TelaInicialActivity.this, TelaLoginActivity.class));
         });
 
-        this.btCadastrar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent itTelaCadastro = new Intent(TelaInicialActivity.this, TelaCadastroInicialActivity.class);
-                startActivity(itTelaCadastro);
-            }
+        btCadastrar.setOnClickListener(view -> {
+            startActivity(new Intent(TelaInicialActivity.this, TelaCadastroInicialActivity.class));
         });
-    }
-
-    private void inicializaComponentes(){
-        this.btLogin = findViewById(R.id.bt_entrar);
-        this.btCadastrar = findViewById(R.id.bt_cadastrar);
-        sp = getSharedPreferences("brain_help", MODE_PRIVATE);
-        editor = sp.edit();
     }
 }
