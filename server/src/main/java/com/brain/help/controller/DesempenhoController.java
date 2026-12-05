@@ -38,8 +38,8 @@ public class DesempenhoController {
 	@GetMapping("/buscar/dependente/{dependenteId}")
 	public ResponseEntity<List<DesempenhoResponseDTO>> buscarPorDependente(
 			@PathVariable Long dependenteId,
-			@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dataInicio,
-			@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dataFim) {
+			@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dataInicio,
+			@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dataFim) {
 		return ResponseEntity.ok(desempenhoService.buscarDesempenhosDoVinculadoPorData(dependenteId, dataInicio, dataFim));
 	}
 

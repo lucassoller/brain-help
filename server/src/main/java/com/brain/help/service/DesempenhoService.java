@@ -63,12 +63,12 @@ public class DesempenhoService {
             throw new BusinessException("Este dependente não está vinculado ao seu perfil");
         }
 
-        if (dataInicio.isAfter(dataFim)) {
+        if (dataInicio != null && dataFim != null && dataInicio.isAfter(dataFim)) {
             throw new BusinessException("A data inicial não pode ser maior que a data final");
         }
 
-        LocalDateTime inicio = dataInicio.atStartOfDay();
-        LocalDateTime fim = dataFim.atTime(LocalTime.MAX);
+        LocalDateTime inicio = (dataInicio != null) ? dataInicio.atStartOfDay() : null;
+        LocalDateTime fim = (dataFim != null) ? dataFim.atTime(LocalTime.MAX) : null;
 
         return desempenhoRepository
                 .buscarDesempenhosDoVinculadoPorData(dependenteId, inicio, fim)

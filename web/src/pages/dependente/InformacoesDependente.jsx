@@ -56,13 +56,7 @@ function InformacoesDependente() {
         e.preventDefault();
         setMensagem("");
 
-        if (!relatorioDe || !relatorioAte) {
-            setTipoMensagem("erro");
-            setMensagem("Selecione as datas inicial e final para gerar o relatório.");
-            return;
-        }
-
-        if (relatorioDe > relatorioAte) {
+        if (!relatorioDe && !relatorioAte && relatorioDe > relatorioAte) {
             setTipoMensagem("erro");
             setMensagem("A data inicial do relatório não pode ser maior que a data final.");
             return;
@@ -89,13 +83,7 @@ function InformacoesDependente() {
         e.preventDefault();
         setMensagem("");
 
-        if (!chatDe || !chatAte) {
-            setTipoMensagem("erro");
-            setMensagem("Selecione as datas inicial e final para gerar o histórico.");
-            return;
-        }
-
-        if (chatDe > chatAte) {
+        if (!chatDe && !chatAte && chatDe > chatAte) {
             setTipoMensagem("erro");
             setMensagem("A data inicial do histórico não pode ser maior que a data final.");
             return;

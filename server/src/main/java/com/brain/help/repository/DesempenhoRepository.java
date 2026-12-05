@@ -19,7 +19,8 @@ public interface DesempenhoRepository extends JpaRepository<Desempenho, Long>{
 	@Query("""
     SELECT d FROM Desempenho d
     WHERE d.dependente.id = :dependenteId
-      AND d.dataRealizacao BETWEEN :inicio AND :fim
+      AND (CAST(:inicio AS timestamp) IS NULL OR d.dataRealizacao >= :inicio)
+      AND (CAST(:fim AS timestamp) IS NULL OR d.dataRealizacao <= :fim)
     ORDER BY d.dataRealizacao DESC
 """)
 	List<Desempenho> buscarDesempenhosDoVinculadoPorData(
