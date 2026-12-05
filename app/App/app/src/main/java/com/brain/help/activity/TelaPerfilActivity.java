@@ -3,9 +3,8 @@ package com.brain.help.activity;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -14,8 +13,6 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.Toast;
-
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.brain.help.R;
 import com.brain.help.model.dto.dependente.DependenteDTO;
@@ -119,6 +116,11 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         this.spEstados.setAdapter(adapter);
 
+        this.aplicarMascaraData(this.etDataNascimento);
+        this.aplicarMascaraData(this.etDataDiagnostico);
+        this.aplicarMascaraTelefone(this.etTelefone);
+        this.aplicarMascaraCep(this.etCep);
+
         this.btEditar.setOnClickListener(view -> validator.validate());
         this.btExcluir.setOnClickListener(view -> excluir());
 
@@ -130,7 +132,6 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
             startActivityForResult(i, ImagePickerUtils.PICK_FOTO_FROM_AVATAR);
         });
 
-        // Busca os dados somente após todas as views e adapters estarem prontos
         getDependente();
     }
 
@@ -159,6 +160,126 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
         validator.setValidationListener(this);
     }
 
+    private void aplicarMascaraData(EditText editText) {
+        editText.addTextChangedListener(new TextWatcher() {
+            private boolean isUpdating = false;
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (isUpdating) return;
+
+                String digits = s.toString().replaceAll("[^\\d]", "");
+                if (digits.length() > 8) {
+                    digits = digits.substring(0, 8);
+                }
+
+                StringBuilder formatted = new StringBuilder();
+                for (int i = 0; i < digits.length(); i++) {
+                    if (i == 2 || i == 4) {
+                        formatted.append('/');
+                    }
+                    formatted.append(digits.charAt(i));
+                }
+
+                isUpdating = true;
+                editText.setText(formatted.toString());
+                editText.setSelection(formatted.length());
+                isUpdating = false;
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+    }
+
+    private void aplicarMascaraTelefone(EditText editText) {
+        editText.addTextChangedListener(new TextWatcher() {
+            private boolean isUpdating = false;
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (isUpdating) return;
+
+                String digits = s.toString().replaceAll("[^\\d]", "");
+                if (digits.length() > 11) {
+                    digits = digits.substring(0, 11);
+                }
+
+                StringBuilder formatted = new StringBuilder();
+                int len = digits.length();
+
+                if (len > 0) {
+                    formatted.append('(');
+                    formatted.append(digits.substring(0, Math.min(2, len)));
+                }
+                if (len > 2) {
+                    formatted.append(") ");
+                    int splitIndex = (len <= 10) ? 6 : 7;
+                    formatted.append(digits.substring(2, Math.min(splitIndex, len)));
+                    if (len > splitIndex) {
+                        formatted.append('-');
+                        formatted.append(digits.substring(splitIndex));
+                    }
+                }
+
+                isUpdating = true;
+                editText.setText(formatted.toString());
+                editText.setSelection(formatted.length());
+                isUpdating = false;
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+    }
+
+    private void aplicarMascaraCep(EditText editText) {
+        editText.addTextChangedListener(new TextWatcher() {
+            private boolean isUpdating = false;
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (isUpdating) return;
+
+                String digits = s.toString().replaceAll("[^\\d]", "");
+                if (digits.length() > 8) {
+                    digits = digits.substring(0, 8);
+                }
+
+                StringBuilder formatted = new StringBuilder();
+                for (int i = 0; i < digits.length(); i++) {
+                    if (i == 5) {
+                        formatted.append('-');
+                    }
+                    formatted.append(digits.charAt(i));
+                }
+
+                isUpdating = true;
+                editText.setText(formatted.toString());
+                editText.setSelection(formatted.length());
+                isUpdating = false;
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+    }
+
     private void preencherCampos(DependenteResponseDTO responseDto) {
         dependenteDto = new DependenteDTO();
         dependenteDto.setId(responseDto.getId());
@@ -176,7 +297,6 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
             try {
                 ivFoto.setImageBitmap(BitmapUtils.base64ToBitmap(responseDto.getFoto()));
             } catch (Exception ignored) {
-                // Caso a foto venha como URL/caminho em vez de Base64 puro
             }
         }
 
@@ -253,13 +373,13 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
     public void onValidationSucceeded() {
         String dataNascIso = converterBrParaIso(etDataNascimento.getText().toString().trim());
         if (dataNascIso == null) {
-            etDataNascimento.setError("Data inválida. Use dd/MM/yyyy");
+            etDataNascimento.setError("Data inválida. Use dd/MM/aaaa");
             return;
         }
 
         String dataDiagIso = converterBrParaIso(etDataDiagnostico.getText().toString().trim());
         if (dataDiagIso == null) {
-            etDataDiagnostico.setError("Data inválida. Use dd/MM/yyyy");
+            etDataDiagnostico.setError("Data inválida. Use dd/MM/aaaa");
             return;
         }
 
@@ -328,7 +448,6 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
         if (foto != null) {
             dependenteDto.setFoto(BitmapUtils.bitmapToBase64(foto));
         } else {
-            // Não reenvia caminho/URL antiga caso o usuário não tenha trocado a foto
             dependenteDto.setFoto(null);
         }
 
@@ -391,7 +510,7 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
 
     private void editar() {
         DependenteService dependenteService = RetrofitUtils.retrofit.create(DependenteService.class);
-        dependenteService.editar(dependenteDto).enqueue(new Callback<Void>() {
+        dependenteService.editar(dependenteDto).enqueue(new Callback<>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if (response.isSuccessful()) {
@@ -410,7 +529,7 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
 
     private void excluir() {
         DependenteService dependenteService = RetrofitUtils.retrofit.create(DependenteService.class);
-        dependenteService.deletarLogado().enqueue(new Callback<Void>() {
+        dependenteService.deletarLogado().enqueue(new Callback<>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if (response.isSuccessful()) {
@@ -430,7 +549,7 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
 
     private void getDependente() {
         DependenteService dependenteService = RetrofitUtils.retrofit.create(DependenteService.class);
-        dependenteService.buscarLogado().enqueue(new Callback<DependenteResponseDTO>() {
+        dependenteService.buscarLogado().enqueue(new Callback<>() {
             @Override
             public void onResponse(Call<DependenteResponseDTO> call, Response<DependenteResponseDTO> response) {
                 if (response.isSuccessful() && response.body() != null) {
