@@ -14,7 +14,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.Objects;
 
@@ -50,7 +52,9 @@ public class DesempenhoService {
     }
 
     @Transactional(readOnly = true)
-    public List<DesempenhoResponseDTO> buscarPorDependenteParaMedico(Long dependenteId) {
+    public List<DesempenhoResponseDTO> buscarDesempenhosDoVinculadoPorData(
+            Long dependenteId, LocalDate dataInicio, LocalDate dataFim) {
+
         Medico medicoLogado = usuarioLogadoService.getMedicoLogado();
         Dependente dependente = dependenteRepository.findById(dependenteId)
                 .orElseThrow(() -> new NotFoundException("Dependente não encontrado"));
@@ -59,7 +63,15 @@ public class DesempenhoService {
             throw new BusinessException("Este dependente não está vinculado ao seu perfil");
         }
 
-        return desempenhoRepository.findByDependenteIdOrderByDataRealizacaoDesc(dependenteId)
+        if (dataInicio.isAfter(dataFim)) {
+            throw new BusinessException("A data inicial não pode ser maior que a data final");
+        }
+
+        LocalDateTime inicio = dataInicio.atStartOfDay();
+        LocalDateTime fim = dataFim.atTime(LocalTime.MAX);
+
+        return desempenhoRepository
+                .buscarDesempenhosDoVinculadoPorData(dependenteId, inicio, fim)
                 .stream()
                 .map(this::toDTO)
                 .toList();

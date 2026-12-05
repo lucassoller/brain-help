@@ -9,7 +9,7 @@ import {
     formatarSrcFoto,
     formatarTelefone,
 } from "../../utils/mascaras.js";
-import { ESTAGIO_LABEL, SEXO_LABEL } from "../../utils/utils.js";
+import {DESEMPENHO_LABEL, ESTAGIO_LABEL, SEXO_LABEL} from "../../utils/utils.js";
 
 function InformacoesDependente() {
     const { id } = useParams();
@@ -70,7 +70,7 @@ function InformacoesDependente() {
 
         setGerandoRelatorio(true);
         try {
-            const res = await api.get(`/atividades/relatorio/${id}`, {
+            const res = await api.get(`/desempenhos/buscar/dependente/${id}`, {
                 params: { dataInicio: relatorioDe, dataFim: relatorioAte },
             });
             setAtividades(res.data || []);
@@ -123,7 +123,7 @@ function InformacoesDependente() {
             <div className="dep-info-container">
                 <div className="dep-info-wrapper">
                     <div className="dep-info-loading">
-                        Carregando informações do paciente...
+                        Carregando informações do dependente...
                     </div>
                 </div>
             </div>
@@ -157,7 +157,7 @@ function InformacoesDependente() {
                 <div className="dep-info-card">
                     <div className="dep-info-topbar">
                         <div>
-                            <h2 className="dep-info-title">Informações do Paciente</h2>
+                            <h2 className="dep-info-title">Informações do dependente</h2>
                             <p className="dep-info-subtitle">
                                 Dados cadastrais, clínicos e acompanhamento do dependente
                             </p>
@@ -359,8 +359,12 @@ function InformacoesDependente() {
                                     <ul className="dep-info-lista">
                                         {atividades.map((item, index) => (
                                             <li key={item.id || index} className="dep-info-item">
-                                                <strong>{item.nome || item.titulo || "Atividade"}</strong>
-                                                <span>{formatarData(item.data)}</span>
+                                                <strong>{item.atividade}</strong>
+                                                <span>
+                                                    Desempenho: {DESEMPENHO_LABEL[item.avaliacaoDesempenho] || item.avaliacaoDesempenho}
+                                                </span>
+                                                <span>Pontuação: {item.pontuacao}</span>
+                                                <span>{formatarData(item.dataRealizacao)}</span>
                                             </li>
                                         ))}
                                     </ul>
