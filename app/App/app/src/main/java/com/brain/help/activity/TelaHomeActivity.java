@@ -22,7 +22,6 @@ public class TelaHomeActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         RetrofitUtils.init(this);
 
-        // Se não estiver logado, manda para a tela inicial de login/cadastro
         if (RetrofitUtils.getToken() == null || RetrofitUtils.getDependenteLogado() == null) {
             Intent itTelaInicial = new Intent(TelaHomeActivity.this, TelaInicialActivity.class);
             startActivity(itTelaInicial);
@@ -33,37 +32,21 @@ public class TelaHomeActivity extends BaseActivity {
         setContentView(R.layout.activity_tela_home);
         this.inicializaComponenetes();
 
-        this.ivContatos.setOnClickListener(view -> {
-            startActivity(new Intent(TelaHomeActivity.this, TelaContatosActivity.class));
-        });
+        this.ivContatos.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaContatosActivity.class)));
 
-        this.ivJogos.setOnClickListener(view -> {
-            startActivity(new Intent(TelaHomeActivity.this, TelaJogosActivity.class));
-        });
+        this.ivJogos.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaJogosActivity.class)));
 
-        this.ivChatbot.setOnClickListener(view -> {
-            startActivity(new Intent(TelaHomeActivity.this, TelaChatbotActivity.class));
-        });
+        this.ivChatbot.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaChatbotActivity.class)));
 
-        this.ivTarefas.setOnClickListener(view -> {
-            startActivity(new Intent(TelaHomeActivity.this, TelaTarefasActivity.class));
-        });
+        this.ivTarefas.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaTarefasActivity.class)));
 
-        this.ivMusicas.setOnClickListener(view -> {
-            startActivity(new Intent(TelaHomeActivity.this, TelaMusicasActivity.class));
-        });
+        this.ivMusicas.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaMusicasActivity.class)));
 
-        this.ivFotos.setOnClickListener(view -> {
-            startActivity(new Intent(TelaHomeActivity.this, TelaFotosActivity.class));
-        });
+        this.ivFotos.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaFotosActivity.class)));
 
-        this.ivMedicamentos.setOnClickListener(view -> {
-            startActivity(new Intent(TelaHomeActivity.this, TelaMedicamentosActivity.class));
-        });
+        this.ivMedicamentos.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaMedicamentosActivity.class)));
 
-        this.ivEnderecos.setOnClickListener(view -> {
-            startActivity(new Intent(TelaHomeActivity.this, TelaEnderecosActivity.class));
-        });
+        this.ivEnderecos.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaEnderecosActivity.class)));
     }
 
     private void inicializaComponenetes() {
