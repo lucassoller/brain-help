@@ -7,14 +7,9 @@ import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
 import retrofit2.http.GET;
-import retrofit2.http.POST;
 import retrofit2.http.PUT;
 
 public interface DependenteService {
-
-    @POST("public/cadastrar/dependente")
-    Call<Void> cadastrar(@Body DependenteDTO dependenteDTO);
-
     @GET("dependentes/buscar/logado")
     Call<DependenteResponseDTO> buscarLogado();
 

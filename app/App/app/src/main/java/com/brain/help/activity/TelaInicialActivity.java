@@ -3,9 +3,7 @@ package com.brain.help.activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
-
 import androidx.appcompat.app.AppCompatActivity;
-
 import com.brain.help.R;
 
 public class TelaInicialActivity extends AppCompatActivity {
@@ -23,7 +21,7 @@ public class TelaInicialActivity extends AppCompatActivity {
         });
 
         btCadastrar.setOnClickListener(view -> {
-            startActivity(new Intent(TelaInicialActivity.this, TelaCadastroInicialActivity.class));
+            startActivity(new Intent(TelaInicialActivity.this, TelaCadastroActivity.class));
         });
     }
 }

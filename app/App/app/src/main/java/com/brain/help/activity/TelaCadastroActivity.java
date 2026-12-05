@@ -22,8 +22,7 @@ import com.brain.help.model.dto.login.LoginRequestDTO;
 import com.brain.help.model.dto.login.LoginResponseDTO;
 import com.brain.help.model.enumerated.EstagioAlzheimer;
 import com.brain.help.model.enumerated.Sexo;
-import com.brain.help.service.DependenteService;
-import com.brain.help.service.LoginService;
+import com.brain.help.service.AuthService;
 import com.brain.help.util.BitmapUtils;
 import com.brain.help.util.ImagePickerUtils;
 import com.brain.help.util.MyErrorMessage;
@@ -284,8 +283,8 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
     }
 
     private void cadastrar() {
-        DependenteService dependenteService = RetrofitUtils.retrofit.create(DependenteService.class);
-        dependenteService.cadastrar(dependenteDTO).enqueue(new Callback<Void>() {
+        AuthService authService = RetrofitUtils.retrofit.create(AuthService.class);
+        authService.cadastrar(dependenteDTO).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if (response.isSuccessful()) {
@@ -304,8 +303,8 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
     }
 
     private void logar() {
-        LoginService loginService = RetrofitUtils.retrofit.create(LoginService.class);
-        loginService.logarDependente(new LoginRequestDTO(dependenteDTO.getEmail(), dependenteDTO.getSenha()))
+        AuthService authService = RetrofitUtils.retrofit.create(AuthService.class);
+        authService.logar(new LoginRequestDTO(dependenteDTO.getEmail(), dependenteDTO.getSenha()))
                 .enqueue(new Callback<LoginResponseDTO>() {
                     @Override
                     public void onResponse(Call<LoginResponseDTO> call, Response<LoginResponseDTO> response) {

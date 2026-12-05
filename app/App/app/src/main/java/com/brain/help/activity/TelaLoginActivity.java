@@ -3,17 +3,14 @@ package com.brain.help.activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.TextView;
-import android.widget.Toast;
+import android.widget.*;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.brain.help.R;
 import com.brain.help.model.dto.login.LoginRequestDTO;
 import com.brain.help.model.dto.login.LoginResponseDTO;
-import com.brain.help.service.LoginService;
+import com.brain.help.service.AuthService;
 import com.brain.help.util.MyErrorMessage;
 import com.brain.help.util.RetrofitUtils;
 import com.google.gson.Gson;
@@ -31,7 +28,6 @@ import retrofit2.Response;
 public class TelaLoginActivity extends AppCompatActivity implements Validator.ValidationListener {
 
     private Button btEntrar;
-    private Button btGoogle;
 
     @NotEmpty(message = "Email é obrigatório")
     @Email(message = "Email incorreto")
@@ -40,6 +36,8 @@ public class TelaLoginActivity extends AppCompatActivity implements Validator.Va
     @NotEmpty(message = "Senha é obrigatória")
     private EditText etSenha;
 
+    private ImageView ivToggleSenha;
+    private boolean senhaVisivel = false;
     private TextView tvEsqueceuSenha;
     private TextView tvCadastrar;
     private Validator validator;
@@ -51,10 +49,27 @@ public class TelaLoginActivity extends AppCompatActivity implements Validator.Va
         RetrofitUtils.init(this);
         this.inicializaComponentes();
 
+        this.ivToggleSenha.setOnClickListener(view -> {
+            int cursorPos = etSenha.getSelectionEnd();
+            senhaVisivel = !senhaVisivel;
+
+            if (senhaVisivel) {
+                etSenha.setTransformationMethod(android.text.method.HideReturnsTransformationMethod.getInstance());
+                ivToggleSenha.setImageResource(R.drawable.eye2);
+            } else {
+                etSenha.setTransformationMethod(android.text.method.PasswordTransformationMethod.getInstance());
+                ivToggleSenha.setImageResource(R.drawable.eye);
+            }
+
+            if (cursorPos >= 0) {
+                etSenha.setSelection(cursorPos);
+            }
+        });
+
         this.btEntrar.setOnClickListener(view -> validator.validate());
 
         this.tvCadastrar.setOnClickListener(view -> {
-            Intent itTelaCadastro = new Intent(TelaLoginActivity.this, TelaCadastroInicialActivity.class);
+            Intent itTelaCadastro = new Intent(TelaLoginActivity.this, TelaCadastroActivity.class);
             startActivity(itTelaCadastro);
             finish();
         });
@@ -64,8 +79,8 @@ public class TelaLoginActivity extends AppCompatActivity implements Validator.Va
         String email = etEmail.getText().toString().trim();
         String senha = etSenha.getText().toString();
 
-        LoginService loginService = RetrofitUtils.retrofit.create(LoginService.class);
-        loginService.logarDependente(new LoginRequestDTO(email, senha)).enqueue(new Callback<LoginResponseDTO>() {
+        AuthService authService = RetrofitUtils.retrofit.create(AuthService.class);
+        authService.logar(new LoginRequestDTO(email, senha)).enqueue(new Callback<LoginResponseDTO>() {
             @Override
             public void onResponse(Call<LoginResponseDTO> call, Response<LoginResponseDTO> response) {
                 if (response.isSuccessful() && response.body() != null) {
@@ -108,9 +123,9 @@ public class TelaLoginActivity extends AppCompatActivity implements Validator.Va
 
     private void inicializaComponentes() {
         this.btEntrar = findViewById(R.id.bt_entrar);
-        this.btGoogle = findViewById(R.id.bt_google);
         this.etEmail = findViewById(R.id.et_email);
         this.etSenha = findViewById(R.id.et_senha);
+        this.ivToggleSenha = findViewById(R.id.iv_toggle_senha);
         this.tvEsqueceuSenha = findViewById(R.id.tv_esqueceu_senha);
         this.tvCadastrar = findViewById(R.id.tv_cadastrar);
         this.validator = new Validator(this);
