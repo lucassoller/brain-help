@@ -26,7 +26,6 @@
         <activity android:name=".activity.TelaDesempenhosActivity" />
         <activity android:name=".activity.TelaAlterarSenhaActivity" />
         <activity android:name=".activity.JogoDaMemoriaActivity" />
-        <activity android:name=".activity.TelaCadastroInicialActivity" />
         <activity android:name=".activity.TelaEnderecoCardActivity" />
         <activity android:name=".activity.TelaEnderecosActivity" />
         <activity android:name=".activity.TelaMedicamentoCardActivity" />
