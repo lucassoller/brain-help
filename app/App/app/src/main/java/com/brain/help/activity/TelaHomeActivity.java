@@ -3,6 +3,7 @@ package com.brain.help.activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ImageView;
+
 import com.brain.help.R;
 import com.brain.help.util.RetrofitUtils;
 
@@ -16,6 +17,10 @@ public class TelaHomeActivity extends BaseActivity {
     private ImageView ivFotos;
     private ImageView ivMedicamentos;
     private ImageView ivEnderecos;
+    private ImageView ivMedico;
+    private ImageView ivPerfil;
+    private ImageView ivDesempenhos;
+    private ImageView ivEmergencia;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,26 +35,24 @@ public class TelaHomeActivity extends BaseActivity {
         }
 
         setContentView(R.layout.activity_tela_home);
-        this.inicializaComponenetes();
+        this.inicializaComponentes();
 
         this.ivContatos.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaContatosActivity.class)));
-
         this.ivJogos.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaJogosActivity.class)));
-
         this.ivChatbot.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaChatbotActivity.class)));
-
         this.ivTarefas.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaTarefasActivity.class)));
-
         this.ivMusicas.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaMusicasActivity.class)));
-
         this.ivFotos.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaFotosActivity.class)));
-
         this.ivMedicamentos.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaMedicamentosActivity.class)));
-
         this.ivEnderecos.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaEnderecosActivity.class)));
+
+        this.ivMedico.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaMedicoActivity.class)));
+        this.ivPerfil.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaPerfilActivity.class)));
+        this.ivDesempenhos.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaDesempenhosActivity.class)));
+        this.ivEmergencia.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaEmergenciaActivity.class)));
     }
 
-    private void inicializaComponenetes() {
+    private void inicializaComponentes() {
         this.ivContatos = findViewById(R.id.iv_contatos);
         this.ivJogos = findViewById(R.id.iv_jogos);
         this.ivChatbot = findViewById(R.id.iv_chatbot);
@@ -58,5 +61,9 @@ public class TelaHomeActivity extends BaseActivity {
         this.ivFotos = findViewById(R.id.iv_fotos);
         this.ivMedicamentos = findViewById(R.id.iv_medicamentos);
         this.ivEnderecos = findViewById(R.id.iv_enderecos);
+        this.ivMedico = findViewById(R.id.iv_medico);
+        this.ivPerfil = findViewById(R.id.iv_perfil);
+        this.ivDesempenhos = findViewById(R.id.iv_desempenhos);
+        this.ivEmergencia = findViewById(R.id.iv_emergencia);
     }
 }

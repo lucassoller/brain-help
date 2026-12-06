@@ -43,6 +43,8 @@
         <activity android:name=".activity.TelaPerfilActivity" />
         <activity android:name=".activity.TelaHomeActivity" />
         <activity android:name=".activity.TelaCadastroActivity" />
+        <activity android:name=".activity.TelaEmergenciaActivity" />
+        <activity android:name=".activity.TelaMedicoActivity" />
         <activity android:name=".activity.TelaLoginActivity" />
 
         <activity

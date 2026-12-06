@@ -21,23 +21,9 @@ public abstract class BaseActivity extends AppCompatActivity {
     public boolean onOptionsItemSelected(MenuItem item) {
         int itemId = item.getItemId();
 
-        if (itemId == R.id.perfil) {
-            if (!(this instanceof TelaPerfilActivity)) {
-                Intent intent = new Intent(this, TelaPerfilActivity.class);
-                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(intent);
-            }
-            return true;
-        } else if (itemId == R.id.alterar_senha) {
+        if (itemId == R.id.alterar_senha) {
             if (!(this instanceof TelaAlterarSenhaActivity)) {
                 Intent intent = new Intent(this, TelaAlterarSenhaActivity.class);
-                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(intent);
-            }
-            return true;
-        } else if (itemId == R.id.desempenhos) {
-            if (!(this instanceof TelaDesempenhosActivity)) {
-                Intent intent = new Intent(this, TelaDesempenhosActivity.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
             }
