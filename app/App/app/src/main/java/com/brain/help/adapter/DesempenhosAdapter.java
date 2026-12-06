@@ -32,6 +32,7 @@ public class DesempenhosAdapter extends ArrayAdapter<DesempenhoResponseDTO> {
     private static class ViewHolder {
         TextView tvAtividade;
         TextView tvPontuacao;
+        TextView tvTempo;
         TextView tvDesempenho;
         TextView tvDataRealizacao;
     }
@@ -47,6 +48,7 @@ public class DesempenhosAdapter extends ArrayAdapter<DesempenhoResponseDTO> {
             holder = new ViewHolder();
             holder.tvAtividade = convertView.findViewById(R.id.tv_atividade);
             holder.tvPontuacao = convertView.findViewById(R.id.tv_pontuacao);
+            holder.tvTempo = convertView.findViewById(R.id.tv_tempo);
             holder.tvDesempenho = convertView.findViewById(R.id.tv_desempenho);
             holder.tvDataRealizacao = convertView.findViewById(R.id.tv_data_realizacao);
             convertView.setTag(holder);
@@ -57,11 +59,31 @@ public class DesempenhosAdapter extends ArrayAdapter<DesempenhoResponseDTO> {
         if (desempenho != null) {
             holder.tvAtividade.setText("Atividade: " + desempenho.getAtividade());
             holder.tvPontuacao.setText("Pontuação: " + desempenho.getPontuacao() + " pontos");
+            holder.tvTempo.setText("Tempo: " + formatarTempo(desempenho.getTempoSegundos()));
             holder.tvDesempenho.setText("Desempenho: " + formatarAvaliacao(desempenho.getAvaliacaoDesempenho()));
-            holder.tvDataRealizacao.setText("Data realização: " + formatarDataIso(desempenho.getDataRealizacao()));
+            holder.tvDataRealizacao.setText("Data: " + formatarDataIso(desempenho.getDataRealizacao()));
         }
 
         return convertView;
+    }
+
+    private String formatarTempo(Integer tempoSegundos) {
+        if (tempoSegundos == null) {
+            return "-";
+        }
+        int min = tempoSegundos / 60;
+        int seg = tempoSegundos % 60;
+
+        String textoMin = min + (min == 1 ? " minuto" : " minutos");
+        String textoSeg = seg + (seg == 1 ? " segundo" : " segundos");
+
+        if (min > 0 && seg > 0) {
+            return textoMin + " e " + textoSeg;
+        }
+        if (min > 0) {
+            return textoMin;
+        }
+        return textoSeg;
     }
 
     private String formatarAvaliacao(AvaliacaoDesempenho avaliacao) {

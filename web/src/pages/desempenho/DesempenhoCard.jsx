@@ -1,20 +1,36 @@
-import React from 'react'
-import './DesempenhoCard.css'
+import {formatarDataHora, formatarTempo} from "../../utils/mascaras.js";
+import { DESEMPENHO_LABEL } from "../../utils/utils.js";
+import "./DesempenhoCard.css";
 
-export default class DesempenhoCard extends React.Component{
-    formataData(){
-        var data = this.props.dataRealizacao;
-        data = data.split('T')[0].split('-');
-        return (data[2]+"/"+data[1]+"/"+data[0]);
-    }
-    render(){
-        return(<div className="desempenhoCard-container">
-            <div className="desempenhoCard-info">
-                <div className="desempenhoCard-nome">Atividade: {this.props.atividade}</div>
-                <div className="desempenhoCard-outro">Pontuação: {this.props.pontuacao}</div>
-                <div className="desempenhoCard-outro">Desempenho: {this.props.avaliacaoDesempenho}</div>
-                <div className="desempenhoCard-outro">Data da Realização: {this.formataData()}</div>
-            </div> 
-        </div>)
-    }
+function DesempenhoCard({
+                            atividade,
+                            pontuacao,
+                            tempoSegundos,
+                            dataRealizacao,
+                            avaliacaoDesempenho,
+                        }) {
+    return (
+        <div className="desempenho-card">
+            <div className="desempenho-card-header">
+                <strong className="desempenho-card-titulo">{atividade}</strong>
+                <span className={`desempenho-badge badge-${(avaliacaoDesempenho || "").toLowerCase()}`}>
+                    {DESEMPENHO_LABEL[avaliacaoDesempenho] || avaliacaoDesempenho}
+                </span>
+            </div>
+
+            <div className="desempenho-card-detalhes">
+                <span>
+                    <strong>Pontuação:</strong> {pontuacao} pts
+                </span>
+                <span>
+                    <strong>Tempo:</strong> {formatarTempo(tempoSegundos)}
+                </span>
+                <span>
+                    <strong>Data:</strong> {formatarDataHora(dataRealizacao)}
+                </span>
+            </div>
+        </div>
+    );
 }
+
+export default DesempenhoCard;

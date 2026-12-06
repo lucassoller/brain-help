@@ -22,6 +22,7 @@ import com.google.gson.Gson;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Locale;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -193,6 +194,8 @@ public class JogoDaMemoriaActivity extends BaseActivity {
 
         long segundos = (SystemClock.elapsedRealtime() - cronometro.getBase()) / 1000;
 
+        desempenhoDTO.setTempoSegundos((int) segundos);
+
         int pontuacaoMaxima = atividade.getPontuacaoTotal();
         pontuacao = (int) (pontuacaoMaxima - (segundos - 15));
 
@@ -221,11 +224,31 @@ public class JogoDaMemoriaActivity extends BaseActivity {
         calcularDesempenho();
         new AlertDialog.Builder(JogoDaMemoriaActivity.this)
                 .setTitle("Desempenho")
-                .setMessage("Você obteve " + pontuacao + " pontos e uma avaliação "
-                        + desempenhoDTO.getAvaliacaoDesempenho().toString()
+                .setMessage("Você obteve " + pontuacao + " pontos em "
+                        + formatarTempo(desempenhoDTO.getTempoSegundos())
+                        + " e uma avaliação " + desempenhoDTO.getAvaliacaoDesempenho().toString()
                         + " na atividade " + atividade.getNome())
                 .setPositiveButton("Fechar", null)
                 .show();
+    }
+
+    private String formatarTempo(Integer tempoSegundos) {
+        if (tempoSegundos == null) {
+            return "-";
+        }
+        int min = tempoSegundos / 60;
+        int seg = tempoSegundos % 60;
+
+        String textoMin = min + (min == 1 ? " minuto" : " minutos");
+        String textoSeg = seg + (seg == 1 ? " segundo" : " segundos");
+
+        if (min > 0 && seg > 0) {
+            return textoMin + " e " + textoSeg;
+        }
+        if (min > 0) {
+            return textoMin;
+        }
+        return textoSeg;
     }
 
     private void cadastrarDesempenho() {

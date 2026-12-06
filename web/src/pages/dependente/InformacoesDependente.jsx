@@ -9,7 +9,8 @@ import {
     formatarSrcFoto,
     formatarTelefone,
 } from "../../utils/mascaras.js";
-import {DESEMPENHO_LABEL, ESTAGIO_LABEL, SEXO_LABEL} from "../../utils/utils.js";
+import { ESTAGIO_LABEL, SEXO_LABEL } from "../../utils/utils.js";
+import Desempenhos from "../desempenho/Desempenhos.jsx";
 
 function InformacoesDependente() {
     const { id } = useParams();
@@ -19,11 +20,6 @@ function InformacoesDependente() {
     const [carregando, setCarregando] = useState(true);
     const [mensagem, setMensagem] = useState("");
     const [tipoMensagem, setTipoMensagem] = useState("erro");
-
-    const [relatorioDe, setRelatorioDe] = useState("");
-    const [relatorioAte, setRelatorioAte] = useState("");
-    const [gerandoRelatorio, setGerandoRelatorio] = useState(false);
-    const [atividades, setAtividades] = useState(null);
 
     const [chatDe, setChatDe] = useState("");
     const [chatAte, setChatAte] = useState("");
@@ -37,8 +33,7 @@ function InformacoesDependente() {
                 const res = await api.get(`/dependentes/buscar/vinculado/${id}`);
                 setDependente(res.data);
             } catch (error) {
-                setTipoMensagem("erro");
-                setMensagem(
+                exibirErro(
                     error.response?.data?.message ||
                     "Erro ao carregar informações do dependente."
                 );
@@ -52,52 +47,35 @@ function InformacoesDependente() {
         }
     }, [id]);
 
-    async function handleGerarRelatorio(e) {
-        e.preventDefault();
-        setMensagem("");
-
-        if (!relatorioDe && !relatorioAte && relatorioDe > relatorioAte) {
-            setTipoMensagem("erro");
-            setMensagem("A data inicial do relatório não pode ser maior que a data final.");
+    function exibirErro(texto) {
+        if (!texto) {
+            setMensagem("");
             return;
         }
-
-        setGerandoRelatorio(true);
-        try {
-            const res = await api.get(`/desempenhos/buscar/dependente/${id}`, {
-                params: { dataInicio: relatorioDe, dataFim: relatorioAte },
-            });
-            setAtividades(res.data || []);
-        } catch (error) {
-            setTipoMensagem("erro");
-            setMensagem(
-                error.response?.data?.message ||
-                "Erro ao gerar o relatório de atividades."
-            );
-        } finally {
-            setGerandoRelatorio(false);
-        }
+        setTipoMensagem("erro");
+        setMensagem(texto);
     }
 
     async function handleGerarHistorico(e) {
         e.preventDefault();
         setMensagem("");
 
-        if (!chatDe && !chatAte && chatDe > chatAte) {
-            setTipoMensagem("erro");
-            setMensagem("A data inicial do histórico não pode ser maior que a data final.");
+        if (chatDe && chatAte && chatDe > chatAte) {
+            exibirErro("A data inicial do histórico não pode ser maior que a data final.");
             return;
         }
 
         setGerandoChat(true);
         try {
             const res = await api.get(`/chatbot/historico/${id}`, {
-                params: { dataInicio: chatDe, dataFim: chatAte },
+                params: {
+                    dataInicio: chatDe || null,
+                    dataFim: chatAte || null,
+                },
             });
             setConversas(res.data || []);
         } catch (error) {
-            setTipoMensagem("erro");
-            setMensagem(
+            exibirErro(
                 error.response?.data?.message ||
                 "Erro ao buscar o histórico de conversas."
             );
@@ -295,71 +273,7 @@ function InformacoesDependente() {
                 </div>
 
                 <div className="dep-info-grid">
-                    <div className="dep-info-subcard">
-                        <h3 className="dep-info-subcard-title">
-                            Relatório de atividades realizadas
-                        </h3>
-                        <p className="dep-info-subcard-desc">
-                            Consulte o desempenho cognitivo do paciente por período
-                        </p>
-
-                        <form className="dep-info-filter-form" onSubmit={handleGerarRelatorio}>
-                            <div className="dep-info-date-row">
-                                <div className="dep-info-field">
-                                    <label className="dep-info-label">Data (de)</label>
-                                    <input
-                                        type="date"
-                                        value={relatorioDe}
-                                        onChange={(e) => setRelatorioDe(e.target.value)}
-                                        className="dep-info-date-input"
-                                    />
-                                </div>
-
-                                <div className="dep-info-field">
-                                    <label className="dep-info-label">Até</label>
-                                    <input
-                                        type="date"
-                                        value={relatorioAte}
-                                        onChange={(e) => setRelatorioAte(e.target.value)}
-                                        className="dep-info-date-input"
-                                    />
-                                </div>
-                            </div>
-
-                            <div className="dep-info-subcard-actions">
-                                <button
-                                    type="submit"
-                                    className="btn-dep-primario"
-                                    disabled={gerandoRelatorio}
-                                >
-                                    {gerandoRelatorio ? "Gerando..." : "Gerar relatório"}
-                                </button>
-                            </div>
-                        </form>
-
-                        {atividades !== null && (
-                            <div className="dep-info-resultado-box">
-                                {atividades.length === 0 ? (
-                                    <p className="dep-info-vazio">
-                                        Nenhuma atividade registrada nesse período.
-                                    </p>
-                                ) : (
-                                    <ul className="dep-info-lista">
-                                        {atividades.map((item, index) => (
-                                            <li key={item.id || index} className="dep-info-item">
-                                                <strong>{item.atividade}</strong>
-                                                <span>
-                                                    Desempenho: {DESEMPENHO_LABEL[item.avaliacaoDesempenho] || item.avaliacaoDesempenho}
-                                                </span>
-                                                <span>Pontuação: {item.pontuacao}</span>
-                                                <span>{formatarData(item.dataRealizacao)}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                )}
-                            </div>
-                        )}
-                    </div>
+                    <Desempenhos dependenteId={id} onErro={exibirErro} />
 
                     <div className="dep-info-subcard">
                         <h3 className="dep-info-subcard-title">

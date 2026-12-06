@@ -1,24 +1,70 @@
-.desempenhoCard-container{
-    width: 100%;
-    height: 115px;
-    background: white;
-    box-shadow: 0px 0px 3px 0.1px rgb(196, 194, 194);
-    margin-bottom: 20px;
+.desempenho-lista {
     display: flex;
-    align-items: center;
-}
-.desempenhoCard-nome{
-    font-size: 16pt;
-}
-
-.desempenhoCard-outro{
-    font-size: 12pt;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 4px;
 }
 
-.large{
+.desempenho-card {
     width: 100%;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-.desempenhoCard-info{
-    padding-left: 10px;
+.desempenho-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.desempenho-card-titulo {
+    font-size: 0.96rem;
+    color: #1e293b;
+}
+
+.desempenho-badge {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background-color: #e2e8f0;
+    color: #334155;
+    white-space: nowrap;
+}
+
+.desempenho-badge.badge-excelente {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.desempenho-badge.badge-boa {
+    background-color: #e0f2fe;
+    color: #0369a1;
+}
+
+.desempenho-badge.badge-regular {
+    background-color: #fef9c3;
+    color: #a16207;
+}
+
+.desempenho-badge.badge-ruim {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.desempenho-card-detalhes {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.85rem;
+    color: #475569;
 }

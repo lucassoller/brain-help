@@ -25,7 +25,7 @@ public class MedicamentoDTO {
     private String efeitosColaterais;
 
     @NotNull(message = "A quantidade é obrigatória")
-    @Min(value = 1, message = "A quantidade deve ser maior que zero")
+    @Positive(message = "A quantidade deve ser maior que zero")
     private int quantidade;
 
     @NotNull(message = "A medida é obrigatória")

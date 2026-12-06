@@ -23,6 +23,48 @@ export function formatarData(dataStr) {
     return dataStr;
 }
 
+export function formatarDataHora(dataStr) {
+    if (!dataStr) return "-";
+
+    const [dataParte, horaParte] = dataStr.split(/[T ]/);
+    const partesData = dataParte ? dataParte.split("-") : [];
+
+    if (partesData.length === 3) {
+        const [ano, mes, dia] = partesData;
+        const dataFormatada = `${dia}/${mes}/${ano}`;
+
+        if (horaParte) {
+            const [hora, minuto] = horaParte.split(":");
+            if (hora && minuto) {
+                return `${dataFormatada} ${hora}:${minuto}`;
+            }
+        }
+
+        return dataFormatada;
+    }
+
+    return dataStr;
+}
+
+export function formatarTempo(tempoSegundos) {
+    if (tempoSegundos === null || tempoSegundos === undefined) {
+        return "-";
+    }
+    const min = Math.floor(tempoSegundos / 60);
+    const seg = tempoSegundos % 60;
+
+    const textoMin = `${min} ${min === 1 ? "minuto" : "minutos"}`;
+    const textoSeg = `${seg} ${seg === 1 ? "segundo" : "segundos"}`;
+
+    if (min > 0 && seg > 0) {
+        return `${textoMin} e ${textoSeg}`;
+    }
+    if (min > 0) {
+        return textoMin;
+    }
+    return textoSeg;
+}
+
 export function calcularIdade(dataNascimento) {
     if (!dataNascimento) return "-";
     const partes = dataNascimento.split("T")[0].split("-");

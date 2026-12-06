@@ -83,6 +83,7 @@ public class DesempenhoService {
 
         entity.setAtividade(dto.getAtividade());
         entity.setPontuacao(dto.getPontuacao());
+        entity.setTempoSegundos(dto.getTempoSegundos());
         entity.setAvaliacaoDesempenho(dto.getAvaliacaoDesempenho());
 
         Desempenho atualizado = desempenhoRepository.save(entity);
@@ -105,6 +106,7 @@ public class DesempenhoService {
         Desempenho entity = new Desempenho();
         entity.setAtividade(dto.getAtividade());
         entity.setPontuacao(dto.getPontuacao());
+        entity.setTempoSegundos(dto.getTempoSegundos());
         entity.setDataRealizacao(LocalDateTime.now());
         entity.setAvaliacaoDesempenho(dto.getAvaliacaoDesempenho());
         entity.setDependente(dependente);
@@ -116,6 +118,7 @@ public class DesempenhoService {
         dto.setId(entity.getId());
         dto.setAtividade(entity.getAtividade());
         dto.setPontuacao(entity.getPontuacao());
+        dto.setTempoSegundos(entity.getTempoSegundos());
         dto.setDataRealizacao(entity.getDataRealizacao());
         dto.setAvaliacaoDesempenho(entity.getAvaliacaoDesempenho());
         return dto;

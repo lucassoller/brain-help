@@ -11,6 +11,7 @@ public class DesempenhoResponseDTO {
     private Long id;
     private String atividade;
     private int pontuacao;
+    private Integer tempoSegundos;
     private LocalDateTime dataRealizacao;
     private AvaliacaoDesempenho avaliacaoDesempenho;
 }

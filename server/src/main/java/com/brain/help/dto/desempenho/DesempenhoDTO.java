@@ -1,10 +1,7 @@
 package com.brain.help.dto.desempenho;
 
 import com.brain.help.enums.AvaliacaoDesempenho;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.Data;
 
 
@@ -16,8 +13,12 @@ public class DesempenhoDTO {
     private String atividade;
 
     @NotNull(message = "A pontuação é obrigatória")
-    @Min(value = 0, message = "A pontuação não pode ser negativa")
+    @PositiveOrZero(message = "A pontuação não pode ser negativa")
     private Integer pontuacao;
+
+    @NotNull(message = "O tempo é obrigatório")
+    @PositiveOrZero(message = "O tempo não pode ser negativo")
+    private Integer tempoSegundos;
 
     @NotNull(message = "A avaliação de desempenho é obrigatória")
     private AvaliacaoDesempenho avaliacaoDesempenho;

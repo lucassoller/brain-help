@@ -8,6 +8,7 @@ public class DesempenhoResponseDTO implements Serializable {
     private Long id;
     private String atividade;
     private int pontuacao;
+    private Integer tempoSegundos;
     private String dataRealizacao;
     private AvaliacaoDesempenho avaliacaoDesempenho;
 
@@ -34,4 +35,12 @@ public class DesempenhoResponseDTO implements Serializable {
 
     public AvaliacaoDesempenho getAvaliacaoDesempenho() { return avaliacaoDesempenho; }
     public void setAvaliacaoDesempenho(AvaliacaoDesempenho avaliacaoDesempenho) { this.avaliacaoDesempenho = avaliacaoDesempenho; }
+
+    public Integer getTempoSegundos() {
+        return tempoSegundos;
+    }
+
+    public void setTempoSegundos(Integer tempoSegundos) {
+        this.tempoSegundos = tempoSegundos;
+    }
 }

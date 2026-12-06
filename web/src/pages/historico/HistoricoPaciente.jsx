@@ -1,7 +1,7 @@
 import React from 'react'
 import './HistoricoPaciente.css'
 import DiagnosticadoService from '../Services/DiagnosticadoService.js'
-import Desempenho from '../desempenho/Desempenho.jsx'
+import Desempenhos from '../desempenho/Desempenhos.jsx'
 export default class HistoricoPaciente extends React.Component{
     constructor(){
         super()
@@ -39,7 +39,7 @@ export default class HistoricoPaciente extends React.Component{
     renderConteudo(){
         if(this.state.atividade && this.state.dataAtividade1 !== '' && this.state.dataAtividade2 !== ''){
         
-            return (<div className="historico-content-desempenho"><Desempenho 
+            return (<div className="historico-content-desempenho"><Desempenhos
                 emailDiagnosticado = {this.state.paciente.email}
                 dataInicial = {this.state.dataAtividade1}
                 dataFinal = {this.state.dataAtividade2}

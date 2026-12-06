@@ -6,7 +6,6 @@ import android.widget.Toast;
 
 import com.brain.help.R;
 import com.brain.help.adapter.DesempenhosAdapter;
-import com.brain.help.model.dto.desempenho.DesempenhoDTO;
 import com.brain.help.model.dto.desempenho.DesempenhoResponseDTO;
 import com.brain.help.service.DesempenhoService;
 import com.brain.help.util.MyErrorMessage;

@@ -23,6 +23,9 @@ public class Desempenho{
 	
 	@Column(nullable = false)
 	private int pontuacao;
+
+	@Column()
+	private Integer tempoSegundos;
 	
 	@Column(nullable = false)
 	private LocalDateTime dataRealizacao;
