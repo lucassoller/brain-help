@@ -17,16 +17,38 @@
             android:paddingEnd="30dp"
             android:paddingBottom="32dp">
 
+        <TextView
+                android:id="@+id/tv_titulo_tela"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:gravity="center"
+                android:text="Detalhes da lembrança"
+                android:textColor="#000000"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
         <ImageView
                 android:id="@+id/iv_foto"
                 android:layout_width="match_parent"
-                android:layout_height="220dp"
+                android:layout_height="240dp"
                 android:background="@drawable/image_corner_white"
-                android:contentDescription="Selecionar foto"
+                android:contentDescription="Foto da lembrança"
                 android:padding="6dp"
                 android:scaleType="centerCrop"
                 android:src="@drawable/sem_foto"
                 tools:srcCompat="@drawable/sem_foto" />
+
+        <TextView
+                android:id="@+id/tv_dica_foto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="Toque na imagem para alterar a foto"
+                android:textColor="#333333"
+                android:textSize="13sp"
+                android:visibility="gone" />
 
         <TextView
                 android:id="@+id/tv_lugar"
@@ -34,7 +56,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:text="Lugar"
-                android:textSize="18sp" />
+                android:textSize="18sp"
+                android:textStyle="bold" />
 
         <EditText
                 android:id="@+id/et_lugar"
@@ -45,6 +68,7 @@
                 android:hint="Lugar"
                 android:inputType="textCapSentences"
                 android:padding="12dp"
+                android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
         <TextView
@@ -53,7 +77,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="Data"
-                android:textSize="18sp" />
+                android:textSize="18sp"
+                android:textStyle="bold" />
 
         <EditText
                 android:id="@+id/et_data"
@@ -65,6 +90,7 @@
                 android:inputType="number"
                 android:maxLength="10"
                 android:padding="12dp"
+                android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
         <TextView
@@ -73,20 +99,23 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="Lembranças"
-                android:textSize="18sp" />
+                android:textSize="18sp"
+                android:textStyle="bold" />
 
         <EditText
                 android:id="@+id/et_lembrancas"
                 android:layout_width="match_parent"
-                android:layout_height="120dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
                 android:gravity="start|top"
                 android:hint="Escreva suas lembranças..."
                 android:inputType="textMultiLine|textCapSentences"
+                android:minHeight="120dp"
                 android:padding="12dp"
+                android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
-
+        
         <Button
                 android:id="@+id/bt_cadastrar"
                 android:layout_width="match_parent"
@@ -97,7 +126,7 @@
                 android:textColor="#FFFFFF" />
 
         <LinearLayout
-                android:id="@+id/ll_acoes_edicao"
+                android:id="@+id/ll_acoes_visualizacao"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
@@ -105,7 +134,7 @@
                 android:visibility="gone">
 
             <Button
-                    android:id="@+id/bt_editar"
+                    android:id="@+id/bt_habilitar_edicao"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
@@ -122,6 +151,35 @@
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_red"
                     android:text="Excluir"
+                    android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <LinearLayout
+                android:id="@+id/ll_acoes_edicao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+            <Button
+                    android:id="@+id/bt_salvar_edicao"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/button_corner_purple"
+                    android:text="Salvar"
+                    android:textColor="#FFFFFF" />
+
+            <Button
+                    android:id="@+id/bt_cancelar_edicao"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/button_corner_red"
+                    android:text="Cancelar"
                     android:textColor="#FFFFFF" />
         </LinearLayout>
 

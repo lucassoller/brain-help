@@ -1,5 +1,6 @@
 package com.brain.help.activity;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
@@ -10,6 +11,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.brain.help.R;
@@ -41,6 +43,9 @@ public class TelaFotoCardActivity extends BaseActivity implements Validator.Vali
     private FotografiaResponseDTO fotografiaResponse;
     private FotografiaDTO fotografiaDTO;
 
+    private TextView tvTituloTela;
+    private TextView tvDicaFoto;
+
     @NotEmpty(message = "Lugar é obrigatório")
     private EditText etLugar;
 
@@ -51,11 +56,17 @@ public class TelaFotoCardActivity extends BaseActivity implements Validator.Vali
     private EditText etLembrancas;
 
     private Button btCadastrar;
+    private Button btHabilitarEdicao;
     private Button btExcluir;
-    private Button btEditar;
+    private Button btSalvarEdicao;
+    private Button btCancelarEdicao;
+
+    private LinearLayout llAcoesVisualizacao;
     private LinearLayout llAcoesEdicao;
 
-    private boolean modoEdicao = false;
+    private boolean modoCadastro = false;
+    private boolean editando = false;
+
     private Validator validator;
     private Bitmap foto;
     private ImageView ivFoto;
@@ -68,35 +79,50 @@ public class TelaFotoCardActivity extends BaseActivity implements Validator.Vali
         this.inicializaComponentes();
         this.aplicarMascaraData(this.etData);
 
-        if (fotografiaResponse != null) {
-            this.modoEdicao = true;
-            this.btCadastrar.setVisibility(View.GONE);
-            this.llAcoesEdicao.setVisibility(View.VISIBLE);
-            this.preencherCampos();
+        long fotografiaId = getIntent().getLongExtra("fotografiaId", -1L);
+        if (fotografiaId != -1L) {
+            this.modoCadastro = false;
+            this.ativarModoVisualizacao();
+            this.carregarFotografia(fotografiaId);
         } else {
-            this.modoEdicao = false;
-            this.btCadastrar.setVisibility(View.VISIBLE);
-            this.llAcoesEdicao.setVisibility(View.GONE);
+            this.modoCadastro = true;
+            this.ativarModoCadastro();
         }
 
         this.btCadastrar.setOnClickListener(v -> validator.validate());
-        this.btEditar.setOnClickListener(v -> validator.validate());
-        this.btExcluir.setOnClickListener(v -> excluir());
+        this.btHabilitarEdicao.setOnClickListener(v -> ativarModoEdicao());
+        this.btSalvarEdicao.setOnClickListener(v -> validator.validate());
+        this.btCancelarEdicao.setOnClickListener(v -> {
+            this.foto = null;
+            if (this.fotografiaResponse != null) {
+                this.preencherCampos();
+            }
+            this.ativarModoVisualizacao();
+        });
+        this.btExcluir.setOnClickListener(v -> confirmarExclusao());
 
         this.ivFoto.setOnClickListener(view -> {
-            Intent i = ImagePickerUtils.getPickImageIntent(TelaFotoCardActivity.this);
-            startActivityForResult(i, ImagePickerUtils.PICK_FOTO_FROM_AVATAR);
+            if (modoCadastro || editando) {
+                Intent i = ImagePickerUtils.getPickImageIntent(TelaFotoCardActivity.this);
+                startActivityForResult(i, ImagePickerUtils.PICK_FOTO_FROM_AVATAR);
+            }
         });
     }
 
     private void inicializaComponentes() {
-        this.fotografiaResponse = (FotografiaResponseDTO) getIntent().getSerializableExtra("fotografia");
+        this.tvTituloTela = findViewById(R.id.tv_titulo_tela);
+        this.tvDicaFoto = findViewById(R.id.tv_dica_foto);
         this.etLugar = findViewById(R.id.et_lugar);
         this.etData = findViewById(R.id.et_data);
         this.etLembrancas = findViewById(R.id.et_lembrancas);
+
         this.btCadastrar = findViewById(R.id.bt_cadastrar);
-        this.btEditar = findViewById(R.id.bt_editar);
+        this.btHabilitarEdicao = findViewById(R.id.bt_habilitar_edicao);
         this.btExcluir = findViewById(R.id.bt_excluir);
+        this.btSalvarEdicao = findViewById(R.id.bt_salvar_edicao);
+        this.btCancelarEdicao = findViewById(R.id.bt_cancelar_edicao);
+
+        this.llAcoesVisualizacao = findViewById(R.id.ll_acoes_visualizacao);
         this.llAcoesEdicao = findViewById(R.id.ll_acoes_edicao);
         this.ivFoto = findViewById(R.id.iv_foto);
 
@@ -104,12 +130,85 @@ public class TelaFotoCardActivity extends BaseActivity implements Validator.Vali
         validator.setValidationListener(this);
     }
 
+    private void carregarFotografia(Long id) {
+        btHabilitarEdicao.setEnabled(false);
+        btExcluir.setEnabled(false);
+
+        FotografiaService fotografiaService = RetrofitUtils.retrofit.create(FotografiaService.class);
+        fotografiaService.buscarFotografiaPorId(id).enqueue(new Callback<>() {
+            @Override
+            public void onResponse(Call<FotografiaResponseDTO> call, Response<FotografiaResponseDTO> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    fotografiaResponse = response.body();
+                    preencherCampos();
+                    btHabilitarEdicao.setEnabled(true);
+                    btExcluir.setEnabled(true);
+                } else {
+                    exibirErroApi(response);
+                    finish();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<FotografiaResponseDTO> call, Throwable t) {
+                Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
+                finish();
+            }
+        });
+    }
+
+    private void ativarModoCadastro() {
+        this.editando = false;
+        this.tvTituloTela.setText("Nova lembrança");
+        this.tvDicaFoto.setVisibility(View.VISIBLE);
+        this.setCamposEditaveis(true);
+
+        this.btCadastrar.setVisibility(View.VISIBLE);
+        this.llAcoesVisualizacao.setVisibility(View.GONE);
+        this.llAcoesEdicao.setVisibility(View.GONE);
+    }
+
+    private void ativarModoVisualizacao() {
+        this.editando = false;
+        this.tvTituloTela.setText("Detalhes da lembrança");
+        this.tvDicaFoto.setVisibility(View.GONE);
+        this.setCamposEditaveis(false);
+
+        this.btCadastrar.setVisibility(View.GONE);
+        this.llAcoesVisualizacao.setVisibility(View.VISIBLE);
+        this.llAcoesEdicao.setVisibility(View.GONE);
+    }
+
+    private void ativarModoEdicao() {
+        this.editando = true;
+        this.tvTituloTela.setText("Editar lembrança");
+        this.tvDicaFoto.setVisibility(View.VISIBLE);
+        this.setCamposEditaveis(true);
+
+        this.btCadastrar.setVisibility(View.GONE);
+        this.llAcoesVisualizacao.setVisibility(View.GONE);
+        this.llAcoesEdicao.setVisibility(View.VISIBLE);
+    }
+
+    private void setCamposEditaveis(boolean editavel) {
+        this.etLugar.setEnabled(editavel);
+        this.etData.setEnabled(editavel);
+        this.etLembrancas.setEnabled(editavel);
+
+        this.etLugar.setError(null);
+        this.etData.setError(null);
+        this.etLembrancas.setError(null);
+    }
+
     private void preencherCampos() {
         if (fotografiaResponse.getFoto() != null && !fotografiaResponse.getFoto().isEmpty()) {
             try {
                 ivFoto.setImageBitmap(BitmapUtils.base64ToBitmap(fotografiaResponse.getFoto()));
             } catch (Exception ignored) {
+                ivFoto.setImageResource(R.drawable.sem_foto);
             }
+        } else {
+            ivFoto.setImageResource(R.drawable.sem_foto);
         }
         this.etLugar.setText(fotografiaResponse.getLugar());
         this.etData.setText(converterIsoParaBr(fotografiaResponse.getData()));
@@ -168,14 +267,16 @@ public class TelaFotoCardActivity extends BaseActivity implements Validator.Vali
 
         if (foto != null) {
             fotografiaDTO.setFoto(BitmapUtils.bitmapToBase64(foto));
-        } else if (modoEdicao && fotografiaResponse != null) {
+        } else if (!modoCadastro && fotografiaResponse != null) {
             fotografiaDTO.setFoto(fotografiaResponse.getFoto());
+        } else {
+            fotografiaDTO.setFoto(null);
         }
 
-        if (modoEdicao) {
-            this.editar();
-        } else {
+        if (modoCadastro) {
             this.cadastrar();
+        } else {
+            this.editar();
         }
     }
 
@@ -244,7 +345,13 @@ public class TelaFotoCardActivity extends BaseActivity implements Validator.Vali
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if (response.isSuccessful()) {
                     Toast.makeText(getApplicationContext(), "Edição concluída!", Toast.LENGTH_SHORT).show();
-                    finish();
+                    fotografiaResponse.setLugar(fotografiaDTO.getLugar());
+                    fotografiaResponse.setData(fotografiaDTO.getData());
+                    fotografiaResponse.setLembrancas(fotografiaDTO.getLembrancas());
+                    if (fotografiaDTO.getFoto() != null) {
+                        fotografiaResponse.setFoto(fotografiaDTO.getFoto());
+                    }
+                    ativarModoVisualizacao();
                 } else {
                     exibirErroApi(response);
                 }
@@ -255,6 +362,15 @@ public class TelaFotoCardActivity extends BaseActivity implements Validator.Vali
                 Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    private void confirmarExclusao() {
+        new AlertDialog.Builder(this)
+                .setTitle("Excluir lembrança")
+                .setMessage("Tem certeza que deseja excluir esta foto do álbum?")
+                .setPositiveButton("Excluir", (dialog, which) -> excluir())
+                .setNegativeButton("Cancelar", null)
+                .show();
     }
 
     private void excluir() {

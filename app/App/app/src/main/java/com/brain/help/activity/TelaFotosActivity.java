@@ -37,9 +37,11 @@ public class TelaFotosActivity extends BaseActivity {
 
         this.lvFotografias.setOnItemClickListener((adapterView, view, i, l) -> {
             FotografiaResponseDTO fotografia = fotografias.get(i);
-            Intent itTelaFotoCard = new Intent(TelaFotosActivity.this, TelaFotoCardActivity.class);
-            itTelaFotoCard.putExtra("fotografia", fotografia);
-            startActivity(itTelaFotoCard);
+            if (fotografia != null && fotografia.getId() != null) {
+                Intent itTelaFotoCard = new Intent(TelaFotosActivity.this, TelaFotoCardActivity.class);
+                itTelaFotoCard.putExtra("fotografiaId", fotografia.getId());
+                startActivity(itTelaFotoCard);
+            }
         });
 
         this.btAdicionarFotografia.setOnClickListener(view -> {
