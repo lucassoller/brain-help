@@ -459,7 +459,7 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
 
     private void cadastrar() {
         AuthService authService = RetrofitUtils.retrofit.create(AuthService.class);
-        authService.cadastrar(dependenteDTO).enqueue(new Callback<Void>() {
+        authService.cadastrar(dependenteDTO).enqueue(new Callback<>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if (response.isSuccessful()) {
@@ -480,7 +480,7 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
     private void logar() {
         AuthService authService = RetrofitUtils.retrofit.create(AuthService.class);
         authService.logar(new LoginRequestDTO(dependenteDTO.getEmail(), dependenteDTO.getSenha()))
-                .enqueue(new Callback<LoginResponseDTO>() {
+                .enqueue(new Callback<>() {
                     @Override
                     public void onResponse(Call<LoginResponseDTO> call, Response<LoginResponseDTO> response) {
                         if (response.isSuccessful() && response.body() != null) {

@@ -1,9 +1,12 @@
 package com.brain.help.activity;
 
 import android.os.Bundle;
+import android.text.method.HideReturnsTransformationMethod;
+import android.text.method.PasswordTransformationMethod;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import com.brain.help.R;
@@ -38,6 +41,14 @@ public class TelaAlterarSenhaActivity extends BaseActivity implements Validator.
     @ConfirmPassword(message = "As senhas não coincidem")
     private EditText etConfirmarSenha;
 
+    private ImageView ivToggleSenhaAtual;
+    private ImageView ivToggleNovaSenha;
+    private ImageView ivToggleConfirmarSenha;
+
+    private boolean senhaAtualVisivel = false;
+    private boolean novaSenhaVisivel = false;
+    private boolean confirmarSenhaVisivel = false;
+
     private Validator validator;
     private MudancaSenhaDTO mudancaSenhaDTO;
 
@@ -47,8 +58,54 @@ public class TelaAlterarSenhaActivity extends BaseActivity implements Validator.
         setContentView(R.layout.activity_alterar_senha);
         RetrofitUtils.init(this);
         this.inicializaComponentes();
+        this.configurarOlhinhos();
 
         btAlterar.setOnClickListener(v -> validator.validate());
+    }
+
+    private void inicializaComponentes() {
+        this.btAlterar = findViewById(R.id.bt_alterar_senha);
+        this.etSenhaAtual = findViewById(R.id.et_senha_atual);
+        this.etNovaSenha = findViewById(R.id.et_nova_senha);
+        this.etConfirmarSenha = findViewById(R.id.et_confirmar_senha);
+
+        this.ivToggleSenhaAtual = findViewById(R.id.iv_toggle_senha_atual);
+        this.ivToggleNovaSenha = findViewById(R.id.iv_toggle_nova_senha);
+        this.ivToggleConfirmarSenha = findViewById(R.id.iv_toggle_confirmar_senha);
+
+        this.validator = new Validator(this);
+        validator.setValidationListener(this);
+    }
+
+    private void configurarOlhinhos() {
+        this.ivToggleSenhaAtual.setOnClickListener(view -> {
+            senhaAtualVisivel = !senhaAtualVisivel;
+            alternarVisibilidadeSenha(etSenhaAtual, ivToggleSenhaAtual, senhaAtualVisivel);
+        });
+
+        this.ivToggleNovaSenha.setOnClickListener(view -> {
+            novaSenhaVisivel = !novaSenhaVisivel;
+            alternarVisibilidadeSenha(etNovaSenha, ivToggleNovaSenha, novaSenhaVisivel);
+        });
+
+        this.ivToggleConfirmarSenha.setOnClickListener(view -> {
+            confirmarSenhaVisivel = !confirmarSenhaVisivel;
+            alternarVisibilidadeSenha(etConfirmarSenha, ivToggleConfirmarSenha, confirmarSenhaVisivel);
+        });
+    }
+
+    private void alternarVisibilidadeSenha(EditText editText, ImageView icon, boolean visivel) {
+        int cursorPos = editText.getSelectionEnd();
+        if (visivel) {
+            editText.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
+            icon.setImageResource(R.drawable.eye2);
+        } else {
+            editText.setTransformationMethod(PasswordTransformationMethod.getInstance());
+            icon.setImageResource(R.drawable.eye);
+        }
+        if (cursorPos >= 0) {
+            editText.setSelection(cursorPos);
+        }
     }
 
     @Override
@@ -71,18 +128,9 @@ public class TelaAlterarSenhaActivity extends BaseActivity implements Validator.
         }
     }
 
-    private void inicializaComponentes() {
-        this.btAlterar = findViewById(R.id.bt_alterar_senha);
-        this.etSenhaAtual = findViewById(R.id.et_senha_atual);
-        this.etNovaSenha = findViewById(R.id.et_nova_senha);
-        this.etConfirmarSenha = findViewById(R.id.et_confirmar_senha);
-        this.validator = new Validator(this);
-        validator.setValidationListener(this);
-    }
-
     private void alterarSenha() {
         DependenteService dependenteService = RetrofitUtils.retrofit.create(DependenteService.class);
-        dependenteService.editarSenha(mudancaSenhaDTO).enqueue(new Callback<Void>() {
+        dependenteService.editarSenha(mudancaSenhaDTO).enqueue(new Callback<>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if (response.isSuccessful()) {
