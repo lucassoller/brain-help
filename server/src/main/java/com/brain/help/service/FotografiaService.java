@@ -7,7 +7,6 @@ import com.brain.help.entity.Fotografia;
 import com.brain.help.exception.NotFoundException;
 import com.brain.help.repository.FotografiaRepository;
 import com.brain.help.security.UsuarioLogadoService;
-import com.brain.help.utils.ImageFileWriter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,7 +21,7 @@ public class FotografiaService {
 	private final UsuarioLogadoService usuarioLogadoService;
 
 	@Transactional
-	public FotografiaResponseDTO cadastrar(FotografiaDTO dto) throws Exception {
+	public FotografiaResponseDTO cadastrar(FotografiaDTO dto) {
 		Dependente dependenteLogado = usuarioLogadoService.getDependenteLogado();
 		Fotografia entity = toEntity(dto, dependenteLogado);
 		Fotografia salva = fotografiaRepository.save(entity);
@@ -46,15 +45,15 @@ public class FotografiaService {
 	}
 
 	@Transactional
-	public FotografiaResponseDTO editar(Long id, FotografiaDTO dto) throws Exception {
+	public FotografiaResponseDTO editar(Long id, FotografiaDTO dto) {
 		Fotografia entity = buscarFotografiaDoDependente(id);
 
 		entity.setLugar(dto.getLugar());
 		entity.setData(dto.getData());
 		entity.setLembrancas(dto.getLembrancas());
 
-		if (dto.getFoto() != null && !dto.getFoto().isBlank()) {
-			entity.setFoto(ImageFileWriter.saveImageToFolder(entity.getFoto(), dto.getFoto()));
+		if (dto.getFoto() != null) {
+			entity.setFoto(dto.getFoto().isBlank() ? null : dto.getFoto());
 		}
 
 		Fotografia atualizada = fotografiaRepository.save(entity);
@@ -73,7 +72,7 @@ public class FotografiaService {
 				.orElseThrow(() -> new NotFoundException("Fotografia não encontrada"));
 	}
 
-	private Fotografia toEntity(FotografiaDTO dto, Dependente dependente) throws Exception {
+	private Fotografia toEntity(FotografiaDTO dto, Dependente dependente) {
 		Fotografia entity = new Fotografia();
 
 		entity.setLugar(dto.getLugar());
@@ -81,8 +80,8 @@ public class FotografiaService {
 		entity.setLembrancas(dto.getLembrancas());
 		entity.setDependente(dependente);
 
-		if (dto.getFoto() != null && !dto.getFoto().isBlank()) {
-			entity.setFoto(ImageFileWriter.saveImageToFolder(null, dto.getFoto()));
+		if (dto.getFoto() != null) {
+			entity.setFoto(dto.getFoto().isBlank() ? null : dto.getFoto());
 		}
 
 		return entity;

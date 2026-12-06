@@ -1,6 +1,5 @@
 package com.brain.help.adapter;
 
-import android.app.Activity;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,25 +7,30 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
-import com.brain.help.R;
-import com.brain.help.model.Fotografia;
-import com.brain.help.util.BitmapUtils;
-import java.text.SimpleDateFormat;
-import java.util.List;
-import java.util.Locale;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-public class FotografiasAdapter extends ArrayAdapter<Fotografia> {
+import com.brain.help.R;
+import com.brain.help.model.dto.fotografia.FotografiaResponseDTO;
+import com.brain.help.util.BitmapUtils;
 
-    Context context;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
 
-    public FotografiasAdapter(Context context, int resource, List<Fotografia> fotografias) {
+public class FotografiasAdapter extends ArrayAdapter<FotografiaResponseDTO> {
+
+    private final Context context;
+
+    public FotografiasAdapter(@NonNull Context context, int resource, @NonNull List<FotografiaResponseDTO> fotografias) {
         super(context, resource, fotografias);
         this.context = context;
     }
 
-    private class ViewHolder{
+    private static class ViewHolder {
         ImageView ivFoto;
         TextView tvTitulo;
         TextView tvLembrancas;
@@ -36,29 +40,54 @@ public class FotografiasAdapter extends ArrayAdapter<Fotografia> {
     @Override
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
         ViewHolder holder;
-        Fotografia fotografia = getItem(position);
-        LayoutInflater mInflater = (LayoutInflater) context.getSystemService(Activity.LAYOUT_INFLATER_SERVICE);
-        if(convertView == null){
-            convertView = mInflater.inflate(R.layout.list_fotos, null);
+        FotografiaResponseDTO fotografia = getItem(position);
+
+        if (convertView == null) {
+            convertView = LayoutInflater.from(context).inflate(R.layout.list_fotos, parent, false);
             holder = new ViewHolder();
             holder.tvTitulo = convertView.findViewById(R.id.tv_titulo);
             holder.tvLembrancas = convertView.findViewById(R.id.tv_lembrancas);
             holder.ivFoto = convertView.findViewById(R.id.iv_foto);
             convertView.setTag(holder);
-        }else{
+        } else {
             holder = (ViewHolder) convertView.getTag();
         }
 
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", new Locale("pt", "BR"));
-        String data = dateFormat.format(fotografia.getData());
+        if (fotografia != null) {
+            String dataFormatada = converterIsoParaBr(fotografia.getData());
+            String titulo = dataFormatada.isEmpty()
+                    ? fotografia.getLugar()
+                    : fotografia.getLugar() + " - " + dataFormatada;
 
-        holder.tvTitulo.setText(fotografia.getLugar() + " " + data);
-        holder.tvLembrancas.setText(fotografia.getLembrancas());
-        if(fotografia.getFoto() != null && !fotografia.getFoto().isEmpty()){
-            holder.ivFoto.setImageBitmap(BitmapUtils.base64ToBitmap(fotografia.getFoto()));
-        }else{
-            holder.ivFoto.setImageResource(R.drawable.sem_foto);
+            holder.tvTitulo.setText(titulo);
+            holder.tvLembrancas.setText(fotografia.getLembrancas());
+
+            if (fotografia.getFoto() != null && !fotografia.getFoto().isEmpty()) {
+                try {
+                    holder.ivFoto.setImageBitmap(BitmapUtils.base64ToBitmap(fotografia.getFoto()));
+                } catch (Exception e) {
+                    holder.ivFoto.setImageResource(R.drawable.sem_foto);
+                }
+            } else {
+                holder.ivFoto.setImageResource(R.drawable.sem_foto);
+            }
         }
+
         return convertView;
+    }
+
+    private String converterIsoParaBr(String dataIso) {
+        if (dataIso == null || dataIso.isEmpty()) {
+            return "";
+        }
+        String apenasData = dataIso.length() >= 10 ? dataIso.substring(0, 10) : dataIso;
+        SimpleDateFormat entrada = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+        SimpleDateFormat saida = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+        try {
+            Date date = entrada.parse(apenasData);
+            return date != null ? saida.format(date) : dataIso;
+        } catch (ParseException e) {
+            return dataIso;
+        }
     }
 }

@@ -20,6 +20,5 @@ public class FotografiaDTO {
     private String lembrancas;
 
     @NotBlank(message = "A foto é obrigatória")
-    @Size(max = 2000, message = "A foto deve ter no máximo 2000 caracteres")
     private String foto;
 }

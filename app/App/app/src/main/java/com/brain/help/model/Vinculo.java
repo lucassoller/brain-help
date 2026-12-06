@@ -2,6 +2,7 @@ package com.brain.help.model;
 
 import com.brain.help.model.dto.dependente.DependenteDTO;
 import com.brain.help.model.dto.endereco.EnderecoDTO;
+import com.brain.help.model.dto.fotografia.FotografiaDTO;
 import com.brain.help.model.enumerated.Sexo;
 import java.io.Serializable;
 
@@ -18,7 +19,7 @@ public class Vinculo implements Serializable {
     private boolean contatoEmergencia;
     private EnderecoDTO enderecoDTO;
     private DependenteDTO dependenteDto;
-    private Fotografia fotografia;
+    private FotografiaDTO fotografiaDTO;
     private String foto;
 
     public Integer getCodVinculo() {
@@ -109,12 +110,12 @@ public class Vinculo implements Serializable {
         this.enderecoDTO = enderecoDTO;
     }
 
-    public Fotografia getFotografia() {
-        return fotografia;
+    public FotografiaDTO getFotografia() {
+        return fotografiaDTO;
     }
 
-    public void setFotografia(Fotografia fotografia) {
-        this.fotografia = fotografia;
+    public void setFotografia(FotografiaDTO fotografiaDTO) {
+        this.fotografiaDTO = fotografiaDTO;
     }
 
     public String getFoto() {
@@ -127,7 +128,7 @@ public class Vinculo implements Serializable {
 
     public Vinculo(Integer codVinculo, String nome, String telefone, String sobrenome, String vinculo, Sexo sexo,
                    int idade, boolean contatoEmergencia, EnderecoDTO enderecoDTO, String lembrancas,
-                   DependenteDTO dependenteDto, Fotografia fotografia, String foto) {
+                   DependenteDTO dependenteDto, FotografiaDTO fotografiaDTO, String foto) {
         super();
         this.codVinculo = codVinculo;
         this.nome = nome;
@@ -140,7 +141,7 @@ public class Vinculo implements Serializable {
         this.enderecoDTO = enderecoDTO;
         this.lembrancas = lembrancas;
         this.dependenteDto = dependenteDto;
-        this.fotografia = fotografia;
+        this.fotografiaDTO = fotografiaDTO;
         this.foto = foto;
     }
 

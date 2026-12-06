@@ -3,16 +3,18 @@ package com.brain.help.activity;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.RadioGroup;
-import android.widget.RelativeLayout;
-import android.widget.Spinner;
+import android.widget.LinearLayout;
 import android.widget.Toast;
+
 import com.brain.help.R;
-import com.brain.help.model.Fotografia;
+import com.brain.help.model.dto.fotografia.FotografiaDTO;
+import com.brain.help.model.dto.fotografia.FotografiaResponseDTO;
 import com.brain.help.service.FotografiaService;
 import com.brain.help.util.BitmapUtils;
 import com.brain.help.util.ImagePickerUtils;
@@ -22,58 +24,63 @@ import com.google.gson.Gson;
 import com.mobsandgeeks.saripaar.ValidationError;
 import com.mobsandgeeks.saripaar.Validator;
 import com.mobsandgeeks.saripaar.annotation.NotEmpty;
+
 import java.io.File;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
 public class TelaFotoCardActivity extends BaseActivity implements Validator.ValidationListener {
 
-    private Fotografia fotografia;
+    private FotografiaResponseDTO fotografiaResponse;
+    private FotografiaDTO fotografiaDTO;
+
     @NotEmpty(message = "Lugar é obrigatório")
     private EditText etLugar;
-    @NotEmpty(message = "Data é obrigatório")
+
+    @NotEmpty(message = "Data é obrigatória")
     private EditText etData;
-    @NotEmpty(message = "Lembraças é obrigatório")
+
+    @NotEmpty(message = "Lembranças é obrigatório")
     private EditText etLembrancas;
+
     private Button btCadastrar;
     private Button btExcluir;
     private Button btEditar;
-    private String acao;
+    private LinearLayout llAcoesEdicao;
+
+    private boolean modoEdicao = false;
     private Validator validator;
-    private RelativeLayout relativeLayout;
     private Bitmap foto;
     private ImageView ivFoto;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tela_foto_card);
+        RetrofitUtils.init(this);
         this.inicializaComponentes();
-        if(fotografia != null){
-            if(fotografia.getFoto() != null && !fotografia.getFoto().isEmpty()){
-                ivFoto.setImageBitmap(BitmapUtils.base64ToBitmap(fotografia.getFoto()));
-            }
-            this.etLugar.setText(fotografia.getLugar());
-            SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", new Locale("pt", "BR"));
-            String data = dateFormat.format(fotografia.getData());
-            this.etData.setText(data);
-            this.etLembrancas.setText(fotografia.getLembrancas());
-            this.acao = "editar";
-            relativeLayout.removeView(this.btCadastrar);
-        }else{
-            this.fotografia = new Fotografia();
-            this.acao = "cadastrar";
-            relativeLayout.removeView(this.btEditar);
-            relativeLayout.removeView(this.btExcluir);
+        this.aplicarMascaraData(this.etData);
+
+        if (fotografiaResponse != null) {
+            this.modoEdicao = true;
+            this.btCadastrar.setVisibility(View.GONE);
+            this.llAcoesEdicao.setVisibility(View.VISIBLE);
+            this.preencherCampos();
+        } else {
+            this.modoEdicao = false;
+            this.btCadastrar.setVisibility(View.VISIBLE);
+            this.llAcoesEdicao.setVisibility(View.GONE);
         }
+
         this.btCadastrar.setOnClickListener(v -> validator.validate());
-
         this.btEditar.setOnClickListener(v -> validator.validate());
-
         this.btExcluir.setOnClickListener(v -> excluir());
 
         this.ivFoto.setOnClickListener(view -> {
@@ -83,118 +90,208 @@ public class TelaFotoCardActivity extends BaseActivity implements Validator.Vali
     }
 
     private void inicializaComponentes() {
-        this.fotografia = (Fotografia) getIntent().getSerializableExtra("fotografia");
+        this.fotografiaResponse = (FotografiaResponseDTO) getIntent().getSerializableExtra("fotografia");
         this.etLugar = findViewById(R.id.et_lugar);
         this.etData = findViewById(R.id.et_data);
         this.etLembrancas = findViewById(R.id.et_lembrancas);
         this.btCadastrar = findViewById(R.id.bt_cadastrar);
         this.btEditar = findViewById(R.id.bt_editar);
         this.btExcluir = findViewById(R.id.bt_excluir);
-        this.validator = new Validator(this);
-        this.relativeLayout = findViewById(R.id.layout);
+        this.llAcoesEdicao = findViewById(R.id.ll_acoes_edicao);
         this.ivFoto = findViewById(R.id.iv_foto);
+
+        this.validator = new Validator(this);
         validator.setValidationListener(this);
+    }
+
+    private void preencherCampos() {
+        if (fotografiaResponse.getFoto() != null && !fotografiaResponse.getFoto().isEmpty()) {
+            try {
+                ivFoto.setImageBitmap(BitmapUtils.base64ToBitmap(fotografiaResponse.getFoto()));
+            } catch (Exception ignored) {
+            }
+        }
+        this.etLugar.setText(fotografiaResponse.getLugar());
+        this.etData.setText(converterIsoParaBr(fotografiaResponse.getData()));
+        this.etLembrancas.setText(fotografiaResponse.getLembrancas());
+    }
+
+    private void aplicarMascaraData(EditText editText) {
+        editText.addTextChangedListener(new TextWatcher() {
+            private boolean isUpdating = false;
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (isUpdating) return;
+
+                String digits = s.toString().replaceAll("[^\\d]", "");
+                if (digits.length() > 8) {
+                    digits = digits.substring(0, 8);
+                }
+
+                StringBuilder formatted = new StringBuilder();
+                for (int i = 0; i < digits.length(); i++) {
+                    if (i == 2 || i == 4) {
+                        formatted.append('/');
+                    }
+                    formatted.append(digits.charAt(i));
+                }
+
+                isUpdating = true;
+                editText.setText(formatted.toString());
+                editText.setSelection(formatted.length());
+                isUpdating = false;
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
     }
 
     @Override
     public void onValidationSucceeded() {
-        fotografia.setLugar(etLugar.getText().toString());
-        SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
-        try {
-            fotografia.setData(format.parse(etData.getText().toString()));
-        } catch (ParseException e) {
-            e.printStackTrace();
+        String dataIso = converterBrParaIso(etData.getText().toString().trim());
+        if (dataIso == null) {
+            etData.setError("Data inválida. Use dd/MM/aaaa");
+            return;
         }
-        fotografia.setLembrancas(etLembrancas.getText().toString());
-        if(foto != null){
-            fotografia.setFoto(BitmapUtils.bitmapToBase64(foto));
+
+        fotografiaDTO = new FotografiaDTO();
+        fotografiaDTO.setLugar(etLugar.getText().toString().trim());
+        fotografiaDTO.setData(dataIso);
+        fotografiaDTO.setLembrancas(etLembrancas.getText().toString().trim());
+
+        if (foto != null) {
+            fotografiaDTO.setFoto(BitmapUtils.bitmapToBase64(foto));
+        } else if (modoEdicao && fotografiaResponse != null) {
+            fotografiaDTO.setFoto(fotografiaResponse.getFoto());
         }
-        if(this.acao.equals("cadastrar")){
-            this.cadastrar();
-        }else{
+
+        if (modoEdicao) {
             this.editar();
+        } else {
+            this.cadastrar();
+        }
+    }
+
+    private String converterBrParaIso(String dataBr) {
+        SimpleDateFormat formatoEntrada = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+        formatoEntrada.setLenient(false);
+        SimpleDateFormat formatoSaida = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+        try {
+            Date data = formatoEntrada.parse(dataBr);
+            return data != null ? formatoSaida.format(data) : null;
+        } catch (ParseException e) {
+            return null;
+        }
+    }
+
+    private String converterIsoParaBr(String dataIso) {
+        if (dataIso == null || dataIso.isEmpty()) {
+            return "";
+        }
+        String apenasData = dataIso.length() >= 10 ? dataIso.substring(0, 10) : dataIso;
+        SimpleDateFormat formatoEntrada = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+        SimpleDateFormat formatoSaida = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+        try {
+            Date data = formatoEntrada.parse(apenasData);
+            return data != null ? formatoSaida.format(data) : dataIso;
+        } catch (ParseException e) {
+            return dataIso;
         }
     }
 
     @Override
     public void onValidationFailed(List<ValidationError> errors) {
-        for(ValidationError erro:errors) {
+        for (ValidationError erro : errors) {
             View componente = erro.getView();
             String mensagem = erro.getCollatedErrorMessage(this);
             if (componente instanceof EditText) {
-                // setar o erro no componente edittext
                 ((EditText) componente).setError(mensagem);
-            } else if (componente instanceof RadioGroup || componente instanceof Spinner) {
-                // exibe um toast
-                Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show();
             }
         }
     }
 
-    private void cadastrar(){
+    private void cadastrar() {
         FotografiaService fotografiaService = RetrofitUtils.retrofit.create(FotografiaService.class);
-        fotografiaService.cadastrarFotografia(fotografia).enqueue(new Callback<Void>() {
+        fotografiaService.cadastrarFotografia(fotografiaDTO).enqueue(new Callback<>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
-                if(response.isSuccessful()){
-                    Toast.makeText(getApplicationContext(), "Cadastro concluído", Toast.LENGTH_LONG).show();
+                if (response.isSuccessful()) {
+                    Toast.makeText(getApplicationContext(), "Cadastro concluído!", Toast.LENGTH_SHORT).show();
                     finish();
-                }else{
-                    Gson gson = new Gson();
-                    MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                    Toast.makeText(TelaFotoCardActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
+                } else {
+                    exibirErroApi(response);
                 }
             }
 
             @Override
             public void onFailure(Call<Void> call, Throwable t) {
-                Toast.makeText(getApplicationContext(), t.toString(), Toast.LENGTH_LONG).show();
+                Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
     }
 
-    private void editar(){
+    private void editar() {
         FotografiaService fotografiaService = RetrofitUtils.retrofit.create(FotografiaService.class);
-        fotografiaService.editarFotografia(fotografia).enqueue(new Callback<Void>() {
+        fotografiaService.editarFotografia(fotografiaResponse.getId(), fotografiaDTO).enqueue(new Callback<>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
-                if(response.isSuccessful()){
-                    Toast.makeText(getApplicationContext(), "Edição concluída", Toast.LENGTH_LONG).show();
+                if (response.isSuccessful()) {
+                    Toast.makeText(getApplicationContext(), "Edição concluída!", Toast.LENGTH_SHORT).show();
                     finish();
-                }else{
-                    Gson gson = new Gson();
-                    MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                    Toast.makeText(TelaFotoCardActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
+                } else {
+                    exibirErroApi(response);
                 }
             }
 
             @Override
             public void onFailure(Call<Void> call, Throwable t) {
-                Toast.makeText(getApplicationContext(), t.toString(), Toast.LENGTH_LONG).show();
+                Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
     }
 
-    private void excluir(){
+    private void excluir() {
+        if (fotografiaResponse == null || fotografiaResponse.getId() == null) return;
+
         FotografiaService fotografiaService = RetrofitUtils.retrofit.create(FotografiaService.class);
-        fotografiaService.deletarFotografia(1L).enqueue(new Callback<Void>() {
+        fotografiaService.deletarFotografia(fotografiaResponse.getId()).enqueue(new Callback<>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
-                if(response.isSuccessful()){
-                    Toast.makeText(getApplicationContext(), "Exclusão concluída", Toast.LENGTH_LONG).show();
+                if (response.isSuccessful()) {
+                    Toast.makeText(getApplicationContext(), "Exclusão concluída!", Toast.LENGTH_SHORT).show();
                     finish();
-                }else{
-                    Gson gson = new Gson();
-                    MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                    Toast.makeText(TelaFotoCardActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
+                } else {
+                    exibirErroApi(response);
                 }
             }
 
             @Override
             public void onFailure(Call<Void> call, Throwable t) {
-                Toast.makeText(getApplicationContext(), t.toString(), Toast.LENGTH_LONG).show();
+                Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    private void exibirErroApi(Response<?> response) {
+        try {
+            if (response.errorBody() != null) {
+                Gson gson = new Gson();
+                MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
+                if (message != null && message.getMessage() != null) {
+                    Toast.makeText(TelaFotoCardActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
+                    return;
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        Toast.makeText(TelaFotoCardActivity.this, "Erro na requisição (" + response.code() + ")", Toast.LENGTH_SHORT).show();
     }
 
     @Override

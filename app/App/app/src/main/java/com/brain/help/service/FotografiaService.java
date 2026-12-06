@@ -1,7 +1,10 @@
 package com.brain.help.service;
 
-import com.brain.help.model.Fotografia;
+import com.brain.help.model.dto.fotografia.FotografiaDTO;
+import com.brain.help.model.dto.fotografia.FotografiaResponseDTO;
+
 import java.util.List;
+
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
@@ -12,21 +15,18 @@ import retrofit2.http.Path;
 
 public interface FotografiaService {
 
-    @GET("fotografia/buscar/todos")
-    Call<List<Fotografia>> buscarTodasFotografias();
+    @GET("fotografias/buscar/todas")
+    Call<List<FotografiaResponseDTO>> buscarTodasFotografias();
 
-    @GET("fotografia/buscar/todos/usuario")
-    Call<List<Fotografia>> buscarTodasFotografiasDoUsuario();
+    @GET("fotografias/buscar/{id}")
+    Call<FotografiaResponseDTO> buscarFotografiaPorId(@Path("id") Long id);
 
-    @GET("fotografia/buscar/{id}")
-    Call<Fotografia> buscarFotografiaPorId(@Path("id") Long id);
+    @POST("fotografias/cadastrar")
+    Call<Void> cadastrarFotografia(@Body FotografiaDTO fotografiaDTO);
 
-    @POST("fotografia/cadastrar")
-    Call<Void> cadastrarFotografia(@Body Fotografia fotografia);
+    @PUT("fotografias/editar/{id}")
+    Call<Void> editarFotografia(@Path("id") Long id, @Body FotografiaDTO fotografiaDTO);
 
-    @PUT("fotografia/editar")
-    Call<Void> editarFotografia(@Body Fotografia fotografia);
-
-    @DELETE("fotografia/deletar/{id}")
+    @DELETE("fotografias/deletar/{id}")
     Call<Void> deletarFotografia(@Path("id") Long id);
 }

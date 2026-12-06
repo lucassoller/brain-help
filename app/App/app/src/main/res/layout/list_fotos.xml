@@ -1,43 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:tools="http://schemas.android.com/tools"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:background="@drawable/image_corner_white"
+              android:orientation="vertical"
+              android:padding="14dp">
 
     <ImageView
-        android:id="@+id/iv_foto"
-        android:layout_width="match_parent"
-        android:layout_height="250dp"
-        android:layout_alignParentTop="true"
-        android:layout_marginTop="10dp"
-        android:layout_centerHorizontal="true"
-        tools:srcCompat="@drawable/sem_foto"
-        android:src="@drawable/sem_foto"
-        android:paddingRight="30dp"
-        android:paddingLeft="30dp"/>
+            android:id="@+id/iv_foto"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:contentDescription="Fotografia do álbum"
+            android:scaleType="centerCrop"
+            android:src="@drawable/sem_foto"
+            tools:srcCompat="@drawable/sem_foto" />
 
     <TextView
-        android:id="@+id/tv_titulo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/iv_foto"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="10dp"
-        android:textSize="15pt"
-        android:textColor="#000000"
-        android:paddingRight="30dp"
-        android:paddingLeft="30dp"
-        android:text="Praia de Ipanema 1982" />
+            android:id="@+id/tv_titulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="Praia de Ipanema - 1982"
+            android:textColor="#000000"
+            android:textSize="20sp"
+            android:textStyle="bold" />
 
     <TextView
-        android:id="@+id/tv_lembrancas"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/tv_titulo"
-        android:layout_marginTop="15dp"
-        android:textSize="11pt"
-        android:paddingRight="30dp"
-        android:paddingLeft="30dp"
-        android:layout_marginBottom="10dp"
-        android:text="Uma praia muito bonita. Eu, filho, marido" />
-</RelativeLayout>
+            android:id="@+id/tv_lembrancas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Uma praia muito bonita. Eu, filho, marido"
+            android:textColor="#333333"
+            android:textSize="16sp" />
+
+</LinearLayout>
