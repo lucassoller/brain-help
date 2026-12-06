@@ -10,9 +10,8 @@ import com.brain.help.R;
 import com.brain.help.adapter.FotografiasAdapter;
 import com.brain.help.model.dto.fotografia.FotografiaResponseDTO;
 import com.brain.help.service.FotografiaService;
-import com.brain.help.util.MyErrorMessage;
+import com.brain.help.util.AppUtils;
 import com.brain.help.util.RetrofitUtils;
-import com.google.gson.Gson;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -73,7 +72,7 @@ public class TelaFotosActivity extends BaseActivity {
                     fotografias.addAll(response.body());
                     fotografiasAdapter.notifyDataSetChanged();
                 } else {
-                    exibirErroApi(response);
+                    AppUtils.exibirErroApi(TelaFotosActivity.this, response, "Erro ao carregar álbum");
                 }
             }
 
@@ -82,20 +81,5 @@ public class TelaFotosActivity extends BaseActivity {
                 Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
-    }
-
-    private void exibirErroApi(Response<?> response) {
-        try {
-            if (response.errorBody() != null) {
-                Gson gson = new Gson();
-                MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                if (message != null && message.getMessage() != null) {
-                    Toast.makeText(TelaFotosActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
-                    return;
-                }
-            }
-        } catch (Exception ignored) {
-        }
-        Toast.makeText(TelaFotosActivity.this, "Erro ao carregar álbum (" + response.code() + ")", Toast.LENGTH_SHORT).show();
     }
 }

@@ -1,8 +1,6 @@
 package com.brain.help.activity;
 
 import android.os.Bundle;
-import android.text.method.HideReturnsTransformationMethod;
-import android.text.method.PasswordTransformationMethod;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -12,9 +10,8 @@ import android.widget.Toast;
 import com.brain.help.R;
 import com.brain.help.model.dto.senha.MudancaSenhaDTO;
 import com.brain.help.service.DependenteService;
-import com.brain.help.util.MyErrorMessage;
+import com.brain.help.util.AppUtils;
 import com.brain.help.util.RetrofitUtils;
-import com.google.gson.Gson;
 import com.mobsandgeeks.saripaar.ValidationError;
 import com.mobsandgeeks.saripaar.Validator;
 import com.mobsandgeeks.saripaar.annotation.ConfirmPassword;
@@ -45,10 +42,6 @@ public class TelaAlterarSenhaActivity extends BaseActivity implements Validator.
     private ImageView ivToggleNovaSenha;
     private ImageView ivToggleConfirmarSenha;
 
-    private boolean senhaAtualVisivel = false;
-    private boolean novaSenhaVisivel = false;
-    private boolean confirmarSenhaVisivel = false;
-
     private Validator validator;
     private MudancaSenhaDTO mudancaSenhaDTO;
 
@@ -58,7 +51,10 @@ public class TelaAlterarSenhaActivity extends BaseActivity implements Validator.
         setContentView(R.layout.activity_alterar_senha);
         RetrofitUtils.init(this);
         this.inicializaComponentes();
-        this.configurarOlhinhos();
+
+        AppUtils.configurarToggleSenha(etSenhaAtual, ivToggleSenhaAtual);
+        AppUtils.configurarToggleSenha(etNovaSenha, ivToggleNovaSenha);
+        AppUtils.configurarToggleSenha(etConfirmarSenha, ivToggleConfirmarSenha);
 
         btAlterar.setOnClickListener(v -> validator.validate());
     }
@@ -75,37 +71,6 @@ public class TelaAlterarSenhaActivity extends BaseActivity implements Validator.
 
         this.validator = new Validator(this);
         validator.setValidationListener(this);
-    }
-
-    private void configurarOlhinhos() {
-        this.ivToggleSenhaAtual.setOnClickListener(view -> {
-            senhaAtualVisivel = !senhaAtualVisivel;
-            alternarVisibilidadeSenha(etSenhaAtual, ivToggleSenhaAtual, senhaAtualVisivel);
-        });
-
-        this.ivToggleNovaSenha.setOnClickListener(view -> {
-            novaSenhaVisivel = !novaSenhaVisivel;
-            alternarVisibilidadeSenha(etNovaSenha, ivToggleNovaSenha, novaSenhaVisivel);
-        });
-
-        this.ivToggleConfirmarSenha.setOnClickListener(view -> {
-            confirmarSenhaVisivel = !confirmarSenhaVisivel;
-            alternarVisibilidadeSenha(etConfirmarSenha, ivToggleConfirmarSenha, confirmarSenhaVisivel);
-        });
-    }
-
-    private void alternarVisibilidadeSenha(EditText editText, ImageView icon, boolean visivel) {
-        int cursorPos = editText.getSelectionEnd();
-        if (visivel) {
-            editText.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
-            icon.setImageResource(R.drawable.eye2);
-        } else {
-            editText.setTransformationMethod(PasswordTransformationMethod.getInstance());
-            icon.setImageResource(R.drawable.eye);
-        }
-        if (cursorPos >= 0) {
-            editText.setSelection(cursorPos);
-        }
     }
 
     @Override
@@ -137,7 +102,7 @@ public class TelaAlterarSenhaActivity extends BaseActivity implements Validator.
                     Toast.makeText(TelaAlterarSenhaActivity.this, "Senha alterada com sucesso!", Toast.LENGTH_SHORT).show();
                     finish();
                 } else {
-                    exibirErroApi(response);
+                    AppUtils.exibirErroApi(TelaAlterarSenhaActivity.this, response, "Erro ao alterar senha");
                 }
             }
 
@@ -146,20 +111,5 @@ public class TelaAlterarSenhaActivity extends BaseActivity implements Validator.
                 Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
-    }
-
-    private void exibirErroApi(Response<?> response) {
-        try {
-            if (response.errorBody() != null) {
-                Gson gson = new Gson();
-                MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                if (message != null && message.getMessage() != null) {
-                    Toast.makeText(TelaAlterarSenhaActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
-                    return;
-                }
-            }
-        } catch (Exception ignored) {
-        }
-        Toast.makeText(TelaAlterarSenhaActivity.this, "Erro ao alterar senha (" + response.code() + ")", Toast.LENGTH_SHORT).show();
     }
 }

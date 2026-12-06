@@ -8,9 +8,8 @@ import com.brain.help.R;
 import com.brain.help.adapter.DesempenhosAdapter;
 import com.brain.help.model.dto.desempenho.DesempenhoResponseDTO;
 import com.brain.help.service.DesempenhoService;
-import com.brain.help.util.MyErrorMessage;
+import com.brain.help.util.AppUtils;
 import com.brain.help.util.RetrofitUtils;
-import com.google.gson.Gson;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -55,7 +54,7 @@ public class TelaDesempenhosActivity extends BaseActivity {
                     desempenhos.addAll(response.body());
                     desempenhosAdapter.notifyDataSetChanged();
                 } else {
-                    exibirErroApi(response);
+                    AppUtils.exibirErroApi(TelaDesempenhosActivity.this, response, "Erro ao carregar desempenhos");
                 }
             }
 
@@ -64,20 +63,5 @@ public class TelaDesempenhosActivity extends BaseActivity {
                 Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
-    }
-
-    private void exibirErroApi(Response<?> response) {
-        try {
-            if (response.errorBody() != null) {
-                Gson gson = new Gson();
-                MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                if (message != null && message.getMessage() != null) {
-                    Toast.makeText(TelaDesempenhosActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
-                    return;
-                }
-            }
-        } catch (Exception ignored) {
-        }
-        Toast.makeText(TelaDesempenhosActivity.this, "Erro ao carregar desempenhos (" + response.code() + ")", Toast.LENGTH_SHORT).show();
     }
 }

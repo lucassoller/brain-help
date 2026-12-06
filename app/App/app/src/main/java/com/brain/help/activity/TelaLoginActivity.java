@@ -3,7 +3,11 @@ package com.brain.help.activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.*;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -11,9 +15,8 @@ import com.brain.help.R;
 import com.brain.help.model.dto.login.LoginRequestDTO;
 import com.brain.help.model.dto.login.LoginResponseDTO;
 import com.brain.help.service.AuthService;
-import com.brain.help.util.MyErrorMessage;
+import com.brain.help.util.AppUtils;
 import com.brain.help.util.RetrofitUtils;
-import com.google.gson.Gson;
 import com.mobsandgeeks.saripaar.ValidationError;
 import com.mobsandgeeks.saripaar.Validator;
 import com.mobsandgeeks.saripaar.annotation.Email;
@@ -37,7 +40,6 @@ public class TelaLoginActivity extends AppCompatActivity implements Validator.Va
     private EditText etSenha;
 
     private ImageView ivToggleSenha;
-    private boolean senhaVisivel = false;
     private TextView tvEsqueceuSenha;
     private TextView tvCadastrar;
     private Validator validator;
@@ -49,22 +51,7 @@ public class TelaLoginActivity extends AppCompatActivity implements Validator.Va
         RetrofitUtils.init(this);
         this.inicializaComponentes();
 
-        this.ivToggleSenha.setOnClickListener(view -> {
-            int cursorPos = etSenha.getSelectionEnd();
-            senhaVisivel = !senhaVisivel;
-
-            if (senhaVisivel) {
-                etSenha.setTransformationMethod(android.text.method.HideReturnsTransformationMethod.getInstance());
-                ivToggleSenha.setImageResource(R.drawable.eye2);
-            } else {
-                etSenha.setTransformationMethod(android.text.method.PasswordTransformationMethod.getInstance());
-                ivToggleSenha.setImageResource(R.drawable.eye);
-            }
-
-            if (cursorPos >= 0) {
-                etSenha.setSelection(cursorPos);
-            }
-        });
+        AppUtils.configurarToggleSenha(this.etSenha, this.ivToggleSenha);
 
         this.btEntrar.setOnClickListener(view -> validator.validate());
 
@@ -80,7 +67,7 @@ public class TelaLoginActivity extends AppCompatActivity implements Validator.Va
         String senha = etSenha.getText().toString();
 
         AuthService authService = RetrofitUtils.retrofit.create(AuthService.class);
-        authService.logar(new LoginRequestDTO(email, senha)).enqueue(new Callback<LoginResponseDTO>() {
+        authService.logar(new LoginRequestDTO(email, senha)).enqueue(new Callback<>() {
             @Override
             public void onResponse(Call<LoginResponseDTO> call, Response<LoginResponseDTO> response) {
                 if (response.isSuccessful() && response.body() != null) {
@@ -90,7 +77,10 @@ public class TelaLoginActivity extends AppCompatActivity implements Validator.Va
                     startActivity(itTelaHome);
                     finish();
                 } else {
-                    exibirErroApi(response);
+                    String msgPadrao = (response.code() == 401 || response.code() == 403)
+                            ? "Email ou senha inválidos"
+                            : "Erro ao fazer login";
+                    AppUtils.exibirErroApi(TelaLoginActivity.this, response, msgPadrao);
                 }
             }
 
@@ -99,26 +89,6 @@ public class TelaLoginActivity extends AppCompatActivity implements Validator.Va
                 Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
-    }
-
-    private void exibirErroApi(Response<?> response) {
-        try {
-            if (response.errorBody() != null) {
-                Gson gson = new Gson();
-                MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                if (message != null && message.getMessage() != null) {
-                    Toast.makeText(TelaLoginActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
-                    return;
-                }
-            }
-        } catch (Exception ignored) {
-        }
-
-        if (response.code() == 401 || response.code() == 403) {
-            Toast.makeText(TelaLoginActivity.this, "Email ou senha inválidos", Toast.LENGTH_SHORT).show();
-        } else {
-            Toast.makeText(TelaLoginActivity.this, "Erro ao fazer login (" + response.code() + ")", Toast.LENGTH_SHORT).show();
-        }
     }
 
     private void inicializaComponentes() {

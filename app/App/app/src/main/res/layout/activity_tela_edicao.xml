@@ -32,9 +32,20 @@
                 android:layout_width="140dp"
                 android:layout_height="140dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginBottom="16dp"
                 android:background="@drawable/image_corner"
                 android:src="@drawable/add_photo" />
+
+        <TextView
+                android:id="@+id/tv_dica_foto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="10dp"
+                android:gravity="center"
+                android:text="Toque na imagem para alterar a foto"
+                android:textColor="#333333"
+                android:textSize="13sp"
+                android:visibility="gone" />
 
         <TextView
                 android:id="@+id/tv_nome"
@@ -53,6 +64,7 @@
                 android:hint="Nome"
                 android:inputType="textPersonName|textCapWords"
                 android:padding="12dp"
+                android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
         <TextView
@@ -72,6 +84,7 @@
                 android:hint="Sobrenome"
                 android:inputType="textPersonName|textCapWords"
                 android:padding="12dp"
+                android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
         <TextView
@@ -91,6 +104,7 @@
                 android:hint="Email"
                 android:inputType="textEmailAddress"
                 android:padding="12dp"
+                android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
         <TextView
@@ -111,6 +125,7 @@
                 android:inputType="number"
                 android:maxLength="10"
                 android:padding="12dp"
+                android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
         <TextView
@@ -131,6 +146,7 @@
                 android:inputType="phone"
                 android:maxLength="15"
                 android:padding="12dp"
+                android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
         <TextView
@@ -151,6 +167,7 @@
                 android:inputType="number"
                 android:maxLength="10"
                 android:padding="12dp"
+                android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
         <TextView
@@ -170,6 +187,7 @@
                 android:hint="Chave de segurança"
                 android:inputType="text"
                 android:padding="12dp"
+                android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
         <LinearLayout
@@ -283,6 +301,7 @@
                 android:hint="Logradouro"
                 android:inputType="textPostalAddress|textCapWords"
                 android:padding="12dp"
+                android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
         <TextView
@@ -302,6 +321,7 @@
                 android:hint="Número"
                 android:inputType="number"
                 android:padding="12dp"
+                android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
         <TextView
@@ -321,6 +341,7 @@
                 android:hint="Complemento"
                 android:inputType="textCapSentences"
                 android:padding="12dp"
+                android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
         <TextView
@@ -357,6 +378,7 @@
                 android:hint="Cidade"
                 android:inputType="textCapWords"
                 android:padding="12dp"
+                android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
         <TextView
@@ -376,6 +398,7 @@
                 android:hint="Bairro"
                 android:inputType="textCapWords"
                 android:padding="12dp"
+                android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
         <TextView
@@ -396,16 +419,19 @@
                 android:inputType="number"
                 android:maxLength="9"
                 android:padding="12dp"
+                android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
+        <!-- Botões no modo Visualização -->
         <LinearLayout
+                android:id="@+id/ll_acoes_visualizacao"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:orientation="horizontal">
 
             <Button
-                    android:id="@+id/bt_editar"
+                    android:id="@+id/bt_habilitar_edicao"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
@@ -422,6 +448,36 @@
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_red"
                     android:text="Excluir"
+                    android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- Botões no modo Edição -->
+        <LinearLayout
+                android:id="@+id/ll_acoes_edicao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+            <Button
+                    android:id="@+id/bt_salvar_edicao"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/button_corner_purple"
+                    android:text="Salvar"
+                    android:textColor="#FFFFFF" />
+
+            <Button
+                    android:id="@+id/bt_cancelar_edicao"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/button_corner_red"
+                    android:text="Cancelar"
                     android:textColor="#FFFFFF" />
         </LinearLayout>
 

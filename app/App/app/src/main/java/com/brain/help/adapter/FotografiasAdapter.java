@@ -13,13 +13,9 @@ import androidx.annotation.Nullable;
 
 import com.brain.help.R;
 import com.brain.help.model.dto.fotografia.FotografiaResponseDTO;
-import com.brain.help.util.BitmapUtils;
+import com.brain.help.util.AppUtils;
 
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 public class FotografiasAdapter extends ArrayAdapter<FotografiaResponseDTO> {
 
@@ -54,40 +50,16 @@ public class FotografiasAdapter extends ArrayAdapter<FotografiaResponseDTO> {
         }
 
         if (fotografia != null) {
-            String dataFormatada = converterIsoParaBr(fotografia.getData());
+            String dataFormatada = AppUtils.converterDataIsoParaBr(fotografia.getData());
             String titulo = dataFormatada.isEmpty()
                     ? fotografia.getLugar()
                     : fotografia.getLugar() + " - " + dataFormatada;
 
             holder.tvTitulo.setText(titulo);
             holder.tvLembrancas.setText(fotografia.getLembrancas());
-
-            if (fotografia.getFoto() != null && !fotografia.getFoto().isEmpty()) {
-                try {
-                    holder.ivFoto.setImageBitmap(BitmapUtils.base64ToBitmap(fotografia.getFoto()));
-                } catch (Exception e) {
-                    holder.ivFoto.setImageResource(R.drawable.sem_foto);
-                }
-            } else {
-                holder.ivFoto.setImageResource(R.drawable.sem_foto);
-            }
+            AppUtils.carregarImagemBase64(holder.ivFoto, fotografia.getFoto());
         }
 
         return convertView;
-    }
-
-    private String converterIsoParaBr(String dataIso) {
-        if (dataIso == null || dataIso.isEmpty()) {
-            return "";
-        }
-        String apenasData = dataIso.length() >= 10 ? dataIso.substring(0, 10) : dataIso;
-        SimpleDateFormat entrada = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
-        SimpleDateFormat saida = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
-        try {
-            Date date = entrada.parse(apenasData);
-            return date != null ? saida.format(date) : dataIso;
-        } catch (ParseException e) {
-            return dataIso;
-        }
     }
 }

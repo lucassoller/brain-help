@@ -16,13 +16,11 @@ import com.brain.help.model.Card;
 import com.brain.help.model.dto.desempenho.DesempenhoDTO;
 import com.brain.help.model.enumerated.AvaliacaoDesempenho;
 import com.brain.help.service.DesempenhoService;
-import com.brain.help.util.MyErrorMessage;
+import com.brain.help.util.AppUtils;
 import com.brain.help.util.RetrofitUtils;
-import com.google.gson.Gson;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Locale;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -193,7 +191,6 @@ public class JogoDaMemoriaActivity extends BaseActivity {
         desempenhoDTO.setAtividade(atividade.getNome());
 
         long segundos = (SystemClock.elapsedRealtime() - cronometro.getBase()) / 1000;
-
         desempenhoDTO.setTempoSegundos((int) segundos);
 
         int pontuacaoMaxima = atividade.getPontuacaoTotal();
@@ -225,30 +222,11 @@ public class JogoDaMemoriaActivity extends BaseActivity {
         new AlertDialog.Builder(JogoDaMemoriaActivity.this)
                 .setTitle("Desempenho")
                 .setMessage("Você obteve " + pontuacao + " pontos em "
-                        + formatarTempo(desempenhoDTO.getTempoSegundos())
+                        + AppUtils.formatarTempoExtenso(desempenhoDTO.getTempoSegundos())
                         + " e uma avaliação " + desempenhoDTO.getAvaliacaoDesempenho().toString()
                         + " na atividade " + atividade.getNome())
                 .setPositiveButton("Fechar", null)
                 .show();
-    }
-
-    private String formatarTempo(Integer tempoSegundos) {
-        if (tempoSegundos == null) {
-            return "-";
-        }
-        int min = tempoSegundos / 60;
-        int seg = tempoSegundos % 60;
-
-        String textoMin = min + (min == 1 ? " minuto" : " minutos");
-        String textoSeg = seg + (seg == 1 ? " segundo" : " segundos");
-
-        if (min > 0 && seg > 0) {
-            return textoMin + " e " + textoSeg;
-        }
-        if (min > 0) {
-            return textoMin;
-        }
-        return textoSeg;
     }
 
     private void cadastrarDesempenho() {
@@ -257,18 +235,7 @@ public class JogoDaMemoriaActivity extends BaseActivity {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if (!response.isSuccessful()) {
-                    try {
-                        if (response.errorBody() != null) {
-                            Gson gson = new Gson();
-                            MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                            if (message != null && message.getMessage() != null) {
-                                Toast.makeText(JogoDaMemoriaActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
-                                return;
-                            }
-                        }
-                    } catch (Exception ignored) {
-                    }
-                    Toast.makeText(JogoDaMemoriaActivity.this, "Erro ao salvar desempenho (" + response.code() + ")", Toast.LENGTH_SHORT).show();
+                    AppUtils.exibirErroApi(JogoDaMemoriaActivity.this, response, "Erro ao salvar desempenho");
                 }
             }
 

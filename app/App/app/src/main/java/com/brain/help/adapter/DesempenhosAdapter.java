@@ -13,12 +13,9 @@ import androidx.annotation.Nullable;
 import com.brain.help.R;
 import com.brain.help.model.dto.desempenho.DesempenhoResponseDTO;
 import com.brain.help.model.enumerated.AvaliacaoDesempenho;
+import com.brain.help.util.AppUtils;
 
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 public class DesempenhosAdapter extends ArrayAdapter<DesempenhoResponseDTO> {
 
@@ -59,31 +56,12 @@ public class DesempenhosAdapter extends ArrayAdapter<DesempenhoResponseDTO> {
         if (desempenho != null) {
             holder.tvAtividade.setText("Atividade: " + desempenho.getAtividade());
             holder.tvPontuacao.setText("Pontuação: " + desempenho.getPontuacao() + " pontos");
-            holder.tvTempo.setText("Tempo: " + formatarTempo(desempenho.getTempoSegundos()));
+            holder.tvTempo.setText("Tempo: " + AppUtils.formatarTempoExtenso(desempenho.getTempoSegundos()));
             holder.tvDesempenho.setText("Desempenho: " + formatarAvaliacao(desempenho.getAvaliacaoDesempenho()));
-            holder.tvDataRealizacao.setText("Data: " + formatarDataIso(desempenho.getDataRealizacao()));
+            holder.tvDataRealizacao.setText("Data: " + AppUtils.formatarDataHoraIso(desempenho.getDataRealizacao()));
         }
 
         return convertView;
-    }
-
-    private String formatarTempo(Integer tempoSegundos) {
-        if (tempoSegundos == null) {
-            return "-";
-        }
-        int min = tempoSegundos / 60;
-        int seg = tempoSegundos % 60;
-
-        String textoMin = min + (min == 1 ? " minuto" : " minutos");
-        String textoSeg = seg + (seg == 1 ? " segundo" : " segundos");
-
-        if (min > 0 && seg > 0) {
-            return textoMin + " e " + textoSeg;
-        }
-        if (min > 0) {
-            return textoMin;
-        }
-        return textoSeg;
     }
 
     private String formatarAvaliacao(AvaliacaoDesempenho avaliacao) {
@@ -99,21 +77,6 @@ public class DesempenhosAdapter extends ArrayAdapter<DesempenhoResponseDTO> {
                 return "Ruim";
             default:
                 return avaliacao.toString();
-        }
-    }
-
-    private String formatarDataIso(String dataIso) {
-        if (dataIso == null || dataIso.isEmpty()) {
-            return "";
-        }
-        String limpo = dataIso.length() >= 19 ? dataIso.substring(0, 19) : dataIso;
-        SimpleDateFormat entrada = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault());
-        SimpleDateFormat saida = new SimpleDateFormat("dd/MM/yyyy HH:mm", new Locale("pt", "BR"));
-        try {
-            Date date = entrada.parse(limpo);
-            return date != null ? saida.format(date) : dataIso;
-        } catch (ParseException e) {
-            return dataIso;
         }
     }
 }

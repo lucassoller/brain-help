@@ -1,17 +1,18 @@
 package com.brain.help.activity;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.brain.help.R;
@@ -21,11 +22,10 @@ import com.brain.help.model.dto.endereco.EnderecoDTO;
 import com.brain.help.model.enumerated.EstagioAlzheimer;
 import com.brain.help.model.enumerated.Sexo;
 import com.brain.help.service.DependenteService;
+import com.brain.help.util.AppUtils;
 import com.brain.help.util.BitmapUtils;
 import com.brain.help.util.ImagePickerUtils;
-import com.brain.help.util.MyErrorMessage;
 import com.brain.help.util.RetrofitUtils;
-import com.google.gson.Gson;
 import com.mobsandgeeks.saripaar.ValidationError;
 import com.mobsandgeeks.saripaar.Validator;
 import com.mobsandgeeks.saripaar.annotation.Checked;
@@ -33,11 +33,7 @@ import com.mobsandgeeks.saripaar.annotation.Email;
 import com.mobsandgeeks.saripaar.annotation.NotEmpty;
 
 import java.io.File;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 import retrofit2.Call;
@@ -45,6 +41,9 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class TelaPerfilActivity extends BaseActivity implements Validator.ValidationListener {
+
+    private TextView tvTituloPerfil;
+    private TextView tvDicaFoto;
 
     @NotEmpty(message = "Nome é obrigatório")
     private EditText etNome;
@@ -92,8 +91,16 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
 
     private EditText etCep;
 
-    private Button btEditar;
+    private Button btHabilitarEdicao;
     private Button btExcluir;
+    private Button btSalvarEdicao;
+    private Button btCancelarEdicao;
+
+    private LinearLayout llAcoesVisualizacao;
+    private LinearLayout llAcoesEdicao;
+
+    private boolean editando = false;
+    private DependenteResponseDTO dependenteResponseAtual;
     private DependenteDTO dependenteDto;
     private Validator validator;
 
@@ -116,26 +123,41 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         this.spEstados.setAdapter(adapter);
 
-        this.aplicarMascaraData(this.etDataNascimento);
-        this.aplicarMascaraData(this.etDataDiagnostico);
-        this.aplicarMascaraTelefone(this.etTelefone);
-        this.aplicarMascaraCep(this.etCep);
+        AppUtils.aplicarMascaraData(this.etDataNascimento);
+        AppUtils.aplicarMascaraData(this.etDataDiagnostico);
+        AppUtils.aplicarMascaraTelefone(this.etTelefone);
+        AppUtils.aplicarMascaraCep(this.etCep);
 
-        this.btEditar.setOnClickListener(view -> validator.validate());
-        this.btExcluir.setOnClickListener(view -> excluir());
+        this.ativarModoVisualizacao();
+
+        this.btHabilitarEdicao.setOnClickListener(view -> ativarModoEdicao());
+        this.btSalvarEdicao.setOnClickListener(view -> validator.validate());
+        this.btCancelarEdicao.setOnClickListener(view -> {
+            this.foto = null;
+            if (this.dependenteResponseAtual != null) {
+                this.preencherCampos(this.dependenteResponseAtual);
+            }
+            this.ativarModoVisualizacao();
+        });
+        this.btExcluir.setOnClickListener(view -> confirmarExclusao());
 
         this.rgEstagio.setOnCheckedChangeListener((radioGroup, i) -> rbEstagioSelecionado = findViewById(i));
         this.rgSexo.setOnCheckedChangeListener((radioGroup, i) -> rbSexoSelecionado = findViewById(i));
 
         this.ivFoto.setOnClickListener(view -> {
-            Intent i = ImagePickerUtils.getPickImageIntent(TelaPerfilActivity.this);
-            startActivityForResult(i, ImagePickerUtils.PICK_FOTO_FROM_AVATAR);
+            if (editando) {
+                Intent i = ImagePickerUtils.getPickImageIntent(TelaPerfilActivity.this);
+                startActivityForResult(i, ImagePickerUtils.PICK_FOTO_FROM_AVATAR);
+            }
         });
 
         getDependente();
     }
 
     private void inicializaComponentes() {
+        this.tvTituloPerfil = findViewById(R.id.tv_titulo_perfil);
+        this.tvDicaFoto = findViewById(R.id.tv_dica_foto);
+
         this.etNome = findViewById(R.id.et_nome);
         this.etSobrenome = findViewById(R.id.et_sobrenome);
         this.etEmail = findViewById(R.id.et_email);
@@ -151,8 +173,15 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
         this.etCidade = findViewById(R.id.et_cidade);
         this.etBairro = findViewById(R.id.et_bairro);
         this.etCep = findViewById(R.id.et_cep);
-        this.btEditar = findViewById(R.id.bt_editar);
+
+        this.btHabilitarEdicao = findViewById(R.id.bt_habilitar_edicao);
         this.btExcluir = findViewById(R.id.bt_excluir);
+        this.btSalvarEdicao = findViewById(R.id.bt_salvar_edicao);
+        this.btCancelarEdicao = findViewById(R.id.bt_cancelar_edicao);
+
+        this.llAcoesVisualizacao = findViewById(R.id.ll_acoes_visualizacao);
+        this.llAcoesEdicao = findViewById(R.id.ll_acoes_edicao);
+
         this.spEstados = findViewById(R.id.sp_estados);
         this.ivFoto = findViewById(R.id.iv_foto);
 
@@ -160,127 +189,67 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
         validator.setValidationListener(this);
     }
 
-    private void aplicarMascaraData(EditText editText) {
-        editText.addTextChangedListener(new TextWatcher() {
-            private boolean isUpdating = false;
+    private void ativarModoVisualizacao() {
+        this.editando = false;
+        this.tvTituloPerfil.setText("Meu Perfil");
+        this.tvDicaFoto.setVisibility(View.GONE);
+        this.setCamposEditaveis(false);
 
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (isUpdating) return;
-
-                String digits = s.toString().replaceAll("[^\\d]", "");
-                if (digits.length() > 8) {
-                    digits = digits.substring(0, 8);
-                }
-
-                StringBuilder formatted = new StringBuilder();
-                for (int i = 0; i < digits.length(); i++) {
-                    if (i == 2 || i == 4) {
-                        formatted.append('/');
-                    }
-                    formatted.append(digits.charAt(i));
-                }
-
-                isUpdating = true;
-                editText.setText(formatted.toString());
-                editText.setSelection(formatted.length());
-                isUpdating = false;
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-            }
-        });
+        this.llAcoesVisualizacao.setVisibility(View.VISIBLE);
+        this.llAcoesEdicao.setVisibility(View.GONE);
     }
 
-    private void aplicarMascaraTelefone(EditText editText) {
-        editText.addTextChangedListener(new TextWatcher() {
-            private boolean isUpdating = false;
+    private void ativarModoEdicao() {
+        this.editando = true;
+        this.tvTituloPerfil.setText("Editar Perfil");
+        this.tvDicaFoto.setVisibility(View.VISIBLE);
+        this.setCamposEditaveis(true);
 
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (isUpdating) return;
-
-                String digits = s.toString().replaceAll("[^\\d]", "");
-                if (digits.length() > 11) {
-                    digits = digits.substring(0, 11);
-                }
-
-                StringBuilder formatted = new StringBuilder();
-                int len = digits.length();
-
-                if (len > 0) {
-                    formatted.append('(');
-                    formatted.append(digits.substring(0, Math.min(2, len)));
-                }
-                if (len > 2) {
-                    formatted.append(") ");
-                    int splitIndex = (len <= 10) ? 6 : 7;
-                    formatted.append(digits.substring(2, Math.min(splitIndex, len)));
-                    if (len > splitIndex) {
-                        formatted.append('-');
-                        formatted.append(digits.substring(splitIndex));
-                    }
-                }
-
-                isUpdating = true;
-                editText.setText(formatted.toString());
-                editText.setSelection(formatted.length());
-                isUpdating = false;
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-            }
-        });
+        this.llAcoesVisualizacao.setVisibility(View.GONE);
+        this.llAcoesEdicao.setVisibility(View.VISIBLE);
     }
 
-    private void aplicarMascaraCep(EditText editText) {
-        editText.addTextChangedListener(new TextWatcher() {
-            private boolean isUpdating = false;
+    private void setCamposEditaveis(boolean editavel) {
+        this.etNome.setEnabled(editavel);
+        this.etSobrenome.setEnabled(editavel);
+        this.etEmail.setEnabled(false); // Email não é alterado na edição de perfil
+        this.etDataNascimento.setEnabled(editavel);
+        this.etTelefone.setEnabled(editavel);
+        this.etDataDiagnostico.setEnabled(editavel);
+        this.etChaveSeguranca.setEnabled(editavel);
 
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
+        this.etLogradouro.setEnabled(editavel);
+        this.etNumero.setEnabled(editavel);
+        if (this.etComplemento != null) {
+            this.etComplemento.setEnabled(editavel);
+        }
+        this.etCidade.setEnabled(editavel);
+        this.etBairro.setEnabled(editavel);
+        this.etCep.setEnabled(editavel);
+        this.spEstados.setEnabled(editavel);
 
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (isUpdating) return;
+        for (int i = 0; i < rgEstagio.getChildCount(); i++) {
+            rgEstagio.getChildAt(i).setEnabled(editavel);
+        }
+        for (int i = 0; i < rgSexo.getChildCount(); i++) {
+            rgSexo.getChildAt(i).setEnabled(editavel);
+        }
 
-                String digits = s.toString().replaceAll("[^\\d]", "");
-                if (digits.length() > 8) {
-                    digits = digits.substring(0, 8);
-                }
-
-                StringBuilder formatted = new StringBuilder();
-                for (int i = 0; i < digits.length(); i++) {
-                    if (i == 5) {
-                        formatted.append('-');
-                    }
-                    formatted.append(digits.charAt(i));
-                }
-
-                isUpdating = true;
-                editText.setText(formatted.toString());
-                editText.setSelection(formatted.length());
-                isUpdating = false;
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-            }
-        });
+        this.etNome.setError(null);
+        this.etSobrenome.setError(null);
+        this.etDataNascimento.setError(null);
+        this.etTelefone.setError(null);
+        this.etDataDiagnostico.setError(null);
+        this.etLogradouro.setError(null);
+        this.etNumero.setError(null);
+        this.etCidade.setError(null);
+        this.etBairro.setError(null);
+        this.etCep.setError(null);
     }
 
     private void preencherCampos(DependenteResponseDTO responseDto) {
+        this.dependenteResponseAtual = responseDto;
+
         dependenteDto = new DependenteDTO();
         dependenteDto.setId(responseDto.getId());
         dependenteDto.setNome(responseDto.getNome());
@@ -293,19 +262,14 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
         dependenteDto.setEstagioAlzheimer(responseDto.getEstagioAlzheimer());
         dependenteDto.setChaveSeguranca(responseDto.getChaveSeguranca());
 
-        if (responseDto.getFoto() != null && !responseDto.getFoto().isEmpty()) {
-            try {
-                ivFoto.setImageBitmap(BitmapUtils.base64ToBitmap(responseDto.getFoto()));
-            } catch (Exception ignored) {
-            }
-        }
+        AppUtils.carregarImagemBase64(ivFoto, responseDto.getFoto(), R.drawable.add_photo);
 
         this.etNome.setText(responseDto.getNome());
         this.etSobrenome.setText(responseDto.getSobrenome());
         this.etEmail.setText(responseDto.getEmail());
         this.etTelefone.setText(responseDto.getTelefone());
-        this.etDataNascimento.setText(converterIsoParaBr(responseDto.getDataNascimento()));
-        this.etDataDiagnostico.setText(converterIsoParaBr(responseDto.getDataDiagnostico()));
+        this.etDataNascimento.setText(AppUtils.converterDataIsoParaBr(responseDto.getDataNascimento()));
+        this.etDataDiagnostico.setText(AppUtils.converterDataIsoParaBr(responseDto.getDataDiagnostico()));
         this.etChaveSeguranca.setText(responseDto.getChaveSeguranca() != null ? responseDto.getChaveSeguranca() : "");
 
         if (responseDto.getSexo() != null) {
@@ -351,8 +315,8 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
             if (enderecoDto.getNumero() != null) {
                 this.etNumero.setText(String.valueOf(enderecoDto.getNumero()));
             }
-            if (this.etComplemento != null && enderecoDto.getComplemento() != null) {
-                this.etComplemento.setText(enderecoDto.getComplemento());
+            if (this.etComplemento != null) {
+                this.etComplemento.setText(enderecoDto.getComplemento() != null ? enderecoDto.getComplemento() : "");
             }
             this.etCidade.setText(enderecoDto.getCidade());
             this.etBairro.setText(enderecoDto.getBairro());
@@ -371,13 +335,13 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
 
     @Override
     public void onValidationSucceeded() {
-        String dataNascIso = converterBrParaIso(etDataNascimento.getText().toString().trim());
+        String dataNascIso = AppUtils.converterDataBrParaIso(etDataNascimento.getText().toString().trim());
         if (dataNascIso == null) {
             etDataNascimento.setError("Data inválida. Use dd/MM/aaaa");
             return;
         }
 
-        String dataDiagIso = converterBrParaIso(etDataDiagnostico.getText().toString().trim());
+        String dataDiagIso = AppUtils.converterDataBrParaIso(etDataDiagnostico.getText().toString().trim());
         if (dataDiagIso == null) {
             etDataDiagnostico.setError("Data inválida. Use dd/MM/aaaa");
             return;
@@ -446,38 +410,12 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
         }
 
         if (foto != null) {
-            dependenteDto.setFoto(BitmapUtils.bitmapToBase64(foto));
+            dependenteDto.setFoto(AppUtils.bitmapParaBase64(foto));
         } else {
             dependenteDto.setFoto(null);
         }
 
         editar();
-    }
-
-    private String converterBrParaIso(String dataBr) {
-        SimpleDateFormat formatoEntrada = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
-        formatoEntrada.setLenient(false);
-        SimpleDateFormat formatoSaida = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
-        try {
-            Date data = formatoEntrada.parse(dataBr);
-            return data != null ? formatoSaida.format(data) : null;
-        } catch (ParseException e) {
-            return null;
-        }
-    }
-
-    private String converterIsoParaBr(String dataIso) {
-        if (dataIso == null || dataIso.isEmpty()) {
-            return "";
-        }
-        SimpleDateFormat formatoEntrada = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
-        SimpleDateFormat formatoSaida = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
-        try {
-            Date data = formatoEntrada.parse(dataIso);
-            return data != null ? formatoSaida.format(data) : dataIso;
-        } catch (ParseException e) {
-            return dataIso;
-        }
     }
 
     @Override
@@ -515,8 +453,11 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if (response.isSuccessful()) {
                     Toast.makeText(TelaPerfilActivity.this, "Edição concluída!", Toast.LENGTH_SHORT).show();
+                    foto = null;
+                    ativarModoVisualizacao();
+                    getDependente();
                 } else {
-                    exibirErroApi(response);
+                    AppUtils.exibirErroApi(TelaPerfilActivity.this, response, "Erro ao editar perfil");
                 }
             }
 
@@ -527,16 +468,25 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
         });
     }
 
+    private void confirmarExclusao() {
+        new AlertDialog.Builder(this)
+                .setTitle("Excluir conta")
+                .setMessage("Tem certeza que deseja excluir sua conta permanentemente?")
+                .setPositiveButton("Excluir", (dialog, which) -> excluir())
+                .setNegativeButton("Cancelar", null)
+                .show();
+    }
+
     private void excluir() {
         DependenteService dependenteService = RetrofitUtils.retrofit.create(DependenteService.class);
         dependenteService.deletarLogado().enqueue(new Callback<>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if (response.isSuccessful()) {
-                    Toast.makeText(TelaPerfilActivity.this, "Exclusão concluída!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(TelaPerfilActivity.this, "Conta excluída com sucesso!", Toast.LENGTH_SHORT).show();
                     limparSessaoESair();
                 } else {
-                    exibirErroApi(response);
+                    AppUtils.exibirErroApi(TelaPerfilActivity.this, response, "Erro ao excluir conta");
                 }
             }
 
@@ -548,14 +498,19 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
     }
 
     private void getDependente() {
+        btHabilitarEdicao.setEnabled(false);
+        btExcluir.setEnabled(false);
+
         DependenteService dependenteService = RetrofitUtils.retrofit.create(DependenteService.class);
         dependenteService.buscarLogado().enqueue(new Callback<>() {
             @Override
             public void onResponse(Call<DependenteResponseDTO> call, Response<DependenteResponseDTO> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     preencherCampos(response.body());
+                    btHabilitarEdicao.setEnabled(true);
+                    btExcluir.setEnabled(true);
                 } else {
-                    exibirErroApi(response);
+                    AppUtils.exibirErroApi(TelaPerfilActivity.this, response, "Erro ao carregar perfil");
                 }
             }
 
@@ -564,21 +519,6 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
                 Toast.makeText(getApplicationContext(), "Erro ao carregar perfil: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
-    }
-
-    private void exibirErroApi(Response<?> response) {
-        try {
-            if (response.errorBody() != null) {
-                Gson gson = new Gson();
-                MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                if (message != null && message.getMessage() != null) {
-                    Toast.makeText(TelaPerfilActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
-                    return;
-                }
-            }
-        } catch (Exception ignored) {
-        }
-        Toast.makeText(TelaPerfilActivity.this, "Erro na requisição (" + response.code() + ")", Toast.LENGTH_SHORT).show();
     }
 
     private void limparSessaoESair() {

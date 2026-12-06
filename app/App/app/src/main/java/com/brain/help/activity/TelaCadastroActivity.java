@@ -3,10 +3,6 @@ package com.brain.help.activity;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.text.method.HideReturnsTransformationMethod;
-import android.text.method.PasswordTransformationMethod;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -28,11 +24,10 @@ import com.brain.help.model.dto.login.LoginResponseDTO;
 import com.brain.help.model.enumerated.EstagioAlzheimer;
 import com.brain.help.model.enumerated.Sexo;
 import com.brain.help.service.AuthService;
+import com.brain.help.util.AppUtils;
 import com.brain.help.util.BitmapUtils;
 import com.brain.help.util.ImagePickerUtils;
-import com.brain.help.util.MyErrorMessage;
 import com.brain.help.util.RetrofitUtils;
-import com.google.gson.Gson;
 import com.mobsandgeeks.saripaar.ValidationError;
 import com.mobsandgeeks.saripaar.Validator;
 import com.mobsandgeeks.saripaar.annotation.Checked;
@@ -42,11 +37,7 @@ import com.mobsandgeeks.saripaar.annotation.NotEmpty;
 import com.mobsandgeeks.saripaar.annotation.Password;
 
 import java.io.File;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 import retrofit2.Call;
@@ -74,8 +65,6 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
 
     private ImageView ivToggleSenha;
     private ImageView ivToggleConfirmarSenha;
-    private boolean senhaVisivel = false;
-    private boolean confirmarSenhaVisivel = false;
 
     @NotEmpty(message = "Data de nascimento é obrigatória")
     private EditText etDataNascimento;
@@ -137,11 +126,12 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         this.spEstados.setAdapter(adapter);
 
-        this.configurarOlhinhos();
-        this.aplicarMascaraData(this.etDataNascimento);
-        this.aplicarMascaraData(this.etDataDiagnostico);
-        this.aplicarMascaraTelefone(this.etTelefone);
-        this.aplicarMascaraCep(this.etCep);
+        AppUtils.configurarToggleSenha(this.etSenha, this.ivToggleSenha);
+        AppUtils.configurarToggleSenha(this.etConfirmarSenha, this.ivToggleConfirmarSenha);
+        AppUtils.aplicarMascaraData(this.etDataNascimento);
+        AppUtils.aplicarMascaraData(this.etDataDiagnostico);
+        AppUtils.aplicarMascaraTelefone(this.etTelefone);
+        AppUtils.aplicarMascaraCep(this.etCep);
 
         this.btCadastrar.setOnClickListener(view -> validator.validate());
 
@@ -191,172 +181,15 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
         validator.setValidationListener(this);
     }
 
-    private void configurarOlhinhos() {
-        this.ivToggleSenha.setOnClickListener(view -> {
-            int cursorPos = etSenha.getSelectionEnd();
-            senhaVisivel = !senhaVisivel;
-
-            if (senhaVisivel) {
-                etSenha.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
-                ivToggleSenha.setImageResource(R.drawable.eye2);
-            } else {
-                etSenha.setTransformationMethod(PasswordTransformationMethod.getInstance());
-                ivToggleSenha.setImageResource(R.drawable.eye);
-            }
-
-            if (cursorPos >= 0) {
-                etSenha.setSelection(cursorPos);
-            }
-        });
-
-        this.ivToggleConfirmarSenha.setOnClickListener(view -> {
-            int cursorPos = etConfirmarSenha.getSelectionEnd();
-            confirmarSenhaVisivel = !confirmarSenhaVisivel;
-
-            if (confirmarSenhaVisivel) {
-                etConfirmarSenha.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
-                ivToggleConfirmarSenha.setImageResource(R.drawable.eye2);
-            } else {
-                etConfirmarSenha.setTransformationMethod(PasswordTransformationMethod.getInstance());
-                ivToggleConfirmarSenha.setImageResource(R.drawable.eye);
-            }
-
-            if (cursorPos >= 0) {
-                etConfirmarSenha.setSelection(cursorPos);
-            }
-        });
-    }
-
-    private void aplicarMascaraData(EditText editText) {
-        editText.addTextChangedListener(new TextWatcher() {
-            private boolean isUpdating = false;
-
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (isUpdating) return;
-
-                String digits = s.toString().replaceAll("[^\\d]", "");
-                if (digits.length() > 8) {
-                    digits = digits.substring(0, 8);
-                }
-
-                StringBuilder formatted = new StringBuilder();
-                for (int i = 0; i < digits.length(); i++) {
-                    if (i == 2 || i == 4) {
-                        formatted.append('/');
-                    }
-                    formatted.append(digits.charAt(i));
-                }
-
-                isUpdating = true;
-                editText.setText(formatted.toString());
-                editText.setSelection(formatted.length());
-                isUpdating = false;
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-            }
-        });
-    }
-
-    private void aplicarMascaraTelefone(EditText editText) {
-        editText.addTextChangedListener(new TextWatcher() {
-            private boolean isUpdating = false;
-
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (isUpdating) return;
-
-                String digits = s.toString().replaceAll("[^\\d]", "");
-                if (digits.length() > 11) {
-                    digits = digits.substring(0, 11);
-                }
-
-                StringBuilder formatted = new StringBuilder();
-                int len = digits.length();
-
-                if (len > 0) {
-                    formatted.append('(');
-                    formatted.append(digits.substring(0, Math.min(2, len)));
-                }
-                if (len > 2) {
-                    formatted.append(") ");
-                    // Se tiver até 10 dígitos: (xx) xxxx-xxxx | Se tiver 11 dígitos: (xx) xxxxx-xxxx
-                    int splitIndex = (len <= 10) ? 6 : 7;
-                    formatted.append(digits.substring(2, Math.min(splitIndex, len)));
-                    if (len > splitIndex) {
-                        formatted.append('-');
-                        formatted.append(digits.substring(splitIndex));
-                    }
-                }
-
-                isUpdating = true;
-                editText.setText(formatted.toString());
-                editText.setSelection(formatted.length());
-                isUpdating = false;
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-            }
-        });
-    }
-
-    private void aplicarMascaraCep(EditText editText) {
-        editText.addTextChangedListener(new TextWatcher() {
-            private boolean isUpdating = false;
-
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (isUpdating) return;
-
-                String digits = s.toString().replaceAll("[^\\d]", "");
-                if (digits.length() > 8) {
-                    digits = digits.substring(0, 8);
-                }
-
-                StringBuilder formatted = new StringBuilder();
-                for (int i = 0; i < digits.length(); i++) {
-                    if (i == 5) {
-                        formatted.append('-');
-                    }
-                    formatted.append(digits.charAt(i));
-                }
-
-                isUpdating = true;
-                editText.setText(formatted.toString());
-                editText.setSelection(formatted.length());
-                isUpdating = false;
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-            }
-        });
-    }
-
     @Override
     public void onValidationSucceeded() {
-        String dataNascIso = converterDataParaIso(etDataNascimento.getText().toString().trim());
+        String dataNascIso = AppUtils.converterDataBrParaIso(etDataNascimento.getText().toString().trim());
         if (dataNascIso == null) {
             etDataNascimento.setError("Data inválida. Use dd/MM/aaaa");
             return;
         }
 
-        String dataDiagIso = converterDataParaIso(etDataDiagnostico.getText().toString().trim());
+        String dataDiagIso = AppUtils.converterDataBrParaIso(etDataDiagnostico.getText().toString().trim());
         if (dataDiagIso == null) {
             etDataDiagnostico.setError("Data inválida. Use dd/MM/aaaa");
             return;
@@ -426,22 +259,10 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
         dependenteDTO.setEnderecoDTO(enderecoDto);
 
         if (foto != null) {
-            dependenteDTO.setFoto(BitmapUtils.bitmapToBase64(foto));
+            dependenteDTO.setFoto(AppUtils.bitmapParaBase64(foto));
         }
 
         cadastrar();
-    }
-
-    private String converterDataParaIso(String dataBr) {
-        SimpleDateFormat formatoEntrada = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
-        formatoEntrada.setLenient(false);
-        SimpleDateFormat formatoSaida = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
-        try {
-            Date data = formatoEntrada.parse(dataBr);
-            return data != null ? formatoSaida.format(data) : null;
-        } catch (ParseException e) {
-            return null;
-        }
     }
 
     @Override
@@ -466,13 +287,13 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
                     Toast.makeText(TelaCadastroActivity.this, "Cadastrado com sucesso!", Toast.LENGTH_SHORT).show();
                     logar();
                 } else {
-                    exibirErroApi(response);
+                    AppUtils.exibirErroApi(TelaCadastroActivity.this, response, "Erro ao cadastrar");
                 }
             }
 
             @Override
             public void onFailure(Call<Void> call, Throwable t) {
-                Toast.makeText(getApplicationContext(), t.toString(), Toast.LENGTH_LONG).show();
+                Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
     }
@@ -490,30 +311,15 @@ public class TelaCadastroActivity extends AppCompatActivity implements Validator
                             startActivity(itTelaHome);
                             finish();
                         } else {
-                            exibirErroApi(response);
+                            AppUtils.exibirErroApi(TelaCadastroActivity.this, response, "Erro ao realizar login");
                         }
                     }
 
                     @Override
                     public void onFailure(Call<LoginResponseDTO> call, Throwable t) {
-                        Toast.makeText(getApplicationContext(), t.toString(), Toast.LENGTH_LONG).show();
+                        Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
                     }
                 });
-    }
-
-    private void exibirErroApi(Response<?> response) {
-        try {
-            if (response.errorBody() != null) {
-                Gson gson = new Gson();
-                MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                if (message != null && message.getMessage() != null) {
-                    Toast.makeText(TelaCadastroActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
-                    return;
-                }
-            }
-        } catch (Exception ignored) {
-        }
-        Toast.makeText(TelaCadastroActivity.this, "Erro na requisição (" + response.code() + ")", Toast.LENGTH_SHORT).show();
     }
 
     @Override
