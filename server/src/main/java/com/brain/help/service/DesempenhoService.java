@@ -83,9 +83,6 @@ public class DesempenhoService {
 
         entity.setAtividade(dto.getAtividade());
         entity.setPontuacao(dto.getPontuacao());
-        if (dto.getDataRealizacao() != null) {
-            entity.setDataRealizacao(dto.getDataRealizacao());
-        }
         entity.setAvaliacaoDesempenho(dto.getAvaliacaoDesempenho());
 
         Desempenho atualizado = desempenhoRepository.save(entity);

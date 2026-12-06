@@ -7,7 +7,6 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
-import java.time.LocalDateTime;
 
 @Data
 public class DesempenhoDTO {
@@ -19,8 +18,6 @@ public class DesempenhoDTO {
     @NotNull(message = "A pontuação é obrigatória")
     @Min(value = 0, message = "A pontuação não pode ser negativa")
     private Integer pontuacao;
-
-    private LocalDateTime dataRealizacao;
 
     @NotNull(message = "A avaliação de desempenho é obrigatória")
     private AvaliacaoDesempenho avaliacaoDesempenho;

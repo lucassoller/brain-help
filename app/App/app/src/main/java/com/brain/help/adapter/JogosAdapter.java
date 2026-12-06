@@ -1,9 +1,7 @@
 package com.brain.help.adapter;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,25 +10,26 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
 import com.brain.help.R;
 import com.brain.help.activity.JogoDaMemoriaActivity;
 import com.brain.help.model.Atividade;
+
 import java.util.List;
 
 public class JogosAdapter extends ArrayAdapter<Atividade> {
 
-    private Context context;
-    private Atividade atividade;
-    private AlertDialog alerta;
+    private final Context context;
 
-    public JogosAdapter(Context context, int resource, List<Atividade> jogos) {
+    public JogosAdapter(@NonNull Context context, int resource, @NonNull List<Atividade> jogos) {
         super(context, resource, jogos);
         this.context = context;
     }
 
-    private class ViewHolder{
+    private static class ViewHolder {
         TextView tvNome;
         Button btDescricao;
         ImageView ivFoto;
@@ -40,49 +39,38 @@ public class JogosAdapter extends ArrayAdapter<Atividade> {
     @Override
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
         ViewHolder holder;
-        atividade = getItem(position);
-        LayoutInflater mInflater = (LayoutInflater) context.getSystemService(Activity.LAYOUT_INFLATER_SERVICE);
-        if(convertView == null){
-            convertView = mInflater.inflate(R.layout.list_jogos, null);
+        final Atividade item = getItem(position);
+
+        if (convertView == null) {
+            convertView = LayoutInflater.from(context).inflate(R.layout.list_jogos, parent, false);
             holder = new ViewHolder();
             holder.tvNome = convertView.findViewById(R.id.tv_nome);
             holder.btDescricao = convertView.findViewById(R.id.bt_descricao);
             holder.ivFoto = convertView.findViewById(R.id.iv_foto);
             convertView.setTag(holder);
-        }else{
+        } else {
             holder = (ViewHolder) convertView.getTag();
         }
 
-        holder.tvNome.setText(atividade.getNome());
-        holder.btDescricao.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                showDialog();
-            }
-        });
+        if (item != null) {
+            holder.tvNome.setText(item.getNome());
+            holder.btDescricao.setOnClickListener(view -> showDialog(item));
 
-        holder.ivFoto.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
+            holder.ivFoto.setOnClickListener(view -> {
                 Intent itTelaJogo = new Intent(context, JogoDaMemoriaActivity.class);
-                itTelaJogo.putExtra("atividade", atividade);
+                itTelaJogo.putExtra("atividade", item);
                 context.startActivity(itTelaJogo);
-            }
-        });
+            });
+        }
+
         return convertView;
     }
 
-    private void showDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setTitle(atividade.getNome());
-        builder.setMessage(atividade.getDescricao()+"\n\n"+"Pontuação total: "+atividade.getPontuacaoTotal() + " pontos");
-        builder.setPositiveButton("Fechar", new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface arg0, int arg1) {
-
-            }
-        });
-
-        alerta = builder.create();
-        alerta.show();
+    private void showDialog(Atividade atividade) {
+        new AlertDialog.Builder(context)
+                .setTitle(atividade.getNome())
+                .setMessage(atividade.getDescricao() + "\n\nPontuação total: " + atividade.getPontuacaoTotal() + " pontos")
+                .setPositiveButton("Fechar", null)
+                .show();
     }
 }
