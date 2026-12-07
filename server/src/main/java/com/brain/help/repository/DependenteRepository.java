@@ -12,8 +12,6 @@ public interface DependenteRepository extends JpaRepository<Dependente, Long>{
 
 	boolean existsByEmail(String email);
 
-	boolean existsByEmailAndIdNot(String email, Long id);
-
 	List<Dependente> findByMedicoIdOrderByNomeAsc(Long medicoId);
 
 	Dependente findByIdAndMedicoId(Long id, Long medicoId);
@@ -47,4 +45,12 @@ public interface DependenteRepository extends JpaRepository<Dependente, Long>{
         ORDER BY d.nome ASC
     """)
 	List<Dependente> buscarVinculadosPorNomeOuEmail(@Param("medicoId") Long medicoId, @Param("termo") String termo);
+
+	@Query("""
+    SELECT d FROM Dependente d
+    LEFT JOIN FETCH d.medico m
+    LEFT JOIN FETCH m.enderecoConsultorio
+    WHERE d.id = :id
+""")
+	Optional<Dependente> buscarComMedicoPorId(@Param("id") Long id);
 }

@@ -31,7 +31,6 @@ public class DependenteService {
 
     private final DependenteRepository dependenteRepository;
     private final EnderecoRepository enderecoRepository;
-    private final EnderecoService enderecoService;
     private final EnderecoMapper enderecoMapper;
     private final UsuarioLogadoService usuarioLogadoService;
     private final PasswordEncoder passwordEncoder;
@@ -135,9 +134,11 @@ public class DependenteService {
 
     @Transactional(readOnly = true)
     public MedicoResponseDTO buscarMeuMedico() {
-        Dependente dependenteLogado = usuarioLogadoService.getDependenteLogado();
-        Medico medico = dependenteLogado.getMedico();
+        Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
+        Dependente dependenteLogado = dependenteRepository.buscarComMedicoPorId(dependenteId)
+                .orElseThrow(() -> new NotFoundException("Dependente não encontrado"));
 
+        Medico medico = dependenteLogado.getMedico();
         if (medico == null) {
             return null;
         }

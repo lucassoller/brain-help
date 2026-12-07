@@ -71,7 +71,7 @@ public class MedicoController {
 		return ResponseEntity.noContent().build();
 	}
 
-	@GetMapping("/meu-medico")
+	@GetMapping("/buscar/meu-medico")
 	public ResponseEntity<MedicoResponseDTO> buscarMeuMedico() {
 		return ResponseEntity.ok(dependenteService.buscarMeuMedico());
 	}

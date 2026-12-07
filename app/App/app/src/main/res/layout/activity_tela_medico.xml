@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                xmlns:tools="http://schemas.android.com/tools"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#B9E5FF"
+                tools:context=".activity.TelaMedicoActivity">
+
+    <!-- Cabeçalho padrão -->
+    <LinearLayout
+            android:id="@+id/layout_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/border"
+            android:orientation="vertical"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp">
+
+        <TextView
+                android:id="@+id/tv_titulo_tela"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Meu Médico"
+                android:textAlignment="center"
+                android:textColor="#000000"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Estado vazio (quando não há médico vinculado) -->
+    <LinearLayout
+            android:id="@+id/ll_sem_medico"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@id/layout_header"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="32dp"
+            android:visibility="gone">
+
+        <ImageView
+                android:layout_width="110dp"
+                android:layout_height="110dp"
+                android:contentDescription="Sem médico vinculado"
+                android:src="@drawable/staff" />
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:text="Nenhum médico vinculado"
+                android:textColor="#000000"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="Peça ao seu médico ou responsável para realizar o vínculo pelo portal médico usando seu e-mail cadastrado."
+                android:textColor="#333333"
+                android:textSize="16sp" />
+    </LinearLayout>
+
+    <!-- Conteúdo com os dados do médico -->
+    <ScrollView
+            android:id="@+id/sv_dados_medico"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@id/layout_header"
+            android:fillViewport="true"
+            android:visibility="gone">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="24dp"
+                android:paddingTop="24dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="32dp">
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/iv_foto_medico"
+                    android:layout_width="140dp"
+                    android:layout_height="140dp"
+                    android:layout_gravity="center_horizontal"
+                    android:background="@drawable/image_corner"
+                    android:padding="4dp"
+                    android:src="@drawable/staff" />
+
+            <TextView
+                    android:id="@+id/tv_nome_medico"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center"
+                    android:textColor="#000000"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    tools:text="Dr. Carlos Andrade" />
+
+            <TextView
+                    android:id="@+id/tv_especializacao_medico"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:textColor="#222222"
+                    android:textSize="17sp"
+                    tools:text="Neurologia" />
+
+            <!-- Card Contato -->
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:background="#FFFFFF"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Contato"
+                        android:textColor="#000000"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Telefone"
+                        android:textColor="#555555"
+                        android:textSize="14sp" />
+
+                <TextView
+                        android:id="@+id/tv_telefone_medico"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="#000000"
+                        android:textSize="17sp"
+                        tools:text="(51) 99999-9999" />
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="E-mail"
+                        android:textColor="#555555"
+                        android:textSize="14sp" />
+
+                <TextView
+                        android:id="@+id/tv_email_medico"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="#000000"
+                        android:textSize="17sp"
+                        tools:text="carlos.neuro@clinica.com" />
+
+                <Button
+                        android:id="@+id/bt_ligar_medico"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/button_corner_purple"
+                        android:text="Ligar para o médico"
+                        android:textColor="#FFFFFF" />
+            </LinearLayout>
+
+            <!-- Card Consultório -->
+            <LinearLayout
+                    android:id="@+id/ll_card_consultorio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:background="#FFFFFF"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Consultório"
+                        android:textColor="#000000"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                <TextView
+                        android:id="@+id/tv_endereco_linha1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:textColor="#000000"
+                        android:textSize="17sp"
+                        tools:text="Av. Independência, 1200 - Sala 405" />
+
+                <TextView
+                        android:id="@+id/tv_endereco_linha2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="#333333"
+                        android:textSize="16sp"
+                        tools:text="Bairro Independência - Porto Alegre/RS" />
+
+                <TextView
+                        android:id="@+id/tv_endereco_cep"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="#555555"
+                        android:textSize="15sp"
+                        tools:text="CEP: 90035-072" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+</RelativeLayout>
