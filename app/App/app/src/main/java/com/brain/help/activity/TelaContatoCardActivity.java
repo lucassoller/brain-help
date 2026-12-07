@@ -1,34 +1,37 @@
 package com.brain.help.activity;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.RadioButton;
+import android.widget.LinearLayout;
 import android.widget.RadioGroup;
-import android.widget.RelativeLayout;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.appcompat.widget.SwitchCompat;
+
 import com.brain.help.R;
-import com.brain.help.model.dto.endereco.EnderecoDTO;
-import com.brain.help.model.Vinculo;
+import com.brain.help.model.dto.vinculo.VinculoDTO;
+import com.brain.help.model.dto.vinculo.VinculoResponseDTO;
 import com.brain.help.model.enumerated.Sexo;
 import com.brain.help.service.VinculoService;
+import com.brain.help.util.AppUtils;
 import com.brain.help.util.BitmapUtils;
 import com.brain.help.util.ImagePickerUtils;
-import com.brain.help.util.MyErrorMessage;
 import com.brain.help.util.RetrofitUtils;
-import com.google.gson.Gson;
 import com.mobsandgeeks.saripaar.ValidationError;
 import com.mobsandgeeks.saripaar.Validator;
 import com.mobsandgeeks.saripaar.annotation.Checked;
 import com.mobsandgeeks.saripaar.annotation.NotEmpty;
-import com.mobsandgeeks.saripaar.annotation.Select;
+
 import java.io.File;
 import java.util.List;
+
 import de.hdodenhof.circleimageview.CircleImageView;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -36,39 +39,45 @@ import retrofit2.Response;
 
 public class TelaContatoCardActivity extends BaseActivity implements Validator.ValidationListener {
 
-    private Vinculo vinculo;
-    private String [] strEstados = {"AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MT", "MS", "PA",
-            "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RS", "RR", "SC", "SE", "SP", "TO"};
+    private VinculoResponseDTO vinculoResponse;
+    private VinculoDTO vinculoDTO;
+
+    private TextView tvTituloTela;
+    private TextView tvDicaFoto;
+    private SwitchCompat swEmergencia;
+
     @NotEmpty(message = "Nome é obrigatório")
     private EditText etNome;
+
     @NotEmpty(message = "Sobrenome é obrigatório")
     private EditText etSobrenome;
+
     @NotEmpty(message = "Vínculo é obrigatório")
     private EditText etVinculo;
+
     private EditText etTelefone;
-    private EditText etIdade;
+
+    private EditText etDataNascimento;
+
     @NotEmpty(message = "Lembranças são obrigatórias")
     private EditText etLembrancas;
-    @NotEmpty(message = "Logradouro é obrigatório")
-    private EditText etLogradouro;
-    @NotEmpty(message = "Número é obrigatório")
-    private EditText etNumero;
-    @NotEmpty(message = "Cidade é obrigatório")
-    private EditText etCidade;
-    @NotEmpty(message = "Bairro é obrigatório")
-    private EditText etBairro;
-    private EditText etCep;
+
     @Checked(message = "Sexo é obrigatório")
     private RadioGroup rgSexo;
-    private RadioButton rbSexoSelecionado;
-    @Select(message = "Estado é obrigatório")
-    private Spinner spEstados;
+
     private Button btCadastrar;
+    private Button btHabilitarEdicao;
     private Button btExcluir;
-    private Button btEditar;
-    private String acao;
+    private Button btSalvarEdicao;
+    private Button btCancelarEdicao;
+
+    private LinearLayout llAcoesVisualizacao;
+    private LinearLayout llAcoesEdicao;
+
+    private boolean modoCadastro = false;
+    private boolean editando = false;
+
     private Validator validator;
-    private RelativeLayout relativeLayout;
     private Bitmap foto;
     private CircleImageView ivFoto;
 
@@ -76,206 +85,309 @@ public class TelaContatoCardActivity extends BaseActivity implements Validator.V
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tela_contato_card);
+        RetrofitUtils.init(this);
         this.inicializaComponentes();
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, strEstados);
-        this.spEstados.setAdapter(adapter);
-        if(vinculo != null){
-            if(vinculo.getFoto() != null && !vinculo.getFoto().isEmpty()){
-                ivFoto.setImageBitmap(BitmapUtils.base64ToBitmap(vinculo.getFoto()));
-            }
-            this.etNome.setText(this.vinculo.getNome());
-            this.etSobrenome.setText(this.vinculo.getSobrenome());
-            this.etVinculo.setText(this.vinculo.getVinculo());
-            this.etTelefone.setText(this.vinculo.getTelefone());
-            this.etIdade.setText(String.valueOf(this.vinculo.getIdade()));
-            this.etLembrancas.setText(this.vinculo.getLembrancas());
-            this.etLogradouro.setText(this.vinculo.getEndereco().getLogradouro());
-            this.etNumero.setText(String.valueOf(this.vinculo.getEndereco().getNumero()));
-            this.etCidade.setText(this.vinculo.getEndereco().getCidade());
-            this.etBairro.setText(this.vinculo.getEndereco().getBairro());
-            this.etCep.setText(this.vinculo.getEndereco().getCep());
-            if(this.vinculo.getSexo().equals(Sexo.MASCULINO)){
-                rbSexoSelecionado = findViewById(R.id.rb_masculino);
-                rbSexoSelecionado.setChecked(true);
-            }else if(this.vinculo.getSexo().equals(Sexo.FEMININO)){
-                rbSexoSelecionado = findViewById(R.id.rb_feminino);
-                rbSexoSelecionado.setChecked(true);
-            }else if(this.vinculo.getSexo().equals(Sexo.OUTRO)){
-                rbSexoSelecionado = findViewById(R.id.rb_outro);
-                rbSexoSelecionado.setChecked(true);
-            }else{
-                rbSexoSelecionado = findViewById(R.id.rb_nao_informar);
-                rbSexoSelecionado.setChecked(true);
-            }
-            for(int i = 0; i < strEstados.length; i++){
-                if(this.vinculo.getEndereco().getEstado().equals(strEstados[i])){
-                    this.spEstados.setSelection(i);
-                }
-            }
-            this.acao = "editar";
-            relativeLayout.removeView(this.btCadastrar);
-        }else{
-            this.vinculo = new Vinculo();
-            this.rgSexo.setOnCheckedChangeListener((group, checkedId) -> rbSexoSelecionado = findViewById(checkedId));
-            this.acao = "cadastrar";
-            relativeLayout.removeView(this.btEditar);
-            relativeLayout.removeView(this.btExcluir);
+
+        AppUtils.aplicarMascaraTelefone(this.etTelefone);
+        AppUtils.aplicarMascaraData(this.etDataNascimento);
+
+        long vinculoId = getIntent().getLongExtra("vinculoId", -1L);
+        if (vinculoId != -1L) {
+            this.modoCadastro = false;
+            this.ativarModoVisualizacao();
+            this.carregarVinculo(vinculoId);
+        } else {
+            this.modoCadastro = true;
+            this.ativarModoCadastro();
         }
+
         this.btCadastrar.setOnClickListener(v -> validator.validate());
-
-        this.btEditar.setOnClickListener(v -> validator.validate());
-
-        this.btExcluir.setOnClickListener(v -> excluir());
+        this.btHabilitarEdicao.setOnClickListener(v -> ativarModoEdicao());
+        this.btSalvarEdicao.setOnClickListener(v -> validator.validate());
+        this.btCancelarEdicao.setOnClickListener(v -> {
+            this.foto = null;
+            if (this.vinculoResponse != null) {
+                this.preencherCampos();
+            }
+            this.ativarModoVisualizacao();
+        });
+        this.btExcluir.setOnClickListener(v -> confirmarExclusao());
 
         this.ivFoto.setOnClickListener(view -> {
-            Intent i = ImagePickerUtils.getPickImageIntent(TelaContatoCardActivity.this);
-            startActivityForResult(i, ImagePickerUtils.PICK_FOTO_FROM_AVATAR);
+            if (modoCadastro || editando) {
+                Intent i = ImagePickerUtils.getPickImageIntent(TelaContatoCardActivity.this);
+                startActivityForResult(i, ImagePickerUtils.PICK_FOTO_FROM_AVATAR);
+            }
         });
     }
 
     private void inicializaComponentes() {
-        this.vinculo = (Vinculo) getIntent().getSerializableExtra("vinculo");
+        this.tvTituloTela = findViewById(R.id.tv_titulo_tela);
+        this.tvDicaFoto = findViewById(R.id.tv_dica_foto);
+        this.swEmergencia = findViewById(R.id.sw_emergencia);
+
         this.etNome = findViewById(R.id.et_nome);
         this.etSobrenome = findViewById(R.id.et_sobrenome);
         this.etVinculo = findViewById(R.id.et_vinculo);
         this.etTelefone = findViewById(R.id.et_telefone);
-        this.etIdade = findViewById(R.id.et_data_nascimento);
+        this.etDataNascimento = findViewById(R.id.et_data_nascimento);
         this.etLembrancas = findViewById(R.id.et_lembrancas);
-        this.etLogradouro = findViewById(R.id.et_logradouro);
-        this.etNumero = findViewById(R.id.et_numero);
-        this.etCidade = findViewById(R.id.et_cidade);
-        this.etBairro = findViewById(R.id.et_bairro);
-        this.etCep = findViewById(R.id.et_cep);
+
         this.rgSexo = findViewById(R.id.rg_sexo);
-        this.spEstados = findViewById(R.id.sp_estados);
+
         this.btCadastrar = findViewById(R.id.bt_cadastrar);
-        this.btEditar = findViewById(R.id.bt_editar);
+        this.btHabilitarEdicao = findViewById(R.id.bt_habilitar_edicao);
         this.btExcluir = findViewById(R.id.bt_excluir);
-        this.validator = new Validator(this);
-        this.relativeLayout = findViewById(R.id.layout);
+        this.btSalvarEdicao = findViewById(R.id.bt_salvar_edicao);
+        this.btCancelarEdicao = findViewById(R.id.bt_cancelar_edicao);
+
+        this.llAcoesVisualizacao = findViewById(R.id.ll_acoes_visualizacao);
+        this.llAcoesEdicao = findViewById(R.id.ll_acoes_edicao);
         this.ivFoto = findViewById(R.id.iv_foto);
+
+        this.validator = new Validator(this);
         validator.setValidationListener(this);
+    }
+
+    private void carregarVinculo(Long id) {
+        btHabilitarEdicao.setEnabled(false);
+        btExcluir.setEnabled(false);
+
+        VinculoService vinculoService = RetrofitUtils.retrofit.create(VinculoService.class);
+        vinculoService.buscarVinculoPorId(id).enqueue(new Callback<>() {
+            @Override
+            public void onResponse(Call<VinculoResponseDTO> call, Response<VinculoResponseDTO> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    vinculoResponse = response.body();
+                    preencherCampos();
+                    btHabilitarEdicao.setEnabled(true);
+                    btExcluir.setEnabled(true);
+                } else {
+                    AppUtils.exibirErroApi(TelaContatoCardActivity.this, response, "Erro ao carregar contato");
+                    finish();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<VinculoResponseDTO> call, Throwable t) {
+                Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
+                finish();
+            }
+        });
+    }
+
+    private void ativarModoCadastro() {
+        this.editando = false;
+        this.tvTituloTela.setText("Novo contato");
+        this.tvDicaFoto.setVisibility(View.VISIBLE);
+        this.ivFoto.setImageResource(R.drawable.add_photo);
+        this.setCamposEditaveis(true);
+
+        this.btCadastrar.setVisibility(View.VISIBLE);
+        this.llAcoesVisualizacao.setVisibility(View.GONE);
+        this.llAcoesEdicao.setVisibility(View.GONE);
+    }
+
+    private void ativarModoVisualizacao() {
+        this.editando = false;
+        this.tvTituloTela.setText("Detalhes do contato");
+        this.tvDicaFoto.setVisibility(View.GONE);
+        this.setCamposEditaveis(false);
+
+        this.btCadastrar.setVisibility(View.GONE);
+        this.llAcoesVisualizacao.setVisibility(View.VISIBLE);
+        this.llAcoesEdicao.setVisibility(View.GONE);
+    }
+
+    private void ativarModoEdicao() {
+        this.editando = true;
+        this.tvTituloTela.setText("Editar contato");
+        this.tvDicaFoto.setVisibility(View.VISIBLE);
+        this.setCamposEditaveis(true);
+
+        this.btCadastrar.setVisibility(View.GONE);
+        this.llAcoesVisualizacao.setVisibility(View.GONE);
+        this.llAcoesEdicao.setVisibility(View.VISIBLE);
+    }
+
+    private void setCamposEditaveis(boolean editavel) {
+        this.swEmergencia.setEnabled(editavel);
+        this.etNome.setEnabled(editavel);
+        this.etSobrenome.setEnabled(editavel);
+        this.etVinculo.setEnabled(editavel);
+        this.etTelefone.setEnabled(editavel);
+        this.etDataNascimento.setEnabled(editavel);
+        this.etLembrancas.setEnabled(editavel);
+
+        for (int i = 0; i < rgSexo.getChildCount(); i++) {
+            rgSexo.getChildAt(i).setEnabled(editavel);
+        }
+
+        this.etNome.setError(null);
+        this.etSobrenome.setError(null);
+        this.etVinculo.setError(null);
+        this.etTelefone.setError(null);
+        this.etDataNascimento.setError(null);
+        this.etLembrancas.setError(null);
+    }
+
+    private void preencherCampos() {
+        AppUtils.carregarImagemBase64(ivFoto, vinculoResponse.getFoto(), R.drawable.my_user);
+
+        this.swEmergencia.setChecked(vinculoResponse.isContatoEmergencia());
+        this.etNome.setText(vinculoResponse.getNome());
+        this.etSobrenome.setText(vinculoResponse.getSobrenome());
+        this.etVinculo.setText(vinculoResponse.getVinculo());
+        this.etTelefone.setText(vinculoResponse.getTelefone());
+        this.etDataNascimento.setText(AppUtils.converterDataIsoParaBr(vinculoResponse.getDataNascimento()));
+        this.etLembrancas.setText(vinculoResponse.getLembrancas());
+
+        if (vinculoResponse.getSexo() != null) {
+            if (vinculoResponse.getSexo() == Sexo.MASCULINO) {
+                rgSexo.check(R.id.rb_masculino);
+            } else if (vinculoResponse.getSexo() == Sexo.FEMININO) {
+                rgSexo.check(R.id.rb_feminino);
+            } else if (vinculoResponse.getSexo() == Sexo.OUTRO) {
+                rgSexo.check(R.id.rb_outro);
+            } else {
+                rgSexo.check(R.id.rb_nao_informar);
+            }
+        }
     }
 
     @Override
     public void onValidationSucceeded() {
-        this.vinculo.setNome(this.etNome.getText().toString());
-        this.vinculo.setSobrenome(this.etSobrenome.getText().toString());
-        this.vinculo.setVinculo(this.etVinculo.getText().toString());
-        this.vinculo.setTelefone(this.etTelefone.getText().toString());
-        this.vinculo.setIdade(Integer.parseInt(this.etIdade.getText().toString()));
-        if(this.rbSexoSelecionado.getText().toString().equals("Masculino")){
-            this.vinculo.setSexo(Sexo.MASCULINO);
-        }else if(this.rbSexoSelecionado.getText().toString().equals("Feminino")){
-            this.vinculo.setSexo(Sexo.FEMININO);
-        }else if(this.rbSexoSelecionado.getText().toString().equals("Outro")){
-            this.vinculo.setSexo(Sexo.OUTRO);
-        }else{
-            this.vinculo.setSexo(Sexo.NAO_INFORMADO);
-        }
-        this.vinculo.setLembrancas(this.etLembrancas.getText().toString());
-        EnderecoDTO enderecoDTO;
-        if(this.vinculo.getEndereco() == null){
-            enderecoDTO = new EnderecoDTO();
-        }else{
-            enderecoDTO = this.vinculo.getEndereco();
-        }
-        enderecoDTO.setLogradouro(this.etLogradouro.getText().toString());
-        enderecoDTO.setNumero(Integer.parseInt(this.etNumero.getText().toString()));
-        enderecoDTO.setEstado(this.spEstados.getSelectedItem().toString());
-        enderecoDTO.setCidade(this.etCidade.getText().toString());
-        enderecoDTO.setBairro(this.etBairro.getText().toString());
-        enderecoDTO.setCep(this.etCep.getText().toString());
-        enderecoDTO.setTitulo("Endereço de "+ vinculo.getNome());
-        this.vinculo.setEndereco(enderecoDTO);
-        if(foto != null){
-            vinculo.setFoto(BitmapUtils.bitmapToBase64(foto));
+
+        String dataNascIso = null;
+        String dataNascTexto = etDataNascimento.getText().toString().trim();
+        if (!dataNascTexto.isEmpty()) {
+            dataNascIso = AppUtils.converterDataBrParaIso(dataNascTexto);
+            if (dataNascIso == null) {
+                etDataNascimento.setError("Data inválida (dd/MM/yyyy)");
+                return;
+            }
         }
 
-        if(this.acao.equals("cadastrar")){
+        vinculoDTO = new VinculoDTO();
+        vinculoDTO.setNome(etNome.getText().toString().trim());
+        vinculoDTO.setSobrenome(etSobrenome.getText().toString().trim());
+        vinculoDTO.setVinculo(etVinculo.getText().toString().trim());
+        vinculoDTO.setTelefone(etTelefone.getText().toString().trim());
+        vinculoDTO.setDataNascimento(dataNascIso);
+        vinculoDTO.setContatoEmergencia(swEmergencia.isChecked());
+        vinculoDTO.setLembrancas(etLembrancas.getText().toString().trim());
+
+        int sexoId = rgSexo.getCheckedRadioButtonId();
+        if (sexoId == R.id.rb_masculino) {
+            vinculoDTO.setSexo(Sexo.MASCULINO);
+        } else if (sexoId == R.id.rb_feminino) {
+            vinculoDTO.setSexo(Sexo.FEMININO);
+        } else if (sexoId == R.id.rb_outro) {
+            vinculoDTO.setSexo(Sexo.OUTRO);
+        } else {
+            vinculoDTO.setSexo(Sexo.NAO_INFORMADO);
+        }
+
+        if (foto != null) {
+            vinculoDTO.setFoto(AppUtils.bitmapParaBase64(foto));
+        } else if (!modoCadastro && vinculoResponse != null) {
+            vinculoDTO.setFoto(vinculoResponse.getFoto());
+        } else {
+            vinculoDTO.setFoto(null);
+        }
+
+        if (modoCadastro) {
             this.cadastrar();
-        }else{
+        } else {
             this.editar();
         }
     }
 
     @Override
     public void onValidationFailed(List<ValidationError> errors) {
-        for(ValidationError erro:errors) {
+        for (ValidationError erro : errors) {
             View componente = erro.getView();
             String mensagem = erro.getCollatedErrorMessage(this);
             if (componente instanceof EditText) {
-                // setar o erro no componente edittext
                 ((EditText) componente).setError(mensagem);
             } else if (componente instanceof RadioGroup || componente instanceof Spinner) {
-                // exibe um toast
                 Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show();
             }
         }
     }
 
-    private void cadastrar(){
+    private void cadastrar() {
         VinculoService vinculoService = RetrofitUtils.retrofit.create(VinculoService.class);
-        vinculoService.cadastrarVinculo(vinculo).enqueue(new Callback<Void>() {
+        vinculoService.cadastrarVinculo(vinculoDTO).enqueue(new Callback<>() {
             @Override
-            public void onResponse(Call<Void> call, Response<Void> response) {
-                if(response.isSuccessful()){
-                    Toast.makeText(getApplicationContext(), "Cadastro concluído", Toast.LENGTH_LONG).show();
+            public void onResponse(Call<VinculoResponseDTO> call, Response<VinculoResponseDTO> response) {
+                if (response.isSuccessful()) {
+                    Toast.makeText(getApplicationContext(), "Cadastro concluído!", Toast.LENGTH_SHORT).show();
                     finish();
-                }else{
-                    Gson gson = new Gson();
-                    MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                    Toast.makeText(TelaContatoCardActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
+                } else {
+                    AppUtils.exibirErroApi(TelaContatoCardActivity.this, response, "Erro ao cadastrar contato");
                 }
             }
 
             @Override
-            public void onFailure(Call<Void> call, Throwable t) {
-                Toast.makeText(getApplicationContext(), t.toString(), Toast.LENGTH_LONG).show();
+            public void onFailure(Call<VinculoResponseDTO> call, Throwable t) {
+                Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
     }
 
-    private void editar(){
+    private void editar() {
         VinculoService vinculoService = RetrofitUtils.retrofit.create(VinculoService.class);
-        vinculoService.editarVinculo(vinculo).enqueue(new Callback<Void>() {
+        vinculoService.editarVinculo(vinculoResponse.getId(), vinculoDTO).enqueue(new Callback<>() {
             @Override
-            public void onResponse(Call<Void> call, Response<Void> response) {
-                if(response.isSuccessful()){
-                    Toast.makeText(getApplicationContext(), "Edição concluída", Toast.LENGTH_LONG).show();
-                    finish();
-                }else{
-                    Gson gson = new Gson();
-                    MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                    Toast.makeText(TelaContatoCardActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
+            public void onResponse(Call<VinculoResponseDTO> call, Response<VinculoResponseDTO> response) {
+                if (response.isSuccessful()) {
+                    Toast.makeText(getApplicationContext(), "Edição concluída!", Toast.LENGTH_SHORT).show();
+                    if (response.body() != null) {
+                        vinculoResponse = response.body();
+                    }
+                    foto = null;
+                    preencherCampos();
+                    ativarModoVisualizacao();
+                } else {
+                    AppUtils.exibirErroApi(TelaContatoCardActivity.this, response, "Erro ao editar contato");
                 }
             }
 
             @Override
-            public void onFailure(Call<Void> call, Throwable t) {
-                Toast.makeText(getApplicationContext(), t.toString(), Toast.LENGTH_LONG).show();
+            public void onFailure(Call<VinculoResponseDTO> call, Throwable t) {
+                Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
     }
 
-    private void excluir(){
+    private void confirmarExclusao() {
+        new AlertDialog.Builder(this)
+                .setTitle("Excluir contato")
+                .setMessage("Tem certeza que deseja excluir este contato?")
+                .setPositiveButton("Excluir", (dialog, which) -> excluir())
+                .setNegativeButton("Cancelar", null)
+                .show();
+    }
+
+    private void excluir() {
+        if (vinculoResponse == null || vinculoResponse.getId() == null) return;
+
         VinculoService vinculoService = RetrofitUtils.retrofit.create(VinculoService.class);
-        vinculoService.deletarVinculo(1L).enqueue(new Callback<Void>() {
+        vinculoService.deletarVinculo(vinculoResponse.getId()).enqueue(new Callback<>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
-                if(response.isSuccessful()){
-                    Toast.makeText(getApplicationContext(), "Exclusão concluída", Toast.LENGTH_LONG).show();
+                if (response.isSuccessful()) {
+                    Toast.makeText(getApplicationContext(), "Exclusão concluída!", Toast.LENGTH_SHORT).show();
                     finish();
-                }else{
-                    Gson gson = new Gson();
-                    MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                    Toast.makeText(TelaContatoCardActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
+                } else {
+                    AppUtils.exibirErroApi(TelaContatoCardActivity.this, response, "Erro ao excluir contato");
                 }
             }
 
             @Override
             public void onFailure(Call<Void> call, Throwable t) {
-                Toast.makeText(getApplicationContext(), t.toString(), Toast.LENGTH_LONG).show();
+                Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
     }

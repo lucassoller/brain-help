@@ -31,6 +31,7 @@ public class DependenteService {
 
     private final DependenteRepository dependenteRepository;
     private final EnderecoRepository enderecoRepository;
+    private final EnderecoService enderecoService;
     private final EnderecoMapper enderecoMapper;
     private final UsuarioLogadoService usuarioLogadoService;
     private final PasswordEncoder passwordEncoder;
@@ -44,10 +45,8 @@ public class DependenteService {
         validarSenhas(dto);
         validarDuplicidadeCreate(dto);
 
-        Dependente entity = toEntity(dto);
-        Dependente salvo = dependenteRepository.save(entity);
-
-        salvarOuAtualizarEnderecoPrincipal(salvo, dto.getEnderecoDTO());
+        Dependente salvo = dependenteRepository.save(toEntity(dto));
+        atualizarOuCriarEnderecoPrincipal(salvo, dto.getEnderecoDTO());
 
         return toDTO(salvo);
     }
@@ -86,13 +85,13 @@ public class DependenteService {
     }
 
     @Transactional
-    public DependenteResponseDTO atualizarPerfilLogado(DependenteEdicaoDTO dto) throws Exception {
+    public DependenteResponseDTO atualizarPerfilLogado(DependenteEdicaoDTO dto){
         Dependente entity = usuarioLogadoService.getDependenteLogado();
         return executarAtualizacao(entity, dto);
     }
 
     @Transactional
-    public DependenteResponseDTO atualizarPorId(Long id, DependenteEdicaoDTO dto) throws Exception {
+    public DependenteResponseDTO atualizarPorId(Long id, DependenteEdicaoDTO dto){
         Dependente entity = buscarDependentePorId(id);
         return executarAtualizacao(entity, dto);
     }
@@ -210,8 +209,7 @@ public class DependenteService {
         dependenteRepository.delete(entity);
     }
 
-    private DependenteResponseDTO executarAtualizacao(Dependente entity, DependenteEdicaoDTO dto){
-
+    private DependenteResponseDTO executarAtualizacao(Dependente entity, DependenteEdicaoDTO dto) {
         entity.setNome(dto.getNome());
         entity.setSobrenome(dto.getSobrenome());
         entity.setTelefone(dto.getTelefone());
@@ -226,31 +224,26 @@ public class DependenteService {
         }
 
         Dependente atualizado = dependenteRepository.save(entity);
-        salvarOuAtualizarEnderecoPrincipal(atualizado, dto.getEnderecoDTO());
+        atualizarOuCriarEnderecoPrincipal(atualizado, dto.getEnderecoDTO());
 
         return toDTO(atualizado);
     }
 
-    private void salvarOuAtualizarEnderecoPrincipal(Dependente dependente, EnderecoDTO enderecoDTO) {
+    private void atualizarOuCriarEnderecoPrincipal(Dependente dependente, EnderecoDTO enderecoDTO) {
         if (enderecoDTO == null) {
             return;
         }
 
         Endereco endereco = enderecoRepository.findByDependenteIdAndPrincipalTrue(dependente.getId())
-                .orElseGet(() -> {
-                    Endereco novo = new Endereco();
-                    novo.setDependente(dependente);
-                    novo.setPrincipal(true);
-                    return novo;
-                });
+                .orElseGet(Endereco::new);
 
-        endereco.setLogradouro(enderecoDTO.getLogradouro());
-        endereco.setNumero(enderecoDTO.getNumero());
-        endereco.setComplemento(enderecoDTO.getComplemento());
-        endereco.setBairro(enderecoDTO.getBairro());
-        endereco.setCidade(enderecoDTO.getCidade());
-        endereco.setEstado(enderecoDTO.getEstado());
-        endereco.setCep(enderecoDTO.getCep());
+        enderecoMapper.atualizarEntity(endereco, enderecoDTO);
+        endereco.setDependente(dependente);
+        endereco.setPrincipal(true);
+
+        if (endereco.getTitulo() == null || endereco.getTitulo().isBlank()) {
+            endereco.setTitulo("Meu endereço");
+        }
 
         enderecoRepository.save(endereco);
     }

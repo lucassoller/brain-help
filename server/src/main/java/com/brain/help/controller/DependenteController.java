@@ -68,7 +68,7 @@ public class DependenteController {
 
 	@PutMapping("/editar/{id}")
 	public ResponseEntity<DependenteResponseDTO> editarPorId(@Valid @RequestBody DependenteEdicaoDTO dto,
-															 @PathVariable Long id) throws Exception {
+															 @PathVariable Long id) {
 		return ResponseEntity.ok(dependenteService.atualizarPorId(id, dto));
 	}
 	

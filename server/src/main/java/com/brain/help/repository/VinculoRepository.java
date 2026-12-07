@@ -10,21 +10,20 @@ import org.springframework.data.repository.query.Param;
 
 public interface VinculoRepository extends JpaRepository<Vinculo, Long>{
 
-	List<Vinculo> findByDependenteIdOrderByNomeAsc(Long dependenteId);
+	List<Vinculo> findByDependenteIdOrderByContatoEmergenciaDescNomeAsc(Long dependenteId);
 
 	@Query("""
-	SELECT v FROM Vinculo v
-	WHERE v.dependente.id = :dependenteId
-	  AND LOWER(CONCAT(v.nome, ' ', v.sobrenome)) LIKE LOWER(CONCAT('%', :nome, '%'))
-	ORDER BY v.nome ASC
-""")
+		SELECT v FROM Vinculo v
+		WHERE v.dependente.id = :dependenteId
+		  AND LOWER(CONCAT(v.nome, ' ', v.sobrenome)) LIKE LOWER(CONCAT('%', :nome, '%'))
+		ORDER BY v.contatoEmergencia DESC, v.nome ASC
+	""")
 	List<Vinculo> buscarPorDependenteENome(@Param("dependenteId") Long dependenteId,
 										   @Param("nome") String nome);
 
-	List<Vinculo> findByDependenteIdAndVinculoContainingIgnoreCaseOrderByNomeAsc(Long dependenteId, String vinculo);
+	List<Vinculo> findByDependenteIdAndVinculoContainingIgnoreCaseOrderByContatoEmergenciaDescNomeAsc(Long dependenteId, String vinculo);
 
 	Optional<Vinculo> findByIdAndDependenteId(Long id, Long dependenteId);
 
-	boolean existsByEnderecoId(Long enderecoId);
-
+	long countByDependenteIdAndContatoEmergenciaTrue(Long dependenteId);
 }

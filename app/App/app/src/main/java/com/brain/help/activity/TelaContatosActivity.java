@@ -5,15 +5,17 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ListView;
 import android.widget.Toast;
+
 import com.brain.help.R;
 import com.brain.help.adapter.ContatosAdapter;
-import com.brain.help.model.Vinculo;
+import com.brain.help.model.dto.vinculo.VinculoResponseDTO;
 import com.brain.help.service.VinculoService;
-import com.brain.help.util.MyErrorMessage;
+import com.brain.help.util.AppUtils;
 import com.brain.help.util.RetrofitUtils;
-import com.google.gson.Gson;
-import java.util.List;
+
 import java.util.ArrayList;
+import java.util.List;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -22,19 +24,23 @@ public class TelaContatosActivity extends BaseActivity {
 
     private ListView lvContatos;
     private Button btAdicionarContato;
-    private List<Vinculo> vinculos = new ArrayList<>();
-    public static ContatosAdapter contatosAdapter;
+    private final List<VinculoResponseDTO> vinculos = new ArrayList<>();
+    private ContatosAdapter contatosAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tela_contatos);
+        RetrofitUtils.init(this);
         this.inicializaComponentes();
+
         this.lvContatos.setOnItemClickListener((adapterView, view, i, l) -> {
-            Vinculo vinculo = vinculos.get(i);
-            Intent itTelaContatoCard = new Intent(TelaContatosActivity.this, TelaContatoCardActivity.class);
-            itTelaContatoCard.putExtra("vinculo", vinculo);
-            startActivity(itTelaContatoCard);
+            VinculoResponseDTO vinculo = vinculos.get(i);
+            if (vinculo != null && vinculo.getId() != null) {
+                Intent itTelaContatoCard = new Intent(TelaContatosActivity.this, TelaContatoCardActivity.class);
+                itTelaContatoCard.putExtra("vinculoId", vinculo.getId());
+                startActivity(itTelaContatoCard);
+            }
         });
 
         this.btAdicionarContato.setOnClickListener(view -> {
@@ -48,31 +54,31 @@ public class TelaContatosActivity extends BaseActivity {
         super.onResume();
         this.getVinculos();
     }
-    
-    private void inicializaComponentes(){
+
+    private void inicializaComponentes() {
         this.lvContatos = findViewById(R.id.lv_contatos);
         this.btAdicionarContato = findViewById(R.id.bt_adicionar_contato);
+        this.contatosAdapter = new ContatosAdapter(this, R.layout.list_contatos, vinculos);
+        this.lvContatos.setAdapter(contatosAdapter);
     }
 
-    private void getVinculos(){
+    private void getVinculos() {
         VinculoService vinculoService = RetrofitUtils.retrofit.create(VinculoService.class);
-        vinculoService.buscarTodosVinculosDoUsuario().enqueue(new Callback<List<Vinculo>>() {
+        vinculoService.buscarMeusVinculos().enqueue(new Callback<>() {
             @Override
-            public void onResponse(Call<List<Vinculo>> call, Response<List<Vinculo>> response) {
-                if(response.isSuccessful()){
-                    vinculos = response.body();
-                    contatosAdapter = new ContatosAdapter(TelaContatosActivity.this, R.layout.list_contatos, vinculos);
-                    lvContatos.setAdapter(contatosAdapter);
-                }else{
-                    Gson gson = new Gson();
-                    MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                    Toast.makeText(TelaContatosActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
+            public void onResponse(Call<List<VinculoResponseDTO>> call, Response<List<VinculoResponseDTO>> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    vinculos.clear();
+                    vinculos.addAll(response.body());
+                    contatosAdapter.notifyDataSetChanged();
+                } else {
+                    AppUtils.exibirErroApi(TelaContatosActivity.this, response, "Erro ao carregar contatos");
                 }
             }
 
             @Override
-            public void onFailure(Call<List<Vinculo>> call, Throwable t) {
-
+            public void onFailure(Call<List<VinculoResponseDTO>> call, Throwable t) {
+                Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
     }

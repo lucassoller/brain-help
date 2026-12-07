@@ -1,18 +1,17 @@
 package com.brain.help.mapper;
 
+import com.brain.help.dto.endereco.EnderecoConsultorioDTO;
 import com.brain.help.dto.endereco.EnderecoDTO;
 import com.brain.help.dto.endereco.EnderecoResponseDTO;
-import com.brain.help.dto.endereco.EnderecoConsultorioDTO;
 import com.brain.help.entity.Dependente;
 import com.brain.help.entity.Endereco;
 import com.brain.help.entity.EnderecoConsultorio;
-import com.brain.help.utils.ImageFileWriter;
 import org.springframework.stereotype.Component;
 
 @Component
 public class EnderecoMapper {
 
-    public Endereco toEntity(EnderecoDTO dto, Dependente dependente) throws Exception {
+    public Endereco toEntity(EnderecoDTO dto, Dependente dependente) {
         if (dto == null) {
             return null;
         }
@@ -24,7 +23,9 @@ public class EnderecoMapper {
     }
 
     public void atualizarEntity(Endereco entity, EnderecoDTO dto) {
-        entity.setTitulo(dto.getTitulo());
+        if (dto.getTitulo() != null && !dto.getTitulo().isBlank()) {
+            entity.setTitulo(dto.getTitulo());
+        }
         entity.setLogradouro(dto.getLogradouro());
         entity.setNumero(dto.getNumero());
         entity.setComplemento(dto.getComplemento());

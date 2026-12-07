@@ -24,7 +24,7 @@ public class Desempenho{
 	@Column(nullable = false)
 	private int pontuacao;
 
-	@Column()
+	@Column(nullable = false)
 	private Integer tempoSegundos;
 	
 	@Column(nullable = false)

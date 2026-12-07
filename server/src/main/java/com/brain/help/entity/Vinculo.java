@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDate;
+
 @Entity
 @Getter
 @Setter
@@ -23,7 +25,7 @@ public class Vinculo {
 	@Column(nullable = false, length = 100)
 	private String sobrenome;
 
-	@Column(nullable = false, length = 20)
+	@Column(length = 20)
 	private String telefone;
 	
 	@Column(nullable = false, length = 100)
@@ -32,13 +34,10 @@ public class Vinculo {
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false, length = 30)
 	private Sexo sexo;
-	
-	@Column(nullable = false)
-	private int idade;
 
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "endereco_id")
-	private Endereco endereco;
+	private LocalDate dataNascimento;
+
+	private boolean contatoEmergencia;
 	
 	@Column(length = 2000)
 	private String lembrancas;

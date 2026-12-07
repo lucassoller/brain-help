@@ -3,14 +3,11 @@ package com.brain.help.service;
 import com.brain.help.dto.vinculo.VinculoDTO;
 import com.brain.help.dto.vinculo.VinculoResponseDTO;
 import com.brain.help.entity.Dependente;
-import com.brain.help.entity.Endereco;
 import com.brain.help.entity.Vinculo;
+import com.brain.help.exception.BusinessException;
 import com.brain.help.exception.NotFoundException;
-import com.brain.help.mapper.EnderecoMapper;
-import com.brain.help.repository.EnderecoRepository;
 import com.brain.help.repository.VinculoRepository;
 import com.brain.help.security.UsuarioLogadoService;
-import com.brain.help.utils.ImageFileWriter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,14 +18,16 @@ import java.util.List;
 @RequiredArgsConstructor
 public class VinculoService {
 
+	private static final int LIMITE_CONTATOS_EMERGENCIA = 2;
+
 	private final VinculoRepository vinculoRepository;
-	private final EnderecoRepository enderecoRepository;
-	private final EnderecoMapper enderecoMapper;
 	private final UsuarioLogadoService usuarioLogadoService;
 
 	@Transactional
-	public VinculoResponseDTO cadastrar(VinculoDTO dto) throws Exception {
+	public VinculoResponseDTO cadastrar(VinculoDTO dto) {
 		Dependente dependenteLogado = usuarioLogadoService.getDependenteLogado();
+
+		validarLimiteContatoEmergencia(dependenteLogado.getId(), dto.isContatoEmergencia(), false);
 
 		Vinculo entity = toEntity(dto, dependenteLogado);
 		Vinculo salvo = vinculoRepository.save(entity);
@@ -39,7 +38,7 @@ public class VinculoService {
 	@Transactional(readOnly = true)
 	public List<VinculoResponseDTO> buscarVinculosDoLogado() {
 		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
-		return vinculoRepository.findByDependenteIdOrderByNomeAsc(dependenteId)
+		return vinculoRepository.findByDependenteIdOrderByContatoEmergenciaDescNomeAsc(dependenteId)
 				.stream()
 				.map(this::toDTO)
 				.toList();
@@ -73,29 +72,20 @@ public class VinculoService {
 
 		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
 		return vinculoRepository
-				.findByDependenteIdAndVinculoContainingIgnoreCaseOrderByNomeAsc(dependenteId, vinculo.trim())
+				.findByDependenteIdAndVinculoContainingIgnoreCaseOrderByContatoEmergenciaDescNomeAsc(dependenteId, vinculo.trim())
 				.stream()
 				.map(this::toDTO)
 				.toList();
 	}
 
 	@Transactional
-	public VinculoResponseDTO editar(Long id, VinculoDTO dto) throws Exception {
-		Dependente dependenteLogado = usuarioLogadoService.getDependenteLogado();
-		Vinculo entity = buscarVinculoDoDependente(id, dependenteLogado.getId());
+	public VinculoResponseDTO editar(Long id, VinculoDTO dto) {
+		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
+		Vinculo entity = buscarVinculoDoDependente(id, dependenteId);
 
-		entity.setNome(dto.getNome());
-		entity.setSobrenome(dto.getSobrenome());
-		entity.setTelefone(dto.getTelefone());
-		entity.setVinculo(dto.getVinculo());
-		entity.setSexo(dto.getSexo());
-		entity.setIdade(dto.getIdade());
-		entity.setLembrancas(dto.getLembrancas());
-		entity.setEndereco(resolverEndereco(dto, dependenteLogado, entity.getEndereco()));
+		validarLimiteContatoEmergencia(dependenteId, dto.isContatoEmergencia(), entity.isContatoEmergencia());
 
-		if (dto.getFoto() != null && !dto.getFoto().isBlank()) {
-			entity.setFoto(ImageFileWriter.saveImageToFolder(entity.getFoto(), dto.getFoto()));
-		}
+		preencherDadosBasicos(entity, dto);
 
 		Vinculo atualizado = vinculoRepository.save(entity);
 		return toDTO(atualizado);
@@ -108,54 +98,37 @@ public class VinculoService {
 		vinculoRepository.delete(entity);
 	}
 
+	private void validarLimiteContatoEmergencia(Long dependenteId, boolean novoStatus, boolean statusAtual) {
+		if (novoStatus && !statusAtual
+				&& vinculoRepository.countByDependenteIdAndContatoEmergenciaTrue(dependenteId) >= LIMITE_CONTATOS_EMERGENCIA) {
+			throw new BusinessException("Você pode ter no máximo " + LIMITE_CONTATOS_EMERGENCIA + " contatos de emergência");
+		}
+	}
+
 	private Vinculo buscarVinculoDoDependente(Long vinculoId, Long dependenteId) {
 		return vinculoRepository.findByIdAndDependenteId(vinculoId, dependenteId)
 				.orElseThrow(() -> new NotFoundException("Vínculo não encontrado"));
 	}
 
-	private Endereco resolverEndereco(VinculoDTO dto, Dependente dependente, Endereco enderecoAtual) throws Exception {
-		if (dto.getEnderecoId() != null) {
-			return enderecoRepository.findByIdAndDependenteId(dto.getEnderecoId(), dependente.getId())
-					.orElseThrow(() -> new NotFoundException("Endereço não encontrado"));
-		}
-
-		if (dto.getEndereco() != null) {
-			if (enderecoAtual != null && !enderecoAtual.isPrincipal()) {
-				enderecoMapper.atualizarEntity(enderecoAtual, dto.getEndereco());
-				if (enderecoAtual.getTitulo() == null || enderecoAtual.getTitulo().isBlank()) {
-					enderecoAtual.setTitulo("Casa de " + dto.getNome());
-				}
-				return enderecoRepository.save(enderecoAtual);
-			}
-
-			Endereco novoEndereco = enderecoMapper.toEntity(dto.getEndereco(), dependente);
-			novoEndereco.setPrincipal(false);
-			if (novoEndereco.getTitulo() == null || novoEndereco.getTitulo().isBlank()) {
-				novoEndereco.setTitulo("Casa de " + dto.getNome());
-			}
-			return enderecoRepository.save(novoEndereco);
-		}
-
-		return null;
-	}
-
-	private Vinculo toEntity(VinculoDTO dto, Dependente dependente) throws Exception {
-		Vinculo entity = new Vinculo();
-
+	private void preencherDadosBasicos(Vinculo entity, VinculoDTO dto) {
 		entity.setNome(dto.getNome());
 		entity.setSobrenome(dto.getSobrenome());
 		entity.setTelefone(dto.getTelefone());
+		entity.setDataNascimento(dto.getDataNascimento());
+		entity.setContatoEmergencia(dto.isContatoEmergencia());
 		entity.setVinculo(dto.getVinculo());
 		entity.setSexo(dto.getSexo());
-		entity.setIdade(dto.getIdade());
 		entity.setLembrancas(dto.getLembrancas());
-		entity.setEndereco(resolverEndereco(dto, dependente, null));
-		entity.setDependente(dependente);
 
-		if (dto.getFoto() != null && !dto.getFoto().isBlank()) {
-			entity.setFoto(ImageFileWriter.saveImageToFolder(null, dto.getFoto()));
+		if (dto.getFoto() != null) {
+			entity.setFoto(dto.getFoto().isBlank() ? null : dto.getFoto());
 		}
+	}
 
+	private Vinculo toEntity(VinculoDTO dto, Dependente dependente) {
+		Vinculo entity = new Vinculo();
+		preencherDadosBasicos(entity, dto);
+		entity.setDependente(dependente);
 		return entity;
 	}
 
@@ -167,11 +140,11 @@ public class VinculoService {
 		dto.setSobrenome(entity.getSobrenome());
 		dto.setTelefone(entity.getTelefone());
 		dto.setVinculo(entity.getVinculo());
+		dto.setDataNascimento(entity.getDataNascimento());
+		dto.setContatoEmergencia(entity.isContatoEmergencia());
 		dto.setSexo(entity.getSexo());
-		dto.setIdade(entity.getIdade());
 		dto.setLembrancas(entity.getLembrancas());
 		dto.setFoto(entity.getFoto());
-		dto.setEndereco(enderecoMapper.toDTO(entity.getEndereco()));
 		return dto;
 	}
 }

@@ -26,44 +26,13 @@ public class EnderecoService {
 	private final EnderecoMapper enderecoMapper;
 
 	@Transactional
-	public EnderecoResponseDTO salvarOuEditarPrincipal(EnderecoDTO dto) throws Exception {
-		Dependente dependenteLogado = usuarioLogadoService.getDependenteLogado();
-
-		Endereco entity = enderecoRepository.findByDependenteIdAndPrincipalTrue(dependenteLogado.getId())
-				.orElseGet(() -> {
-					Endereco novo = new Endereco();
-					novo.setDependente(dependenteLogado);
-					return novo;
-				});
-
-		enderecoMapper.atualizarEntity(entity, dto);
-		entity.setPrincipal(true);
-
-		if (entity.getTitulo() == null || entity.getTitulo().isBlank()) {
-			entity.setTitulo("Minha Casa");
-		}
-
-		Endereco salvo = enderecoRepository.save(entity);
-		return enderecoMapper.toDTO(salvo);
-	}
-
-	@Transactional(readOnly = true)
-	public EnderecoResponseDTO buscarPrincipalDoLogado() {
-		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
-		return enderecoRepository.findByDependenteIdAndPrincipalTrue(dependenteId)
-				.map(enderecoMapper::toDTO)
-				.orElse(null);
-	}
-
-	@Transactional
 	public EnderecoResponseDTO cadastrar(EnderecoDTO dto) throws Exception {
 		Dependente dependenteLogado = usuarioLogadoService.getDependenteLogado();
 
 		Endereco entity = enderecoMapper.toEntity(dto, dependenteLogado);
 		entity.setPrincipal(false);
 
-		Endereco salvo = enderecoRepository.save(entity);
-		return enderecoMapper.toDTO(salvo);
+		return enderecoMapper.toDTO(enderecoRepository.save(entity));
 	}
 
 	@Transactional(readOnly = true)
@@ -78,25 +47,21 @@ public class EnderecoService {
 	@Transactional(readOnly = true)
 	public EnderecoResponseDTO buscarDoLogodaPorId(Long id) {
 		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
-		Endereco entity = buscarEnderecoDoDependente(id, dependenteId);
-		return enderecoMapper.toDTO(entity);
+		return enderecoMapper.toDTO(buscarEnderecoDoDependente(id, dependenteId));
 	}
 
 	@Transactional
-	public EnderecoResponseDTO editarDoLogado(Long id, EnderecoDTO dto) throws Exception {
+	public EnderecoResponseDTO editarDoLogado(Long id, EnderecoDTO dto) {
 		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
 		Endereco entity = buscarEnderecoDoDependente(id, dependenteId);
 
-		boolean eraPrincipal = entity.isPrincipal();
 		enderecoMapper.atualizarEntity(entity, dto);
-		entity.setPrincipal(eraPrincipal);
 
-		if (eraPrincipal && (entity.getTitulo() == null || entity.getTitulo().isBlank())) {
-			entity.setTitulo("Minha Casa");
+		if (entity.isPrincipal() && (entity.getTitulo() == null || entity.getTitulo().isBlank())) {
+			entity.setTitulo("Meu endereço");
 		}
 
-		Endereco atualizado = enderecoRepository.save(entity);
-		return enderecoMapper.toDTO(atualizado);
+		return enderecoMapper.toDTO(enderecoRepository.save(entity));
 	}
 
 	@Transactional
@@ -106,10 +71,6 @@ public class EnderecoService {
 
 		if (entity.isPrincipal()) {
 			throw new BusinessException("Não é possível excluir o endereço principal");
-		}
-
-		if (vinculoRepository.existsByEnderecoId(id)) {
-			throw new BusinessException("Não é possível excluir um endereço associado a um vínculo");
 		}
 
 		enderecoRepository.delete(entity);
