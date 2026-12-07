@@ -23,17 +23,18 @@ public class EnderecoMapper {
         return entity;
     }
 
-    public void atualizarEntity(Endereco entity, EnderecoDTO dto) throws Exception {
+    public void atualizarEntity(Endereco entity, EnderecoDTO dto) {
         entity.setTitulo(dto.getTitulo());
         entity.setLogradouro(dto.getLogradouro());
         entity.setNumero(dto.getNumero());
+        entity.setComplemento(dto.getComplemento());
         entity.setBairro(dto.getBairro());
         entity.setCidade(dto.getCidade());
         entity.setEstado(dto.getEstado());
         entity.setCep(dto.getCep());
 
-        if (dto.getFoto() != null && !dto.getFoto().isBlank()) {
-            entity.setFoto(ImageFileWriter.saveImageToFolder(entity.getFoto(), dto.getFoto()));
+        if (dto.getFoto() != null) {
+            entity.setFoto(dto.getFoto().isBlank() ? null : dto.getFoto());
         }
     }
 

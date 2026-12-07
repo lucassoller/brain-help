@@ -76,28 +76,31 @@ public class EnderecoService {
 	}
 
 	@Transactional(readOnly = true)
-	public EnderecoResponseDTO buscarPorId(Long id) {
+	public EnderecoResponseDTO buscarDoLogodaPorId(Long id) {
 		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
 		Endereco entity = buscarEnderecoDoDependente(id, dependenteId);
 		return enderecoMapper.toDTO(entity);
 	}
 
 	@Transactional
-	public EnderecoResponseDTO editar(Long id, EnderecoDTO dto) throws Exception {
+	public EnderecoResponseDTO editarDoLogado(Long id, EnderecoDTO dto) throws Exception {
 		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
 		Endereco entity = buscarEnderecoDoDependente(id, dependenteId);
 
-		if (entity.isPrincipal()) {
-			throw new BusinessException("Use a rota de endereço principal para editar sua residência");
+		boolean eraPrincipal = entity.isPrincipal();
+		enderecoMapper.atualizarEntity(entity, dto);
+		entity.setPrincipal(eraPrincipal);
+
+		if (eraPrincipal && (entity.getTitulo() == null || entity.getTitulo().isBlank())) {
+			entity.setTitulo("Minha Casa");
 		}
 
-		enderecoMapper.atualizarEntity(entity, dto);
 		Endereco atualizado = enderecoRepository.save(entity);
 		return enderecoMapper.toDTO(atualizado);
 	}
 
 	@Transactional
-	public void deletar(Long id) {
+	public void deletarDoLogado(Long id) {
 		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
 		Endereco entity = buscarEnderecoDoDependente(id, dependenteId);
 

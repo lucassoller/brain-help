@@ -1,6 +1,5 @@
 package com.brain.help.adapter;
 
-import android.app.Activity;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,25 +7,29 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
-import com.brain.help.R;
-import com.brain.help.model.dto.endereco.EnderecoDTO;
-import com.brain.help.util.BitmapUtils;
-import java.util.List;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-public class EnderecosAdapter extends ArrayAdapter<EnderecoDTO> {
+import com.brain.help.R;
+import com.brain.help.model.dto.endereco.EnderecoResponseDTO;
+import com.brain.help.util.AppUtils;
 
-    Context context;
+import java.util.List;
 
-    public EnderecosAdapter(Context context, int resource, List<EnderecoDTO> enderecoDTOS) {
-        super(context, resource, enderecoDTOS);
+public class EnderecosAdapter extends ArrayAdapter<EnderecoResponseDTO> {
+
+    private final Context context;
+
+    public EnderecosAdapter(@NonNull Context context, int resource, @NonNull List<EnderecoResponseDTO> enderecos) {
+        super(context, resource, enderecos);
         this.context = context;
     }
 
-    private class ViewHolder{
+    private static class ViewHolder {
         ImageView ivFoto;
         TextView tvTitulo;
+        TextView tvBadgePrincipal;
         TextView tvEndereco;
     }
 
@@ -34,27 +37,36 @@ public class EnderecosAdapter extends ArrayAdapter<EnderecoDTO> {
     @Override
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
         ViewHolder holder;
-        EnderecoDTO enderecoDTO = getItem(position);
-        LayoutInflater mInflater = (LayoutInflater) context.getSystemService(Activity.LAYOUT_INFLATER_SERVICE);
-        if(convertView == null){
-            convertView = mInflater.inflate(R.layout.list_enderecos, null);
+        EnderecoResponseDTO endereco = getItem(position);
+
+        if (convertView == null) {
+            convertView = LayoutInflater.from(context).inflate(R.layout.list_enderecos, parent, false);
             holder = new ViewHolder();
-            holder.tvTitulo = convertView.findViewById(R.id.tv_titulo);
-            holder.tvEndereco = convertView.findViewById(R.id.tv_endereco);
             holder.ivFoto = convertView.findViewById(R.id.iv_foto);
+            holder.tvTitulo = convertView.findViewById(R.id.tv_titulo);
+            holder.tvBadgePrincipal = convertView.findViewById(R.id.tv_badge_principal);
+            holder.tvEndereco = convertView.findViewById(R.id.tv_endereco);
             convertView.setTag(holder);
-        }else{
+        } else {
             holder = (ViewHolder) convertView.getTag();
         }
 
-        holder.tvTitulo.setText(enderecoDTO.getTitulo());
-        holder.tvEndereco.setText("Endereço: " + enderecoDTO.getLogradouro() + ", "+ enderecoDTO.getNumero() + " - Bairro" + enderecoDTO.getBairro() + ", " +
-                enderecoDTO.getCidade() + " - " + enderecoDTO.getEstado());
-        if(enderecoDTO.getFoto() != null && !enderecoDTO.getFoto().isEmpty()){
-            holder.ivFoto.setImageBitmap(BitmapUtils.base64ToBitmap(enderecoDTO.getFoto()));
-        }else{
-            holder.ivFoto.setImageResource(R.drawable.sem_foto);
+        if (endereco != null) {
+            holder.tvTitulo.setText(endereco.getTitulo());
+            holder.tvBadgePrincipal.setVisibility(endereco.isPrincipal() ? View.VISIBLE : View.GONE);
+
+            String complemento = (endereco.getComplemento() != null && !endereco.getComplemento().isBlank())
+                    ? " (" + endereco.getComplemento() + ")"
+                    : "";
+
+            String textoEndereco = endereco.getLogradouro() + ", " + endereco.getNumero() + complemento
+                    + " - Bairro " + endereco.getBairro()
+                    + ", " + endereco.getCidade() + " - " + endereco.getEstado();
+
+            holder.tvEndereco.setText(textoEndereco);
+            AppUtils.carregarImagemBase64(holder.ivFoto, endereco.getFoto());
         }
+
         return convertView;
     }
 }

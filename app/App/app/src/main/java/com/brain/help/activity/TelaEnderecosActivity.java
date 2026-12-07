@@ -2,45 +2,45 @@ package com.brain.help.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
-import android.view.View;
-import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.ListView;
 import android.widget.Toast;
-import androidx.appcompat.app.AppCompatActivity;
+
+import com.brain.help.R;
+import com.brain.help.adapter.EnderecosAdapter;
+import com.brain.help.model.dto.endereco.EnderecoResponseDTO;
+import com.brain.help.service.EnderecoService;
+import com.brain.help.util.AppUtils;
+import com.brain.help.util.RetrofitUtils;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-import com.brain.help.R;
-import com.brain.help.adapter.EnderecosAdapter;
-import com.brain.help.model.dto.endereco.EnderecoDTO;
-import com.brain.help.service.EnderecoService;
-import com.brain.help.util.MyErrorMessage;
-import com.brain.help.util.RetrofitUtils;
-import com.google.gson.Gson;
-import java.util.ArrayList;
-import java.util.List;
 
 public class TelaEnderecosActivity extends BaseActivity {
 
     private ListView lvEnderecos;
     private Button btAdicionarEndereco;
-    private List<EnderecoDTO> enderecoDTOS = new ArrayList<>();
-    public static EnderecosAdapter enderecosAdapter;
+    private final List<EnderecoResponseDTO> enderecos = new ArrayList<>();
+    private EnderecosAdapter enderecosAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tela_enderecos);
+        RetrofitUtils.init(this);
         this.inicializaComponentes();
+
         this.lvEnderecos.setOnItemClickListener((adapterView, view, i, l) -> {
-            EnderecoDTO enderecoDTO = enderecoDTOS.get(i);
-            Intent itTelaEnderecoCard = new Intent(TelaEnderecosActivity.this, TelaEnderecoCardActivity.class);
-            itTelaEnderecoCard.putExtra("endereco", enderecoDTO);
-            startActivity(itTelaEnderecoCard);
+            EnderecoResponseDTO endereco = enderecos.get(i);
+            if (endereco != null && endereco.getId() != null) {
+                Intent itTelaEnderecoCard = new Intent(TelaEnderecosActivity.this, TelaEnderecoCardActivity.class);
+                itTelaEnderecoCard.putExtra("enderecoId", endereco.getId());
+                startActivity(itTelaEnderecoCard);
+            }
         });
 
         this.btAdicionarEndereco.setOnClickListener(view -> {
@@ -55,30 +55,30 @@ public class TelaEnderecosActivity extends BaseActivity {
         this.getEnderecos();
     }
 
-    private void inicializaComponentes(){
+    private void inicializaComponentes() {
         this.lvEnderecos = findViewById(R.id.lv_enderecos);
         this.btAdicionarEndereco = findViewById(R.id.bt_adicionar_endereco);
+        this.enderecosAdapter = new EnderecosAdapter(this, R.layout.list_enderecos, enderecos);
+        this.lvEnderecos.setAdapter(enderecosAdapter);
     }
 
-    private void getEnderecos(){
+    private void getEnderecos() {
         EnderecoService enderecoService = RetrofitUtils.retrofit.create(EnderecoService.class);
-        enderecoService.buscarTodosEnderecosDoUsuario().enqueue(new Callback<List<EnderecoDTO>>() {
+        enderecoService.buscarTodosEnderecosDoUsuario().enqueue(new Callback<>() {
             @Override
-            public void onResponse(Call<List<EnderecoDTO>> call, Response<List<EnderecoDTO>> response) {
-                if(response.isSuccessful()){
-                    enderecoDTOS = response.body();
-                    enderecosAdapter = new EnderecosAdapter(TelaEnderecosActivity.this, R.layout.list_enderecos, enderecoDTOS);
-                    lvEnderecos.setAdapter(enderecosAdapter);
-                }else{
-                    Gson gson = new Gson();
-                    MyErrorMessage message = gson.fromJson(response.errorBody().charStream(), MyErrorMessage.class);
-                    Toast.makeText(TelaEnderecosActivity.this, message.getMessage(), Toast.LENGTH_SHORT).show();
+            public void onResponse(Call<List<EnderecoResponseDTO>> call, Response<List<EnderecoResponseDTO>> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    enderecos.clear();
+                    enderecos.addAll(response.body());
+                    enderecosAdapter.notifyDataSetChanged();
+                } else {
+                    AppUtils.exibirErroApi(TelaEnderecosActivity.this, response, "Erro ao carregar endereços");
                 }
             }
 
             @Override
-            public void onFailure(Call<List<EnderecoDTO>> call, Throwable t) {
-
+            public void onFailure(Call<List<EnderecoResponseDTO>> call, Throwable t) {
+                Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
     }

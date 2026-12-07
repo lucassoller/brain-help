@@ -41,18 +41,18 @@ public class EnderecoController {
 
 	@GetMapping("/buscar/{id}")
 	public ResponseEntity<EnderecoResponseDTO> buscarPorId(@PathVariable Long id) {
-		return ResponseEntity.ok(enderecoService.buscarPorId(id));
+		return ResponseEntity.ok(enderecoService.buscarDoLogodaPorId(id));
 	}
 
 	@PutMapping("/editar/{id}")
 	public ResponseEntity<EnderecoResponseDTO> editar(@PathVariable Long id,
 													  @Valid @RequestBody EnderecoDTO dto) throws Exception {
-		return ResponseEntity.ok(enderecoService.editar(id, dto));
+		return ResponseEntity.ok(enderecoService.editarDoLogado(id, dto));
 	}
 
 	@DeleteMapping("/deletar/{id}")
 	public ResponseEntity<Void> deletar(@PathVariable Long id) {
-		enderecoService.deletar(id);
+		enderecoService.deletarDoLogado(id);
 		return ResponseEntity.noContent().build();
 	}
 }

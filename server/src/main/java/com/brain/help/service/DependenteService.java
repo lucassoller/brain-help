@@ -36,7 +36,7 @@ public class DependenteService {
     private final PasswordEncoder passwordEncoder;
 
     @Transactional
-    public DependenteResponseDTO criar(DependenteDTO dto) throws Exception {
+    public DependenteResponseDTO criar(DependenteDTO dto) {
         if (dto.getSenha() == null || dto.getSenha().isBlank()) {
             throw new BusinessException("A senha é obrigatória no cadastro");
         }
