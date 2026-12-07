@@ -131,7 +131,7 @@ public class TelaMedicoActivity extends BaseActivity {
 
         this.telefoneMedico = medico.getTelefone();
         if (telefoneMedico != null && !telefoneMedico.isBlank()) {
-            tvTelefoneMedico.setText(telefoneMedico);
+            tvTelefoneMedico.setText(AppUtils.formatarTelefone(telefoneMedico));
             btLigarMedico.setVisibility(View.VISIBLE);
         } else {
             tvTelefoneMedico.setText("Não informado");

@@ -214,6 +214,17 @@
                 android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
+        <!-- Botão Ligar (somente visualização quando houver telefone) -->
+        <Button
+                android:id="@+id/bt_ligar_contato"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:background="@drawable/button_corner_purple"
+                android:text="Ligar para o contato"
+                android:textColor="#FFFFFF"
+                android:visibility="gone" />
+
         <!-- Botão Cadastro -->
         <Button
                 android:id="@+id/bt_cadastrar"
@@ -230,7 +241,7 @@
                 android:id="@+id/ll_acoes_visualizacao"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
+                android:layout_marginTop="12dp"
                 android:orientation="horizontal">
 
             <Button

@@ -113,6 +113,16 @@ public final class AppUtils {
         return resultado.toString();
     }
 
+    public static String formatarTelefone(String telefone) {
+        String digits = removerNaoNumericos(telefone);
+        if (digits.isEmpty()) return "";
+        if (digits.length() > 11) {
+            digits = digits.substring(0, 11);
+        }
+        String mascara = digits.length() > 10 ? "(##) #####-####" : "(##) ####-####";
+        return formatarComMascara(digits, mascara);
+    }
+
     public static String removerNaoNumericos(String texto) {
         return texto == null ? "" : texto.replaceAll("[^\\d]", "");
     }

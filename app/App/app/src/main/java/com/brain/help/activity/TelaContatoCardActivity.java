@@ -3,6 +3,7 @@ package com.brain.help.activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Bitmap;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -65,6 +66,7 @@ public class TelaContatoCardActivity extends BaseActivity implements Validator.V
     @Checked(message = "Sexo é obrigatório")
     private RadioGroup rgSexo;
 
+    private Button btLigarContato;
     private Button btCadastrar;
     private Button btHabilitarEdicao;
     private Button btExcluir;
@@ -101,6 +103,14 @@ public class TelaContatoCardActivity extends BaseActivity implements Validator.V
             this.ativarModoCadastro();
         }
 
+        this.btLigarContato.setOnClickListener(v -> {
+            if (vinculoResponse != null && vinculoResponse.getTelefone() != null && !vinculoResponse.getTelefone().isBlank()) {
+                String apenasDigitos = vinculoResponse.getTelefone().replaceAll("[^0-9+]", "");
+                Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + apenasDigitos));
+                startActivity(intent);
+            }
+        });
+
         this.btCadastrar.setOnClickListener(v -> validator.validate());
         this.btHabilitarEdicao.setOnClickListener(v -> ativarModoEdicao());
         this.btSalvarEdicao.setOnClickListener(v -> validator.validate());
@@ -135,6 +145,7 @@ public class TelaContatoCardActivity extends BaseActivity implements Validator.V
 
         this.rgSexo = findViewById(R.id.rg_sexo);
 
+        this.btLigarContato = findViewById(R.id.bt_ligar_contato);
         this.btCadastrar = findViewById(R.id.bt_cadastrar);
         this.btHabilitarEdicao = findViewById(R.id.bt_habilitar_edicao);
         this.btExcluir = findViewById(R.id.bt_excluir);
@@ -183,6 +194,7 @@ public class TelaContatoCardActivity extends BaseActivity implements Validator.V
         this.ivFoto.setImageResource(R.drawable.add_photo);
         this.setCamposEditaveis(true);
 
+        this.btLigarContato.setVisibility(View.GONE);
         this.btCadastrar.setVisibility(View.VISIBLE);
         this.llAcoesVisualizacao.setVisibility(View.GONE);
         this.llAcoesEdicao.setVisibility(View.GONE);
@@ -193,6 +205,11 @@ public class TelaContatoCardActivity extends BaseActivity implements Validator.V
         this.tvTituloTela.setText("Detalhes do contato");
         this.tvDicaFoto.setVisibility(View.GONE);
         this.setCamposEditaveis(false);
+
+        boolean temTelefone = vinculoResponse != null
+                && vinculoResponse.getTelefone() != null
+                && !vinculoResponse.getTelefone().isBlank();
+        this.btLigarContato.setVisibility(temTelefone ? View.VISIBLE : View.GONE);
 
         this.btCadastrar.setVisibility(View.GONE);
         this.llAcoesVisualizacao.setVisibility(View.VISIBLE);
@@ -205,6 +222,7 @@ public class TelaContatoCardActivity extends BaseActivity implements Validator.V
         this.tvDicaFoto.setVisibility(View.VISIBLE);
         this.setCamposEditaveis(true);
 
+        this.btLigarContato.setVisibility(View.GONE);
         this.btCadastrar.setVisibility(View.GONE);
         this.llAcoesVisualizacao.setVisibility(View.GONE);
         this.llAcoesEdicao.setVisibility(View.VISIBLE);
@@ -242,6 +260,9 @@ public class TelaContatoCardActivity extends BaseActivity implements Validator.V
         this.etDataNascimento.setText(AppUtils.converterDataIsoParaBr(vinculoResponse.getDataNascimento()));
         this.etLembrancas.setText(vinculoResponse.getLembrancas());
 
+        boolean temTelefone = vinculoResponse.getTelefone() != null && !vinculoResponse.getTelefone().isBlank();
+        this.btLigarContato.setVisibility(!editando && temTelefone ? View.VISIBLE : View.GONE);
+
         if (vinculoResponse.getSexo() != null) {
             if (vinculoResponse.getSexo() == Sexo.MASCULINO) {
                 rgSexo.check(R.id.rb_masculino);
@@ -257,7 +278,6 @@ public class TelaContatoCardActivity extends BaseActivity implements Validator.V
 
     @Override
     public void onValidationSucceeded() {
-
         String dataNascIso = null;
         String dataNascTexto = etDataNascimento.getText().toString().trim();
         if (!dataNascTexto.isEmpty()) {
