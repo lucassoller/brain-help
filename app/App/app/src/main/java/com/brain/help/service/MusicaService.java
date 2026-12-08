@@ -1,7 +1,10 @@
 package com.brain.help.service;
 
-import com.brain.help.model.Musica;
+import com.brain.help.model.dto.musica.MusicaDTO;
+import com.brain.help.model.dto.musica.MusicaResponseDTO;
+
 import java.util.List;
+
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
@@ -9,24 +12,25 @@ import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
 import retrofit2.http.Path;
+import retrofit2.http.Query;
 
 public interface MusicaService {
 
-    @GET("musica/buscar/todos")
-    Call<List<Musica>> buscarTodasMusicas();
+    @POST("musicas/cadastrar")
+    Call<MusicaResponseDTO> cadastrarMusica(@Body MusicaDTO musicaDTO);
 
-    @GET("musica/buscar/todos/usuario")
-    Call<List<Musica>> buscarTodasMusicasDoUsuario();
+    @GET("musicas/buscar/todas")
+    Call<List<MusicaResponseDTO>> buscarTodasMusicas();
 
-    @GET("musica/buscar/{id}")
-    Call<Musica> buscarMusicaPorId(@Path("id") Long id);
+    @GET("musicas/buscar/{id}")
+    Call<MusicaResponseDTO> buscarMusicaPorId(@Path("id") Long id);
 
-    @POST("musica/cadastrar")
-    Call<Void> cadastrarMusica(@Body Musica musica);
+    @GET("musicas/buscar")
+    Call<List<MusicaResponseDTO>> buscarPorNomeOuCantor(@Query("termo") String termo);
 
-    @PUT("musica/editar")
-    Call<Void> editarMusica(@Body Musica musica);
+    @PUT("musicas/editar/{id}")
+    Call<MusicaResponseDTO> editarMusica(@Path("id") Long id, @Body MusicaDTO musicaDTO);
 
-    @DELETE("musica/deletar/{id}")
+    @DELETE("musicas/deletar/{id}")
     Call<Void> deletarMusica(@Path("id") Long id);
 }

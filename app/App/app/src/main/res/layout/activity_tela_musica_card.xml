@@ -1,170 +1,208 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="#B9E5FF"
-    android:id="@+id/layout"
-    tools:context=".activity.TelaMusicaCardActivity">
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+            xmlns:app="http://schemas.android.com/apk/res-auto"
+            xmlns:tools="http://schemas.android.com/tools"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#B9E5FF"
+            android:fillViewport="true"
+            tools:context=".activity.TelaMusicaCardActivity">
 
-    <TextView
-        android:id="@+id/textView10"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentTop="true"
-        android:layout_marginStart="30dp"
-        android:layout_marginLeft="30dp"
-        android:layout_marginTop="15dp"
-        android:text="Nova música"
-        android:textSize="13pt" />
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="30dp"
+            android:paddingTop="24dp"
+            android:paddingEnd="30dp"
+            android:paddingBottom="32dp">
 
-    <TextView
-        android:id="@+id/tv_musica"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/textView10"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentLeft="true"
-        android:layout_marginStart="30dp"
-        android:layout_marginLeft="30dp"
-        android:layout_marginTop="20dp"
-        android:text="Nome da música"
-        android:textSize="9pt" />
+        <TextView
+                android:id="@+id/tv_titulo_tela"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:gravity="center"
+                android:text="Detalhes da música"
+                android:textColor="#000000"
+                android:textSize="28sp"
+                android:textStyle="bold" />
 
-    <EditText
-        android:id="@+id/et_musica"
-        android:layout_width="350dp"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/tv_musica"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="5dp"
-        android:background="#FFFFFF"
-        android:ems="10"
-        android:hint="Música"
-        android:inputType="textPersonName"
-        android:padding="10dp"
-        android:textColorHint="#38B6FF" />
+        <!-- Player do YouTube (aparece automaticamente quando houver link válido) -->
+        <LinearLayout
+                android:id="@+id/ll_container_player"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="#000000"
+                android:orientation="vertical"
+                android:padding="4dp"
+                android:visibility="gone">
 
-    <TextView
-        android:id="@+id/tv_cantor"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/et_musica"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentLeft="true"
-        android:layout_marginStart="30dp"
-        android:layout_marginLeft="30dp"
-        android:layout_marginTop="20dp"
-        android:text="Cantor"
-        android:textSize="9pt" />
+            <com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView
+                    android:id="@+id/youtube_player_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:enableAutomaticInitialization="false" />
+        </LinearLayout>
 
-    <EditText
-        android:id="@+id/et_cantor"
-        android:layout_width="350dp"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/tv_cantor"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="5dp"
-        android:background="#FFFFFF"
-        android:ems="10"
-        android:hint="Cantor"
-        android:inputType="textPersonName"
-        android:padding="10dp"
-        android:textColorHint="#38B6FF" />
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Nome da música"
+                android:textSize="18sp" />
 
-    <TextView
-        android:id="@+id/tv_arquivo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/et_cantor"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentLeft="true"
-        android:layout_marginStart="30dp"
-        android:layout_marginLeft="30dp"
-        android:layout_marginTop="20dp"
-        android:text="Arquivo"
-        android:textSize="9pt" />
+        <EditText
+                android:id="@+id/et_nome_musica"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="5dp"
+                android:background="#FFFFFF"
+                android:hint="Nome da música"
+                android:inputType="textCapSentences"
+                android:padding="12dp"
+                android:textColor="#000000"
+                android:textColorHint="#38B6FF" />
 
-    <EditText
-        android:id="@+id/et_arquivo"
-        android:layout_width="350dp"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/tv_arquivo"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="5dp"
-        android:background="#FFFFFF"
-        android:ems="10"
-        android:hint=".mp3"
-        android:inputType="textPersonName"
-        android:padding="10dp"
-        android:textColorHint="#38B6FF" />
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Cantor"
+                android:textSize="18sp" />
 
-    <TextView
-        android:id="@+id/tv_lembrancas"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/et_arquivo"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentLeft="true"
-        android:layout_marginStart="30dp"
-        android:layout_marginLeft="30dp"
-        android:layout_marginTop="20dp"
-        android:text="Lembranças"
-        android:textSize="9pt" />
+        <EditText
+                android:id="@+id/et_cantor"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="5dp"
+                android:background="#FFFFFF"
+                android:hint="Cantor ou banda"
+                android:inputType="textPersonName|textCapWords"
+                android:padding="12dp"
+                android:textColor="#000000"
+                android:textColorHint="#38B6FF" />
 
-    <EditText
-        android:id="@+id/et_lembrancas"
-        android:layout_width="350dp"
-        android:layout_height="100dp"
-        android:ems="10"
-        android:gravity="start|top"
-        android:inputType="textMultiLine"
-        android:layout_below="@+id/tv_lembrancas"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="5dp"
-        android:background="#FFFFFF"
-        android:padding="10dp"
-        android:text=""
-        android:textColorHint="#38B6FF" />
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Link do YouTube"
+                android:textSize="18sp" />
 
-    <Button
-        android:id="@+id/bt_cadastrar"
-        android:layout_width="350dp"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/et_lembrancas"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="30dp"
-        android:background="@drawable/button_corner_purple"
-        android:text="Cadastrar"
-        android:textColor="#FFFFFF" />
+        <EditText
+                android:id="@+id/et_link_youtube"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="5dp"
+                android:background="#FFFFFF"
+                android:hint="Cole o link do YouTube aqui"
+                android:inputType="textUri"
+                android:padding="12dp"
+                android:textColor="#000000"
+                android:textColorHint="#38B6FF" />
 
-    <Button
-        android:id="@+id/bt_editar"
-        android:layout_width="165dp"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/et_lembrancas"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentLeft="true"
-        android:layout_marginStart="30dp"
-        android:layout_marginLeft="30dp"
-        android:layout_marginTop="30dp"
-        android:background="@drawable/button_corner_purple"
-        android:text="Editar"
-        android:textColor="#FFFFFF" />
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Lembranças"
+                android:textSize="18sp" />
 
-    <Button
-        android:id="@+id/bt_excluir"
-        android:layout_width="165dp"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/et_lembrancas"
-        android:layout_alignParentEnd="true"
-        android:layout_alignParentRight="true"
-        android:layout_marginTop="30dp"
-        android:layout_marginEnd="30dp"
-        android:layout_marginRight="30dp"
-        android:background="@drawable/button_corner_red"
-        android:text="Excluir"
-        android:textColor="#FFFFFF" />
-</RelativeLayout>
+        <EditText
+                android:id="@+id/et_lembrancas"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_marginTop="5dp"
+                android:background="#FFFFFF"
+                android:gravity="start|top"
+                android:hint="Histórias, momentos ou pessoas ligadas a essa música"
+                android:inputType="textMultiLine|textCapSentences"
+                android:padding="12dp"
+                android:textColor="#000000"
+                android:textColorHint="#38B6FF" />
+
+        <!-- Botão Abrir no YouTube (fallback no modo visualização) -->
+        <Button
+                android:id="@+id/bt_abrir_youtube"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/button_corner_purple"
+                android:text="Abrir no YouTube"
+                android:textColor="#FFFFFF"
+                android:visibility="gone" />
+
+        <!-- Botão Cadastro -->
+        <Button
+                android:id="@+id/bt_cadastrar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:background="@drawable/button_corner_purple"
+                android:text="Cadastrar"
+                android:textColor="#FFFFFF"
+                android:visibility="gone" />
+
+        <!-- Botões Visualização -->
+        <LinearLayout
+                android:id="@+id/ll_acoes_visualizacao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+            <Button
+                    android:id="@+id/bt_habilitar_edicao"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/button_corner_purple"
+                    android:text="Editar"
+                    android:textColor="#FFFFFF" />
+
+            <Button
+                    android:id="@+id/bt_excluir"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/button_corner_red"
+                    android:text="Excluir"
+                    android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- Botões Edição -->
+        <LinearLayout
+                android:id="@+id/ll_acoes_edicao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+            <Button
+                    android:id="@+id/bt_salvar_edicao"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/button_corner_purple"
+                    android:text="Salvar"
+                    android:textColor="#FFFFFF" />
+
+            <Button
+                    android:id="@+id/bt_cancelar_edicao"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/button_corner_red"
+                    android:text="Cancelar"
+                    android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

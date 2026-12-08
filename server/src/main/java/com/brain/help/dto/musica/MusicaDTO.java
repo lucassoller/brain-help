@@ -18,6 +18,6 @@ public class MusicaDTO {
     @Size(max = 2000, message = "As lembranças devem ter no máximo 2000 caracteres")
     private String lembrancas;
 
-    @NotBlank(message = "A música é obrigatória")
+    @NotBlank(message = "O link da música é obrigatório")
     private String musica;
 }
