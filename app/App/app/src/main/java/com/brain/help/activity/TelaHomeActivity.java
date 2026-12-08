@@ -1,9 +1,15 @@
 package com.brain.help.activity;
 
+import android.Manifest;
+import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.widget.ImageView;
 
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import com.brain.help.R;
 import com.brain.help.util.RetrofitUtils;
 
@@ -50,6 +56,7 @@ public class TelaHomeActivity extends BaseActivity {
         this.ivPerfil.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaPerfilActivity.class)));
         this.ivDesempenhos.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaDesempenhosActivity.class)));
         this.ivEmergencia.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaEmergenciaActivity.class)));
+        solicitarPermissaoNotificacao(this);
     }
 
     private void inicializaComponentes() {
@@ -65,5 +72,18 @@ public class TelaHomeActivity extends BaseActivity {
         this.ivPerfil = findViewById(R.id.iv_perfil);
         this.ivDesempenhos = findViewById(R.id.iv_desempenhos);
         this.ivEmergencia = findViewById(R.id.iv_emergencia);
+    }
+
+    public static void solicitarPermissaoNotificacao(Activity activity) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(activity, Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(
+                        activity,
+                        new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                        101
+                );
+            }
+        }
     }
 }

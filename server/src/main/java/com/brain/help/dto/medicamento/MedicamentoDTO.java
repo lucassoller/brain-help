@@ -34,8 +34,8 @@ public class MedicamentoDTO {
     @NotNull(message = "A data e horário inicial são obrigatórios")
     private LocalDateTime dataHoraInicial;
 
-    @NotNull(message = "A data final é obrigatória")
-    private LocalDate dataFinal;
+    @NotNull(message = "A data e horário final é obrigatória")
+    private LocalDateTime dataHoraFinal;
 
     private Frequencia frequencia;
 

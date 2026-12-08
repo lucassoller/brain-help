@@ -1,29 +1,39 @@
 package com.brain.help.service;
 
-import com.brain.help.model.Tarefa;
+import com.brain.help.model.dto.tarefa.TarefaDTO;
+import com.brain.help.model.dto.tarefa.TarefaResponseDTO;
+
 import java.util.List;
+
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
 import retrofit2.http.GET;
+import retrofit2.http.PATCH;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
 import retrofit2.http.Path;
 
 public interface TarefaService {
 
-    @GET("tarefa/buscar/todos")
-    Call<List<Tarefa>> buscarTodasTarefas();
+    @POST("tarefas/cadastrar")
+    Call<TarefaResponseDTO> cadastrarTarefa(@Body TarefaDTO tarefaDTO);
 
-    @GET("tarefa/buscar/{id}")
-    Call<Tarefa> buscarTarefaPorId(@Path("id") Long id);
+    @GET("tarefas/buscar/todas")
+    Call<List<TarefaResponseDTO>> buscarTodasTarefas();
 
-    @POST("tarefa/cadastrar")
-    Call<Void> cadastrarTarefa(@Body Tarefa tarefa);
+    @GET("tarefas/buscar/{id}")
+    Call<TarefaResponseDTO> buscarTarefaPorId(@Path("id") Long id);
 
-    @PUT("tarefa/editar")
-    Call<Void> editarTarefa(@Body Tarefa tarefa);
+    @PUT("tarefas/editar/{id}")
+    Call<TarefaResponseDTO> editarTarefa(@Path("id") Long id, @Body TarefaDTO tarefaDTO);
 
-    @DELETE("tarefa/deletar/{id}")
+    @PATCH("tarefas/finalizar/{id}")
+    Call<TarefaResponseDTO> finalizarTarefa(@Path("id") Long id);
+
+    @PATCH("tarefas/reabrir/{id}")
+    Call<TarefaResponseDTO> reabrirTarefa(@Path("id") Long id);
+
+    @DELETE("tarefas/deletar/{id}")
     Call<Void> deletarTarefa(@Path("id") Long id);
 }

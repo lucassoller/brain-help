@@ -17,7 +17,7 @@ import com.brain.help.model.Medicamento;
 import com.brain.help.model.enumerated.Frequencia;
 import com.brain.help.model.enumerated.Medida;
 import com.brain.help.service.MedicamentoService;
-import com.brain.help.util.AlarmSender;
+//import com.brain.help.util.AlarmSender;
 import com.brain.help.util.BitmapUtils;
 import com.brain.help.util.ImagePickerUtils;
 import com.brain.help.util.MyErrorMessage;
@@ -283,7 +283,7 @@ public class TelaMedicamentoCardActivity extends BaseActivity implements Validat
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if(response.isSuccessful()){
                     Toast.makeText(getApplicationContext(), "Cadastro concluído", Toast.LENGTH_LONG).show();
-                    AlarmSender.agendarMedicamento(TelaMedicamentoCardActivity.this, medicamento);
+                    //AlarmSender.agendarMedicamento(TelaMedicamentoCardActivity.this, medicamento);
                     finish();
                 }else{
                     Gson gson = new Gson();

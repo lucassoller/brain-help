@@ -58,7 +58,7 @@ public class MedicamentoService {
 		entity.setQuantidade(dto.getQuantidade());
 		entity.setMedida(dto.getMedida());
 		entity.setDataHoraInicial(dto.getDataHoraInicial());
-		entity.setDataFinal(dto.getDataFinal());
+		entity.setDataHoraFinal(dto.getDataHoraFinal());
 		entity.setFrequencia(dto.getFrequencia());
 
 		if (dto.getFoto() != null && !dto.getFoto().isBlank()) {
@@ -82,7 +82,7 @@ public class MedicamentoService {
 	}
 
 	private void validarDatas(MedicamentoDTO dto) {
-		if (dto.getDataFinal() != null && dto.getDataFinal().isBefore(dto.getDataHoraInicial().toLocalDate())) {
+		if (dto.getDataHoraFinal() != null && dto.getDataHoraFinal().isBefore(dto.getDataHoraInicial())) {
 			throw new BusinessException("A data final não pode ser anterior à data de início");
 		}
 	}
@@ -97,7 +97,7 @@ public class MedicamentoService {
 		entity.setQuantidade(dto.getQuantidade());
 		entity.setMedida(dto.getMedida());
 		entity.setDataHoraInicial(dto.getDataHoraInicial());
-		entity.setDataFinal(dto.getDataFinal());
+		entity.setDataHoraFinal(dto.getDataHoraFinal());
 		entity.setFrequencia(dto.getFrequencia());
 		entity.setDependente(dependente);
 
@@ -119,7 +119,7 @@ public class MedicamentoService {
 		dto.setQuantidade(entity.getQuantidade());
 		dto.setMedida(entity.getMedida());
 		dto.setDataHoraInicial(entity.getDataHoraInicial());
-		dto.setDataFinal(entity.getDataFinal());
+		dto.setDataHoraFinal(entity.getDataHoraFinal());
 		dto.setFrequencia(entity.getFrequencia());
 		dto.setFoto(entity.getFoto());
 

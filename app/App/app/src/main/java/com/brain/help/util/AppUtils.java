@@ -27,8 +27,12 @@ public final class AppUtils {
     }
 
     // =========================================================================
-    // 1. MÁSCARAS DE INPUT (Data, Telefone, CEP)
+    // 1. MÁSCARAS DE INPUT (Data, Hora, Telefone, CEP)
     // =========================================================================
+
+    public static void aplicarMascaraHora(EditText editText) {
+        aplicarMascaraGenerica(editText, "##:##", 4);
+    }
 
     public static void aplicarMascaraData(EditText editText) {
         aplicarMascaraGenerica(editText, "##/##/####", 8);
@@ -145,6 +149,22 @@ public final class AppUtils {
         }
     }
 
+    /** Converte "dd/MM/yyyy" + "HH:mm" (tela) para "yyyy-MM-dd'T'HH:mm:ss" (API Spring Boot) */
+    public static String converterDataHoraBrParaIso(String dataBr, String horaBr) {
+        if (dataBr == null || dataBr.trim().isEmpty() || horaBr == null || horaBr.trim().isEmpty()) {
+            return null;
+        }
+        SimpleDateFormat entrada = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault());
+        entrada.setLenient(false);
+        SimpleDateFormat saida = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:00", Locale.getDefault());
+        try {
+            Date date = entrada.parse(dataBr.trim() + " " + horaBr.trim());
+            return date != null ? saida.format(date) : null;
+        } catch (ParseException e) {
+            return null;
+        }
+    }
+
     /** Converte "yyyy-MM-dd" (API) para "dd/MM/yyyy" (tela) */
     public static String converterDataIsoParaBr(String dataIso) {
         if (dataIso == null || dataIso.isEmpty()) return "";
@@ -171,6 +191,18 @@ public final class AppUtils {
         } catch (ParseException e) {
             return dataIso;
         }
+    }
+
+    /** Extrai "dd/MM/yyyy" de uma string ISO "yyyy-MM-dd'T'HH:mm:ss" */
+    public static String extrairDataBrDeIso(String dataHoraIso) {
+        if (dataHoraIso == null || dataHoraIso.length() < 10) return "";
+        return converterDataIsoParaBr(dataHoraIso.substring(0, 10));
+    }
+
+    /** Extrai "HH:mm" de uma string ISO "yyyy-MM-dd'T'HH:mm:ss" */
+    public static String extrairHoraDeIso(String dataHoraIso) {
+        if (dataHoraIso == null || dataHoraIso.length() < 16) return "";
+        return dataHoraIso.substring(11, 16);
     }
 
     /** Formata segundos por extenso: "2 minutos e 5 segundos" */

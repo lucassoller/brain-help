@@ -45,7 +45,7 @@ public class Medicamento {
 	private LocalDateTime dataHoraInicial;
 
 	@Column(nullable = false)
-	private LocalDate dataFinal;
+	private LocalDateTime dataHoraFinal;
 
 	@Enumerated(EnumType.STRING)
 	@Column(length = 30)

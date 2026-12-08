@@ -19,7 +19,7 @@ public class MedicamentoResponseDTO {
     private int quantidade;
     private Medida medida;
     private LocalDateTime dataHoraInicial;
-    private LocalDate dataFinal;
+    private LocalDateTime dataHoraFinal;
     private Frequencia frequencia;
     private String foto;
 }

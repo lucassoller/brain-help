@@ -27,6 +27,8 @@ public class Tarefa {
 	@Column(nullable = false)
 	private LocalDateTime dataCriacao;
 
+	private LocalDateTime dataPrevista;
+
 	private LocalDateTime dataFinalizacao;
 
 	@Enumerated(EnumType.STRING)

@@ -44,6 +44,11 @@ public class TarefaController {
 		return ResponseEntity.ok(tarefaService.finalizar(id));
 	}
 
+	@PatchMapping("/reabrir/{id}")
+	public ResponseEntity<TarefaResponseDTO> reabrir(@PathVariable Long id) {
+		return ResponseEntity.ok(tarefaService.reabrir(id));
+	}
+
 	@DeleteMapping("/deletar/{id}")
 	public ResponseEntity<Void> deletar(@PathVariable Long id) {
 		tarefaService.deletar(id);

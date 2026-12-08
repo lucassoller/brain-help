@@ -49,7 +49,11 @@ public class TarefaService {
 	@Transactional
 	public TarefaResponseDTO editar(Long id, TarefaDTO dto) {
 		Tarefa entity = buscarTarefaDoDependente(id);
+		if (entity.getStatusTarefa() == StatusTarefa.CONCLUIDA) {
+			throw new BusinessException("Reabra a tarefa antes de editá-la");
+		}
 		entity.setTarefa(dto.getTarefa());
+		entity.setDataPrevista(dto.getDataPrevista());
 		entity.setDescricao(dto.getDescricao());
 
 		Tarefa atualizada = tarefaRepository.save(entity);
@@ -72,6 +76,21 @@ public class TarefaService {
 	}
 
 	@Transactional
+	public TarefaResponseDTO reabrir(Long id) {
+		Tarefa entity = buscarTarefaDoDependente(id);
+
+		if (entity.getStatusTarefa() == StatusTarefa.NAO_CONCLUIDA) {
+			throw new BusinessException("Esta tarefa não foi finalizada");
+		}
+
+		entity.setStatusTarefa(StatusTarefa.NAO_CONCLUIDA);
+		entity.setDataFinalizacao(null);
+
+		Tarefa finalizada = tarefaRepository.save(entity);
+		return toDTO(finalizada);
+	}
+
+	@Transactional
 	public void deletar(Long id) {
 		Tarefa entity = buscarTarefaDoDependente(id);
 		tarefaRepository.delete(entity);
@@ -87,6 +106,7 @@ public class TarefaService {
 		Tarefa entity = new Tarefa();
 		entity.setTarefa(dto.getTarefa());
 		entity.setDescricao(dto.getDescricao());
+		entity.setDataPrevista(dto.getDataPrevista());
 		entity.setDataCriacao(LocalDateTime.now());
 		entity.setStatusTarefa(StatusTarefa.NAO_CONCLUIDA);
 		entity.setDependente(dependente);
@@ -99,6 +119,7 @@ public class TarefaService {
 		dto.setTarefa(entity.getTarefa());
 		dto.setDescricao(entity.getDescricao());
 		dto.setDataCriacao(entity.getDataCriacao());
+		dto.setDataPrevista(entity.getDataPrevista());
 		dto.setDataFinalizacao(entity.getDataFinalizacao());
 		dto.setStatusTarefa(entity.getStatusTarefa());
 		return dto;

@@ -12,6 +12,7 @@ public class TarefaResponseDTO {
     private String tarefa;
     private String descricao;
     private LocalDateTime dataCriacao;
+    private LocalDateTime dataPrevista;
     private LocalDateTime dataFinalizacao;
     private StatusTarefa statusTarefa;
 }

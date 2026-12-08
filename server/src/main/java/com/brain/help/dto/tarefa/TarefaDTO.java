@@ -4,6 +4,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
+import java.time.LocalDateTime;
+
 @Data
 public class TarefaDTO {
 
@@ -14,4 +16,6 @@ public class TarefaDTO {
     @NotBlank(message = "A descrição é obrigatória")
     @Size(max = 2000, message = "A descrição deve ter no máximo 2000 caracteres")
     private String descricao;
+
+    private LocalDateTime dataPrevista;
 }

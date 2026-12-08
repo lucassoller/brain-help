@@ -1,73 +1,105 @@
 package com.brain.help.adapter;
 
-import android.app.Activity;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.ImageButton;
 import android.widget.TextView;
-import com.brain.help.R;
-import com.brain.help.model.Tarefa;
-import java.text.SimpleDateFormat;
-import java.util.List;
-import java.util.Locale;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-public class TarefasAdapter extends ArrayAdapter<Tarefa> {
+import com.brain.help.R;
+import com.brain.help.model.dto.tarefa.TarefaResponseDTO;
+import com.brain.help.model.enumerated.StatusTarefa;
+import com.brain.help.util.AppUtils;
 
-    Context context;
-    Tarefa tarefa;
+import java.util.List;
 
-    public TarefasAdapter(Context context, int resource, List<Tarefa> tarefas) {
-        super(context, resource, tarefas);
-        this.context = context;
+public class TarefasAdapter extends ArrayAdapter<TarefaResponseDTO> {
+
+    public interface OnAcaoStatusClickListener {
+        void onConcluirClick(TarefaResponseDTO tarefa);
+        void onReabrirClick(TarefaResponseDTO tarefa);
     }
 
-    private class ViewHolder{
+    private final Context context;
+    private final OnAcaoStatusClickListener statusListener;
+
+    public TarefasAdapter(@NonNull Context context, int resource, @NonNull List<TarefaResponseDTO> tarefas,
+                          OnAcaoStatusClickListener statusListener) {
+        super(context, resource, tarefas);
+        this.context = context;
+        this.statusListener = statusListener;
+    }
+
+    private static class ViewHolder {
         TextView tvTitulo;
+        TextView tvBadgeStatus;
         TextView tvData;
-        TextView tvHorario;
-        TextView tvStatus;
+        ImageButton ibAcaoStatus;
     }
 
     @NonNull
     @Override
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
         ViewHolder holder;
-        tarefa = getItem(position);
-        LayoutInflater mInflater = (LayoutInflater) context.getSystemService(Activity.LAYOUT_INFLATER_SERVICE);
-        if(convertView == null){
-            convertView = mInflater.inflate(R.layout.list_tarefas, null);
+        TarefaResponseDTO tarefa = getItem(position);
+
+        if (convertView == null) {
+            convertView = LayoutInflater.from(context).inflate(R.layout.list_tarefas, parent, false);
             holder = new ViewHolder();
             holder.tvTitulo = convertView.findViewById(R.id.tv_titulo);
+            holder.tvBadgeStatus = convertView.findViewById(R.id.tv_badge_status);
             holder.tvData = convertView.findViewById(R.id.tv_data);
-            holder.tvHorario = convertView.findViewById(R.id.tv_horario);
-            holder.tvStatus = convertView.findViewById(R.id.tv_status);
+            holder.ibAcaoStatus = convertView.findViewById(R.id.ib_concluir_tarefa);
             convertView.setTag(holder);
-        }else{
+        } else {
             holder = (ViewHolder) convertView.getTag();
         }
 
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", new Locale("pt", "BR"));
-        String data = dateFormat.format(tarefa.getDataRealizacao());
+        if (tarefa != null) {
+            holder.tvTitulo.setText(tarefa.getTarefa());
 
-        SimpleDateFormat timeFormat = new SimpleDateFormat("HH:mm", new Locale("pt", "BR"));
-        String hora = timeFormat.format(tarefa.getDataRealizacao());
+            boolean concluida = tarefa.getStatusTarefa() == StatusTarefa.CONCLUIDA;
+            if (concluida) {
+                holder.tvBadgeStatus.setText("Concluída");
+                holder.tvBadgeStatus.setBackgroundResource(R.drawable.button_corner_purple);
 
-        holder.tvTitulo.setText("Tarefa: "+tarefa.getTarefa());
-        holder.tvData.setText("Data: "+data);
-        holder.tvHorario.setText("Horário: "+hora);
+                String dataFim = AppUtils.formatarDataHoraIso(tarefa.getDataFinalizacao());
+                holder.tvData.setText(dataFim.isEmpty() ? "Concluída" : "Concluída em: " + dataFim);
 
-        switch (tarefa.getStatusTarefa()){
-            case CONCLUIDA:
-                holder.tvStatus.setText("Status: Concluída");
-                break;
-            case NAO_CONCLUIDA:
-                holder.tvStatus.setText("Status: Não concluída");
-                break;
+                holder.ibAcaoStatus.setImageResource(R.drawable.checked);
+                holder.ibAcaoStatus.setContentDescription("Reabrir tarefa");
+                holder.ibAcaoStatus.setOnClickListener(v -> {
+                    if (statusListener != null) {
+                        statusListener.onReabrirClick(tarefa);
+                    }
+                });
+            } else {
+                holder.tvBadgeStatus.setText("Pendente");
+                holder.tvBadgeStatus.setBackgroundResource(R.drawable.button_corner_red);
+
+                String dataPrevista = AppUtils.formatarDataHoraIso(tarefa.getDataPrevista());
+                if (!dataPrevista.isEmpty()) {
+                    holder.tvData.setText("Prevista para: " + dataPrevista);
+                } else {
+                    String dataCriacao = AppUtils.formatarDataHoraIso(tarefa.getDataCriacao());
+                    holder.tvData.setText(dataCriacao.isEmpty() ? "" : "Criada em: " + dataCriacao);
+                }
+
+                holder.ibAcaoStatus.setImageResource(R.drawable.unchecked);
+                holder.ibAcaoStatus.setContentDescription("Concluir tarefa");
+                holder.ibAcaoStatus.setOnClickListener(v -> {
+                    if (statusListener != null) {
+                        statusListener.onConcluirClick(tarefa);
+                    }
+                });
+            }
         }
+
         return convertView;
     }
 }
