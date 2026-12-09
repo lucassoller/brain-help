@@ -26,7 +26,7 @@ public class MedicamentoDTO {
 
     @NotNull(message = "A quantidade é obrigatória")
     @Positive(message = "A quantidade deve ser maior que zero")
-    private int quantidade;
+    private Integer quantidade;
 
     @NotNull(message = "A medida é obrigatória")
     private Medida medida;
@@ -34,7 +34,6 @@ public class MedicamentoDTO {
     @NotNull(message = "A data e horário inicial são obrigatórios")
     private LocalDateTime dataHoraInicial;
 
-    @NotNull(message = "A data e horário final é obrigatória")
     private LocalDateTime dataHoraFinal;
 
     private Frequencia frequencia;

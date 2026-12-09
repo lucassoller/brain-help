@@ -1,4 +1,4 @@
-package com.brain.help.model;
+package com.brain.help.model.dto.medicamento;
 
 import com.brain.help.model.dto.dependente.DependenteDTO;
 import com.brain.help.model.enumerated.Frequencia;
@@ -6,18 +6,16 @@ import com.brain.help.model.enumerated.Medida;
 import java.io.Serializable;
 import java.util.Date;
 
-public class Medicamento implements Serializable {
-
-    private Integer codMedicamento;
+public class MedicamentoDTO implements Serializable {
     private String nomeMedicamento;
     private String funcao;
     private String contraIndicacoes;
     private String efeitosColaterais;
-    private int quantidade;
+    private Integer quantidade;
     private Medida medida;
-    private Date horario;
+    private String dataHoraInicial;
+    private String dataHoraFinal;
     private Frequencia frequencia;
-    private DependenteDTO dependenteDto;
     private String foto;
 
     public String getFoto() {
@@ -26,14 +24,6 @@ public class Medicamento implements Serializable {
 
     public void setFoto(String foto) {
         this.foto = foto;
-    }
-
-    public Integer getCodMedicamento() {
-        return codMedicamento;
-    }
-
-    public void setCodMedicamento(Integer codMedicamento) {
-        this.codMedicamento = codMedicamento;
     }
 
     public String getNomeMedicamento() {
@@ -68,11 +58,11 @@ public class Medicamento implements Serializable {
         this.efeitosColaterais = efeitosColaterais;
     }
 
-    public int getQuantidade() {
+    public Integer getQuantidade() {
         return quantidade;
     }
 
-    public void setQuantidade(int quantidade) {
+    public void setQuantidade(Integer quantidade) {
         this.quantidade = quantidade;
     }
 
@@ -83,22 +73,6 @@ public class Medicamento implements Serializable {
     public void setMedida(Medida medida) {
         this.medida = medida;
     }
-
-    public Date getHorario() {
-        return horario;
-    }
-
-    public void setHorario(Date horario) {
-        this.horario = horario;
-    }
-
-    public DependenteDTO getDependente() {
-        return dependenteDto;
-    }
-
-    public void setDependente(DependenteDTO dependenteDto) {
-        this.dependenteDto = dependenteDto;
-    }
     public Frequencia getFrequencia() {
         return frequencia;
     }
@@ -107,22 +81,37 @@ public class Medicamento implements Serializable {
         this.frequencia = frequencia;
     }
 
-    public Medicamento(Integer codMedicamento, String nomeMedicamento, String funcao, String contraIndicacoes, String efeitosColaterais, int quantidade, Medida medida, Date horario, Frequencia frequencia, DependenteDTO dependenteDto, String foto) {
-        this.codMedicamento = codMedicamento;
+    public MedicamentoDTO() {
+        super();
+        // TODO Auto-generated constructor stub
+    }
+
+    public String getDataHoraFinal() {
+        return dataHoraFinal;
+    }
+
+    public void setDataHoraFinal(String dataHoraFinal) {
+        this.dataHoraFinal = dataHoraFinal;
+    }
+
+    public String getDataHoraInicial() {
+        return dataHoraInicial;
+    }
+
+    public void setDataHoraInicial(String dataHoraInicial) {
+        this.dataHoraInicial = dataHoraInicial;
+    }
+
+    public MedicamentoDTO(String nomeMedicamento, String funcao, String contraIndicacoes, String efeitosColaterais, Integer quantidade, Medida medida, String dataHoraInicial, String dataHoraFinal, Frequencia frequencia, String foto) {
         this.nomeMedicamento = nomeMedicamento;
         this.funcao = funcao;
         this.contraIndicacoes = contraIndicacoes;
         this.efeitosColaterais = efeitosColaterais;
         this.quantidade = quantidade;
         this.medida = medida;
-        this.horario = horario;
+        this.dataHoraInicial = dataHoraInicial;
+        this.dataHoraFinal = dataHoraFinal;
         this.frequencia = frequencia;
-        this.dependenteDto = dependenteDto;
         this.foto = foto;
-    }
-
-    public Medicamento() {
-        super();
-        // TODO Auto-generated constructor stub
     }
 }

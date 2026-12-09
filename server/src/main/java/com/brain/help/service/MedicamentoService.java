@@ -8,7 +8,6 @@ import com.brain.help.exception.BusinessException;
 import com.brain.help.exception.NotFoundException;
 import com.brain.help.repository.MedicamentoRepository;
 import com.brain.help.security.UsuarioLogadoService;
-import com.brain.help.utils.ImageFileWriter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,7 +23,7 @@ public class MedicamentoService {
 
 	@Transactional
 	public MedicamentoResponseDTO cadastrar(MedicamentoDTO dto) throws Exception {
-		validarDatas(dto);
+		validarEPrepararDatas(dto);
 		Dependente dependenteLogado = usuarioLogadoService.getDependenteLogado();
 		Medicamento entity = toEntity(dto, dependenteLogado);
 		Medicamento salvo = medicamentoRepository.save(entity);
@@ -46,9 +45,22 @@ public class MedicamentoService {
 		return toDTO(entity);
 	}
 
+	@Transactional(readOnly = true)
+	public List<MedicamentoResponseDTO> buscarPorNome(String termo) {
+		if (termo == null || termo.isBlank()) {
+			return buscarTodosDoLogado();
+		}
+
+		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
+		return medicamentoRepository.buscarPorDependenteENome(dependenteId, termo.trim())
+				.stream()
+				.map(this::toDTO)
+				.toList();
+	}
+
 	@Transactional
 	public MedicamentoResponseDTO editar(Long id, MedicamentoDTO dto) throws Exception {
-		validarDatas(dto);
+		validarEPrepararDatas(dto);
 		Medicamento entity = buscarMedicamentoDoDependente(id);
 
 		entity.setNomeMedicamento(dto.getNomeMedicamento());
@@ -62,7 +74,7 @@ public class MedicamentoService {
 		entity.setFrequencia(dto.getFrequencia());
 
 		if (dto.getFoto() != null && !dto.getFoto().isBlank()) {
-			entity.setFoto(ImageFileWriter.saveImageToFolder(entity.getFoto(), dto.getFoto()));
+			entity.setFoto(dto.getFoto());
 		}
 
 		Medicamento atualizado = medicamentoRepository.save(entity);
@@ -81,13 +93,21 @@ public class MedicamentoService {
 				.orElseThrow(() -> new NotFoundException("Medicamento não encontrado"));
 	}
 
-	private void validarDatas(MedicamentoDTO dto) {
-		if (dto.getDataHoraFinal() != null && dto.getDataHoraFinal().isBefore(dto.getDataHoraInicial())) {
-			throw new BusinessException("A data final não pode ser anterior à data de início");
+	private void validarEPrepararDatas(MedicamentoDTO dto) {
+		if (dto.getDataHoraInicial() == null) {
+			throw new BusinessException("A data e hora inicial são obrigatórias");
+		}
+
+		if (dto.getDataHoraFinal() == null) {
+			dto.setDataHoraFinal(dto.getDataHoraInicial());
+		}
+
+		if (dto.getDataHoraFinal().isBefore(dto.getDataHoraInicial())) {
+			throw new BusinessException("A data final não pode ser anterior à data inicial");
 		}
 	}
 
-	private Medicamento toEntity(MedicamentoDTO dto, Dependente dependente) throws Exception {
+	private Medicamento toEntity(MedicamentoDTO dto, Dependente dependente){
 		Medicamento entity = new Medicamento();
 
 		entity.setNomeMedicamento(dto.getNomeMedicamento());
@@ -102,7 +122,7 @@ public class MedicamentoService {
 		entity.setDependente(dependente);
 
 		if (dto.getFoto() != null && !dto.getFoto().isBlank()) {
-			entity.setFoto(ImageFileWriter.saveImageToFolder(null, dto.getFoto()));
+			entity.setFoto(dto.getFoto());
 		}
 
 		return entity;

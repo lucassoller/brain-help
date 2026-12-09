@@ -10,11 +10,11 @@
               tools:context=".activity.TelaAlarmeActivity">
 
     <ImageView
-            android:layout_width="110dp"
-            android:layout_height="110dp"
+            android:layout_width="260dp"
+            android:layout_height="260dp"
             android:layout_marginBottom="24dp"
             android:contentDescription="Ícone Brain Help"
-            android:src="@drawable/brain" />
+            android:src="@drawable/logotipo" />
 
     <TextView
             android:id="@+id/tv_alarme_titulo"

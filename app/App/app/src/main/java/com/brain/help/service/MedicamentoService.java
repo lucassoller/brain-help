@@ -1,6 +1,7 @@
 package com.brain.help.service;
 
-import com.brain.help.model.Medicamento;
+import com.brain.help.model.dto.medicamento.MedicamentoDTO;
+import com.brain.help.model.dto.medicamento.MedicamentoResponseDTO;
 import java.util.List;
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -9,24 +10,25 @@ import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
 import retrofit2.http.Path;
+import retrofit2.http.Query;
 
 public interface MedicamentoService {
 
-    @GET("medicamento/buscar/todos")
-    Call<List<Medicamento>> buscarTodosMedicamentos();
+    @POST("medicamentos/cadastrar")
+    Call<MedicamentoResponseDTO> cadastrarMedicamento(@Body MedicamentoDTO medicamento);
 
-    @GET("medicamento/buscar/todos/usuario")
-    Call<List<Medicamento>> buscarTodosMedicamentosDoUsuario();
+    @GET("medicamentos/buscar/todos")
+    Call<List<MedicamentoResponseDTO>> buscarTodosMedicamentos();
 
-    @GET("medicamento/buscar/{id}")
-    Call<Medicamento> buscarMedicamentoPorId(@Path("id") Long id);
+    @GET("medicamentos/buscar/{id}")
+    Call<MedicamentoResponseDTO> buscarMedicamentoPorId(@Path("id") Long id);
 
-    @POST("medicamento/cadastrar")
-    Call<Void> cadastrarMedicamento(@Body Medicamento medicamento);
+    @GET("medicamentos/buscar")
+    Call<List<MedicamentoResponseDTO>> buscarPorNome(@Query("termo") String termo);
 
-    @PUT("medicamento/editar")
-    Call<Void> editarMedicamento(@Body Medicamento medicamento);
+    @PUT("medicamentos/editar/{id}")
+    Call<MedicamentoResponseDTO> editarMedicamento(@Path("id") Long id, @Body MedicamentoDTO medicamento);
 
-    @DELETE("medicamento/deletar/{id}")
+    @DELETE("medicamentos/deletar/{id}")
     Call<Void> deletarMedicamento(@Path("id") Long id);
 }

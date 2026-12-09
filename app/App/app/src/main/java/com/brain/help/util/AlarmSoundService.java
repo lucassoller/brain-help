@@ -46,6 +46,7 @@ public class AlarmSoundService extends Service {
         int tela = intent != null ? intent.getIntExtra("tela", 0) : 0;
         int id = intent != null ? intent.getIntExtra("id", 1) : 1;
         long tarefaId = intent != null ? intent.getLongExtra("tarefaId", -1L) : -1L;
+        long medicamentoId = intent != null ? intent.getLongExtra("medicamentoId", -1L) : -1L;
 
         createNotificationChannel();
 
@@ -55,6 +56,7 @@ public class AlarmSoundService extends Service {
         fullScreenIntent.putExtra("tela", tela);
         fullScreenIntent.putExtra("id", id);
         fullScreenIntent.putExtra("tarefaId", tarefaId);
+        fullScreenIntent.putExtra("medicamentoId", medicamentoId);
         fullScreenIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                 | Intent.FLAG_ACTIVITY_CLEAR_TOP
                 | Intent.FLAG_ACTIVITY_SINGLE_TOP);

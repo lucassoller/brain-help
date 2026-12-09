@@ -18,6 +18,7 @@ public class TelaAlarmeActivity extends AppCompatActivity {
 
     private int tela;
     private long tarefaId;
+    private long medicamentoId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,6 +30,7 @@ public class TelaAlarmeActivity extends AppCompatActivity {
         String texto = getIntent().getStringExtra("texto");
         this.tela = getIntent().getIntExtra("tela", 0);
         this.tarefaId = getIntent().getLongExtra("tarefaId", -1L);
+        this.medicamentoId = getIntent().getLongExtra("medicamentoId", -1L);
 
         TextView tvTitulo = findViewById(R.id.tv_alarme_titulo);
         TextView tvTexto = findViewById(R.id.tv_alarme_texto);
@@ -77,7 +79,12 @@ public class TelaAlarmeActivity extends AppCompatActivity {
     private void abrirTelaDestino() {
         Intent intent;
         if (tela == 1) {
-            intent = new Intent(this, TelaMedicamentosActivity.class);
+            if (medicamentoId != -1L) {
+                intent = new Intent(this, TelaMedicamentoCardActivity.class);
+                intent.putExtra("medicamentoId", medicamentoId);
+            } else {
+                intent = new Intent(this, TelaMedicamentosActivity.class);
+            }
         } else if (tela == 2) {
             if (tarefaId != -1L) {
                 intent = new Intent(this, TelaTarefaCardActivity.class);

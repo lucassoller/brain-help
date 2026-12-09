@@ -12,12 +12,18 @@ public class AlarmReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         acordarTela(context);
 
+        int tela = intent.getIntExtra("tela", 0);
+        if (tela == 1) {
+            AlarmSender.reagendarProximaDoseMedicamento(context, intent);
+        }
+
         Intent serviceIntent = new Intent(context, AlarmSoundService.class);
         serviceIntent.putExtra("titulo", intent.getStringExtra("titulo"));
         serviceIntent.putExtra("texto", intent.getStringExtra("texto"));
-        serviceIntent.putExtra("tela", intent.getIntExtra("tela", 0));
+        serviceIntent.putExtra("tela", tela);
         serviceIntent.putExtra("id", intent.getIntExtra("id", 1));
         serviceIntent.putExtra("tarefaId", intent.getLongExtra("tarefaId", -1L));
+        serviceIntent.putExtra("medicamentoId", intent.getLongExtra("medicamentoId", -1L));
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             context.startForegroundService(serviceIntent);

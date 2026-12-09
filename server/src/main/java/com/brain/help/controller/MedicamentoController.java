@@ -2,6 +2,7 @@ package com.brain.help.controller;
 
 import com.brain.help.dto.medicamento.MedicamentoDTO;
 import com.brain.help.dto.medicamento.MedicamentoResponseDTO;
+import com.brain.help.dto.musica.MusicaResponseDTO;
 import com.brain.help.service.MedicamentoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -31,6 +32,11 @@ public class MedicamentoController {
 	@GetMapping("/buscar/{id}")
 	public ResponseEntity<MedicamentoResponseDTO> buscarPorId(@PathVariable Long id) {
 		return ResponseEntity.ok(medicamentoService.buscarPorId(id));
+	}
+
+	@GetMapping("/buscar")
+	public ResponseEntity<List<MedicamentoResponseDTO>> buscarPorNome(@RequestParam(required = false) String termo) {
+		return ResponseEntity.ok(medicamentoService.buscarPorNome(termo));
 	}
 
 	@PutMapping("/editar/{id}")

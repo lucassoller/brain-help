@@ -20,7 +20,7 @@ public class EmailService {
 
     private static final String RESEND_API_URL = "https://api.resend.com/emails";
     private static final String TEMPLATE_REDEFINIR_SENHA = "/templates/redefinir-senha.html";
-    private static final String LOGO_PATH = "/imagens/img.png";
+    private static final String LOGO_PATH = "/imagens/logo.png";
 
     private final String apiKey;
     private final HttpClient httpClient;
@@ -57,7 +57,7 @@ public class EmailService {
 
             ArrayNode attachments = json.putArray("attachments");
             ObjectNode logoAttachment = attachments.addObject();
-            logoAttachment.put("filename", "img.png");
+            logoAttachment.put("filename", "logo.png");
             logoAttachment.put("content", logoBase64);
             logoAttachment.put("content_id", "logo-brain-help");
 
