@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:tools="http://schemas.android.com/tools"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="#B9E5FF"
+              android:gravity="center"
+              android:orientation="vertical"
+              android:padding="32dp"
+              tools:context=".activity.TelaAlarmeActivity">
+
+    <ImageView
+            android:layout_width="110dp"
+            android:layout_height="110dp"
+            android:layout_marginBottom="24dp"
+            android:contentDescription="Ícone Brain Help"
+            android:src="@drawable/brain" />
+
+    <TextView
+            android:id="@+id/tv_alarme_titulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="#000000"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            tools:text="Está na hora de realizar sua tarefa" />
+
+    <TextView
+            android:id="@+id/tv_alarme_texto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="#FFFFFF"
+            android:gravity="center"
+            android:padding="20dp"
+            android:textColor="#000000"
+            android:textSize="22sp"
+            tools:text="Tomar remédio da pressão" />
+
+    <Button
+            android:id="@+id/bt_parar_alarme"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="36dp"
+            android:background="@drawable/button_corner_red"
+            android:text="Parar Alarme"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+    <Button
+            android:id="@+id/bt_abrir_detalhes"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/button_corner_purple"
+            android:text="Ver detalhes"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp" />
+
+</LinearLayout>

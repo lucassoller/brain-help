@@ -2,10 +2,13 @@ package com.brain.help.activity;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.NotificationManager;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.widget.ImageView;
 
 import androidx.core.app.ActivityCompat;
@@ -83,6 +86,18 @@ public class TelaHomeActivity extends BaseActivity {
                         new String[]{Manifest.permission.POST_NOTIFICATIONS},
                         101
                 );
+                return;
+            }
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            NotificationManager nm = activity.getSystemService(NotificationManager.class);
+            if (nm != null && !nm.canUseFullScreenIntent()) {
+                Intent intent = new Intent(
+                        Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
+                        Uri.parse("package:" + activity.getPackageName())
+                );
+                activity.startActivity(intent);
             }
         }
     }
