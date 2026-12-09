@@ -2,6 +2,7 @@ package com.brain.help.dto.medicamento;
 
 import com.brain.help.enums.Frequencia;
 import com.brain.help.enums.Medida;
+import com.brain.help.enums.StatusMedicamento;
 import jakarta.persistence.Column;
 import lombok.Data;
 
@@ -20,6 +21,7 @@ public class MedicamentoResponseDTO {
     private Medida medida;
     private LocalDateTime dataHoraInicial;
     private LocalDateTime dataHoraFinal;
+    private StatusMedicamento statusMedicamento;
     private Frequencia frequencia;
     private String foto;
 }

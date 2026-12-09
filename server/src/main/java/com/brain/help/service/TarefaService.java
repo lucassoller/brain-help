@@ -10,6 +10,7 @@ import com.brain.help.exception.NotFoundException;
 import com.brain.help.repository.TarefaRepository;
 import com.brain.help.security.UsuarioLogadoService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,19 +32,19 @@ public class TarefaService {
 		return toDTO(salva);
 	}
 
-	@Transactional(readOnly = true)
+	@Transactional
 	public List<TarefaResponseDTO> buscarTodosDoLogado() {
 		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
 		return tarefaRepository.findByDependenteIdOrderByDataCriacaoDesc(dependenteId)
 				.stream()
-				.map(this::toDTO)
+				.map(this::sincronizarESerializar)
 				.toList();
 	}
 
-	@Transactional(readOnly = true)
+	@Transactional
 	public TarefaResponseDTO buscarPorId(Long id) {
 		Tarefa entity = buscarTarefaDoDependente(id);
-		return toDTO(entity);
+		return sincronizarESerializar(entity);
 	}
 
 	@Transactional
@@ -55,6 +56,7 @@ public class TarefaService {
 		entity.setTarefa(dto.getTarefa());
 		entity.setDataPrevista(dto.getDataPrevista());
 		entity.setDescricao(dto.getDescricao());
+		entity.setStatusTarefa(calcularStatusAberto(dto.getDataPrevista()));
 
 		Tarefa atualizada = tarefaRepository.save(entity);
 		return toDTO(atualizada);
@@ -79,15 +81,15 @@ public class TarefaService {
 	public TarefaResponseDTO reabrir(Long id) {
 		Tarefa entity = buscarTarefaDoDependente(id);
 
-		if (entity.getStatusTarefa() == StatusTarefa.NAO_CONCLUIDA) {
+		if (entity.getStatusTarefa() != StatusTarefa.CONCLUIDA) {
 			throw new BusinessException("Esta tarefa não foi finalizada");
 		}
 
-		entity.setStatusTarefa(StatusTarefa.NAO_CONCLUIDA);
+		entity.setStatusTarefa(calcularStatusAberto(entity.getDataPrevista()));
 		entity.setDataFinalizacao(null);
 
-		Tarefa finalizada = tarefaRepository.save(entity);
-		return toDTO(finalizada);
+		Tarefa reaberta = tarefaRepository.save(entity);
+		return toDTO(reaberta);
 	}
 
 	@Transactional
@@ -96,10 +98,38 @@ public class TarefaService {
 		tarefaRepository.delete(entity);
 	}
 
+	@Transactional
+	@Scheduled(fixedDelay = 60_000)
+	public void marcarTarefasAtrasadasEmSegundoPlano() {
+		tarefaRepository.marcarTarefasAtrasadas(
+				StatusTarefa.NAO_CONCLUIDA,
+				StatusTarefa.ATRASADA,
+				LocalDateTime.now()
+		);
+	}
+
 	private Tarefa buscarTarefaDoDependente(Long tarefaId) {
 		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
 		return tarefaRepository.findByIdAndDependenteId(tarefaId, dependenteId)
 				.orElseThrow(() -> new NotFoundException("Tarefa não encontrada"));
+	}
+
+	private StatusTarefa calcularStatusAberto(LocalDateTime dataPrevista) {
+		if (dataPrevista != null && dataPrevista.isBefore(LocalDateTime.now())) {
+			return StatusTarefa.ATRASADA;
+		}
+		return StatusTarefa.NAO_CONCLUIDA;
+	}
+
+	private TarefaResponseDTO sincronizarESerializar(Tarefa entity) {
+		if (entity.getStatusTarefa() != StatusTarefa.CONCLUIDA) {
+			StatusTarefa statusCalculado = calcularStatusAberto(entity.getDataPrevista());
+			if (entity.getStatusTarefa() != statusCalculado) {
+				entity.setStatusTarefa(statusCalculado);
+				entity = tarefaRepository.save(entity);
+			}
+		}
+		return toDTO(entity);
 	}
 
 	private Tarefa toEntity(TarefaDTO dto, Dependente dependente) {
@@ -108,7 +138,7 @@ public class TarefaService {
 		entity.setDescricao(dto.getDescricao());
 		entity.setDataPrevista(dto.getDataPrevista());
 		entity.setDataCriacao(LocalDateTime.now());
-		entity.setStatusTarefa(StatusTarefa.NAO_CONCLUIDA);
+		entity.setStatusTarefa(calcularStatusAberto(dto.getDataPrevista()));
 		entity.setDependente(dependente);
 		return entity;
 	}

@@ -2,6 +2,8 @@ package com.brain.help.model.dto.medicamento;
 
 import com.brain.help.model.enumerated.Frequencia;
 import com.brain.help.model.enumerated.Medida;
+import com.brain.help.model.enumerated.StatusMedicamento;
+
 import java.io.Serializable;
 
 public class MedicamentoResponseDTO implements Serializable {
@@ -15,26 +17,9 @@ public class MedicamentoResponseDTO implements Serializable {
     private Medida medida;
     private String dataHoraInicial;
     private String dataHoraFinal;
+    private StatusMedicamento statusMedicamento;
     private Frequencia frequencia;
     private String foto;
-
-    public MedicamentoResponseDTO() {
-        super();
-    }
-
-    public MedicamentoResponseDTO(Long id, String nomeMedicamento, String funcao, String contraIndicacoes, String efeitosColaterais, int quantidade, Medida medida, String dataHoraInicial, String dataHoraFinal, Frequencia frequencia, String foto) {
-        this.id = id;
-        this.nomeMedicamento = nomeMedicamento;
-        this.funcao = funcao;
-        this.contraIndicacoes = contraIndicacoes;
-        this.efeitosColaterais = efeitosColaterais;
-        this.quantidade = quantidade;
-        this.medida = medida;
-        this.dataHoraInicial = dataHoraInicial;
-        this.dataHoraFinal = dataHoraFinal;
-        this.frequencia = frequencia;
-        this.foto = foto;
-    }
 
     public Long getId() {
         return id;
@@ -122,5 +107,13 @@ public class MedicamentoResponseDTO implements Serializable {
 
     public void setFoto(String foto) {
         this.foto = foto;
+    }
+
+    public StatusMedicamento getStatusMedicamento() {
+        return statusMedicamento;
+    }
+
+    public void setStatusMedicamento(StatusMedicamento statusMedicamento) {
+        this.statusMedicamento = statusMedicamento;
     }
 }

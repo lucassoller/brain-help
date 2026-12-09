@@ -4,14 +4,17 @@ import com.brain.help.dto.medicamento.MedicamentoDTO;
 import com.brain.help.dto.medicamento.MedicamentoResponseDTO;
 import com.brain.help.entity.Dependente;
 import com.brain.help.entity.Medicamento;
+import com.brain.help.enums.StatusMedicamento;
 import com.brain.help.exception.BusinessException;
 import com.brain.help.exception.NotFoundException;
 import com.brain.help.repository.MedicamentoRepository;
 import com.brain.help.security.UsuarioLogadoService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -30,22 +33,22 @@ public class MedicamentoService {
 		return toDTO(salvo);
 	}
 
-	@Transactional(readOnly = true)
+	@Transactional
 	public List<MedicamentoResponseDTO> buscarTodosDoLogado() {
 		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
 		return medicamentoRepository.findByDependenteIdOrderByNomeMedicamentoAsc(dependenteId)
 				.stream()
-				.map(this::toDTO)
+				.map(this::sincronizarESerializar)
 				.toList();
 	}
 
-	@Transactional(readOnly = true)
+	@Transactional
 	public MedicamentoResponseDTO buscarPorId(Long id) {
 		Medicamento entity = buscarMedicamentoDoDependente(id);
-		return toDTO(entity);
+		return sincronizarESerializar(entity);
 	}
 
-	@Transactional(readOnly = true)
+	@Transactional
 	public List<MedicamentoResponseDTO> buscarPorNome(String termo) {
 		if (termo == null || termo.isBlank()) {
 			return buscarTodosDoLogado();
@@ -54,7 +57,7 @@ public class MedicamentoService {
 		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
 		return medicamentoRepository.buscarPorDependenteENome(dependenteId, termo.trim())
 				.stream()
-				.map(this::toDTO)
+				.map(this::sincronizarESerializar)
 				.toList();
 	}
 
@@ -72,6 +75,7 @@ public class MedicamentoService {
 		entity.setDataHoraInicial(dto.getDataHoraInicial());
 		entity.setDataHoraFinal(dto.getDataHoraFinal());
 		entity.setFrequencia(dto.getFrequencia());
+		entity.setStatusMedicamento(calcularStatus(dto.getDataHoraFinal()));
 
 		if (dto.getFoto() != null && !dto.getFoto().isBlank()) {
 			entity.setFoto(dto.getFoto());
@@ -85,6 +89,16 @@ public class MedicamentoService {
 	public void deletar(Long id) {
 		Medicamento entity = buscarMedicamentoDoDependente(id);
 		medicamentoRepository.delete(entity);
+	}
+
+	@Transactional
+	@Scheduled(fixedDelay = 60_000)
+	public void encerrarMedicamentosVencidosEmSegundoPlano() {
+		medicamentoRepository.encerrarMedicamentosVencidos(
+				StatusMedicamento.EM_ANDAMENTO,
+				StatusMedicamento.ENCERRADO,
+				LocalDateTime.now()
+		);
 	}
 
 	private Medicamento buscarMedicamentoDoDependente(Long medicamentoId) {
@@ -107,7 +121,23 @@ public class MedicamentoService {
 		}
 	}
 
-	private Medicamento toEntity(MedicamentoDTO dto, Dependente dependente){
+	private StatusMedicamento calcularStatus(LocalDateTime dataHoraFinal) {
+		if (dataHoraFinal != null && dataHoraFinal.isBefore(LocalDateTime.now())) {
+			return StatusMedicamento.ENCERRADO;
+		}
+		return StatusMedicamento.EM_ANDAMENTO;
+	}
+
+	private MedicamentoResponseDTO sincronizarESerializar(Medicamento entity) {
+		StatusMedicamento statusCalculado = calcularStatus(entity.getDataHoraFinal());
+		if (entity.getStatusMedicamento() != statusCalculado) {
+			entity.setStatusMedicamento(statusCalculado);
+			entity = medicamentoRepository.save(entity);
+		}
+		return toDTO(entity);
+	}
+
+	private Medicamento toEntity(MedicamentoDTO dto, Dependente dependente) {
 		Medicamento entity = new Medicamento();
 
 		entity.setNomeMedicamento(dto.getNomeMedicamento());
@@ -119,6 +149,7 @@ public class MedicamentoService {
 		entity.setDataHoraInicial(dto.getDataHoraInicial());
 		entity.setDataHoraFinal(dto.getDataHoraFinal());
 		entity.setFrequencia(dto.getFrequencia());
+		entity.setStatusMedicamento(calcularStatus(dto.getDataHoraFinal()));
 		entity.setDependente(dependente);
 
 		if (dto.getFoto() != null && !dto.getFoto().isBlank()) {
@@ -141,6 +172,7 @@ public class MedicamentoService {
 		dto.setDataHoraInicial(entity.getDataHoraInicial());
 		dto.setDataHoraFinal(entity.getDataHoraFinal());
 		dto.setFrequencia(entity.getFrequencia());
+		dto.setStatusMedicamento(entity.getStatusMedicamento());
 		dto.setFoto(entity.getFoto());
 
 		return dto;

@@ -19,6 +19,7 @@ import com.brain.help.model.dto.medicamento.MedicamentoDTO;
 import com.brain.help.model.dto.medicamento.MedicamentoResponseDTO;
 import com.brain.help.model.enumerated.Frequencia;
 import com.brain.help.model.enumerated.Medida;
+import com.brain.help.model.enumerated.StatusMedicamento;
 import com.brain.help.service.MedicamentoService;
 import com.brain.help.util.AlarmSender;
 import com.brain.help.util.AppUtils;
@@ -306,8 +307,10 @@ public class TelaMedicamentoCardActivity extends BaseActivity implements Validat
     }
 
     private void atualizarCardStatus(MedicamentoResponseDTO med) {
-        long proximoMillis = AlarmSender.calcularProximoDisparoMedicamento(med);
-        if (proximoMillis > 0L) {
+        boolean encerrado = med.getStatusMedicamento() == StatusMedicamento.ENCERRADO;
+        long proximoMillis = encerrado ? 0L : AlarmSender.calcularProximoDisparoMedicamento(med);
+
+        if (!encerrado && proximoMillis > 0L) {
             tvStatusTratamento.setText("Status: Em andamento");
             SimpleDateFormat sdfBr = new SimpleDateFormat("dd/MM/yyyy 'às' HH:mm", new Locale("pt", "BR"));
             tvProximaDose.setVisibility(View.VISIBLE);
@@ -322,7 +325,6 @@ public class TelaMedicamentoCardActivity extends BaseActivity implements Validat
         String dataStr = etData.getText().toString().trim();
         String horaStr = etHora.getText().toString().trim();
 
-        // Se não for obrigatório e o usuário apagou a data final, ignora a hora final restante
         if (!obrigatorio && dataStr.isEmpty()) {
             etHora.setText("");
             return null;

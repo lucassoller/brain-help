@@ -1,9 +1,7 @@
 package com.brain.help.entity;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.util.Date;
+import com.brain.help.enums.StatusMedicamento;
 import jakarta.persistence.*;
 import com.brain.help.enums.Frequencia;
 import com.brain.help.enums.Medida;
@@ -50,6 +48,10 @@ public class Medicamento {
 	@Enumerated(EnumType.STRING)
 	@Column(length = 30)
 	private Frequencia frequencia;
+
+	@Enumerated(EnumType.STRING)
+	@Column(nullable = false, length = 30)
+	private StatusMedicamento statusMedicamento;
 
 	@Column(columnDefinition = "TEXT")
 	private String foto;

@@ -226,13 +226,19 @@ public class TelaTarefaCardActivity extends BaseActivity implements Validator.Va
         this.etDataPrevista.setText(dataPrev);
         this.etHoraPrevista.setText(horaPrev);
 
-        boolean concluida = tarefaResponse.getStatusTarefa() == StatusTarefa.CONCLUIDA;
-        this.tvStatusTarefa.setText(concluida ? "Status: Concluída" : "Status: Pendente");
+        StatusTarefa status = tarefaResponse.getStatusTarefa();
+        if (status == StatusTarefa.CONCLUIDA) {
+            this.tvStatusTarefa.setText("Status: Concluída");
+        } else if (status == StatusTarefa.ATRASADA) {
+            this.tvStatusTarefa.setText("Status: Atrasada");
+        } else {
+            this.tvStatusTarefa.setText("Status: Pendente");
+        }
 
         String dataCriacao = AppUtils.formatarDataHoraIso(tarefaResponse.getDataCriacao());
         this.etDataCriacao.setText(dataCriacao.isEmpty() ? "-" : dataCriacao);
 
-        if (concluida && tarefaResponse.getDataFinalizacao() != null) {
+        if (status == StatusTarefa.CONCLUIDA && tarefaResponse.getDataFinalizacao() != null) {
             this.llDataFinalizacao.setVisibility(View.VISIBLE);
             this.etDataFinalizacao.setText(AppUtils.formatarDataHoraIso(tarefaResponse.getDataFinalizacao()));
         } else {

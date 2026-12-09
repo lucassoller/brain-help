@@ -16,6 +16,7 @@ import com.brain.help.R;
 import com.brain.help.model.dto.medicamento.MedicamentoResponseDTO;
 import com.brain.help.model.enumerated.Frequencia;
 import com.brain.help.model.enumerated.Medida;
+import com.brain.help.model.enumerated.StatusMedicamento;
 import com.brain.help.util.AlarmSender;
 import com.brain.help.util.BitmapUtils;
 
@@ -71,8 +72,10 @@ public class MedicamentosAdapter extends ArrayAdapter<MedicamentoResponseDTO> {
         holder.tvFrequencia.setText("Frequência: " + formatarFrequencia(medicamento.getFrequencia()));
         holder.tvQuantidade.setText("Quantidade: " + medicamento.getQuantidade() + " " + formatarMedida(medicamento.getMedida()));
 
-        long proximoMillis = AlarmSender.calcularProximoDisparoMedicamento(medicamento);
-        if (proximoMillis > 0L) {
+        boolean encerrado = medicamento.getStatusMedicamento() == StatusMedicamento.ENCERRADO;
+        long proximoMillis = encerrado ? 0L : AlarmSender.calcularProximoDisparoMedicamento(medicamento);
+
+        if (!encerrado && proximoMillis > 0L) {
             holder.tvBadgeStatus.setText("Em andamento");
             holder.tvBadgeStatus.setBackgroundResource(R.drawable.button_corner_purple);
 

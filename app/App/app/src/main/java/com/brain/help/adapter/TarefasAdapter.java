@@ -63,7 +63,10 @@ public class TarefasAdapter extends ArrayAdapter<TarefaResponseDTO> {
         if (tarefa != null) {
             holder.tvTitulo.setText(tarefa.getTarefa());
 
-            boolean concluida = tarefa.getStatusTarefa() == StatusTarefa.CONCLUIDA;
+            StatusTarefa status = tarefa.getStatusTarefa();
+            boolean concluida = status == StatusTarefa.CONCLUIDA;
+            boolean atrasada = status == StatusTarefa.ATRASADA;
+
             if (concluida) {
                 holder.tvBadgeStatus.setText("Concluída");
                 holder.tvBadgeStatus.setBackgroundResource(R.drawable.button_corner_purple);
@@ -79,12 +82,17 @@ public class TarefasAdapter extends ArrayAdapter<TarefaResponseDTO> {
                     }
                 });
             } else {
-                holder.tvBadgeStatus.setText("Pendente");
-                holder.tvBadgeStatus.setBackgroundResource(R.drawable.button_corner_red);
+                if (atrasada) {
+                    holder.tvBadgeStatus.setText("Atrasada");
+                    holder.tvBadgeStatus.setBackgroundResource(R.drawable.button_corner_red);
+                } else {
+                    holder.tvBadgeStatus.setText("Pendente");
+                    holder.tvBadgeStatus.setBackgroundResource(R.drawable.button_corner_purple);
+                }
 
                 String dataPrevista = AppUtils.formatarDataHoraIso(tarefa.getDataPrevista());
                 if (!dataPrevista.isEmpty()) {
-                    holder.tvData.setText("Prevista para: " + dataPrevista);
+                    holder.tvData.setText((atrasada ? "Venceu em: " : "Prevista para: ") + dataPrevista);
                 } else {
                     String dataCriacao = AppUtils.formatarDataHoraIso(tarefa.getDataCriacao());
                     holder.tvData.setText(dataCriacao.isEmpty() ? "" : "Criada em: " + dataCriacao);
