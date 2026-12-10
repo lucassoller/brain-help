@@ -12,19 +12,21 @@
 
     <ImageView
             android:id="@+id/iv_logo"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="40dp"
+            android:layout_gravity="center"
+            android:layout_marginBottom="50dp"
             android:adjustViewBounds="true"
             android:contentDescription="Logo Brain Help"
-            android:maxHeight="320dp"
+            android:maxHeight="360dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/logo_brain" />
+            android:src="@drawable/logotipo" />
 
     <Button
             android:id="@+id/bt_entrar"
             android:layout_width="300dp"
             android:layout_height="wrap_content"
+            android:layout_gravity="center"
             android:background="@drawable/button_corner"
             android:text="Login"
             android:textColor="#FFFFFF"
@@ -34,7 +36,8 @@
             android:id="@+id/bt_cadastrar"
             android:layout_width="300dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="16dp"
             android:background="@drawable/button_corner"
             android:text="Cadastrar"
             android:textColor="#FFFFFF"

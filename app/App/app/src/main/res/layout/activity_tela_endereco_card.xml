@@ -23,7 +23,7 @@
                 android:layout_marginBottom="16dp"
                 android:gravity="center"
                 android:text="Detalhes do endereço"
-                android:textColor="#000000"
+                android:textColor="#38B6FF"
                 android:textSize="28sp"
                 android:textStyle="bold" />
 

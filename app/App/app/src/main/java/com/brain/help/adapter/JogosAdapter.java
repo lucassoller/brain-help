@@ -16,7 +16,7 @@ import androidx.annotation.Nullable;
 
 import com.brain.help.R;
 import com.brain.help.activity.JogoDaMemoriaActivity;
-import com.brain.help.model.Atividade;
+import com.brain.help.model.dto.atividade.Atividade;
 
 import java.util.List;
 

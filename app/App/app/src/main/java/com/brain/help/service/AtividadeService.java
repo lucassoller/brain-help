@@ -1,6 +1,6 @@
 package com.brain.help.service;
 
-import com.brain.help.model.Atividade;
+import com.brain.help.model.dto.atividade.Atividade;
 import java.util.List;
 import retrofit2.Call;
 import retrofit2.http.Body;

@@ -1,4 +1,4 @@
-package com.brain.help.model;
+package com.brain.help.model.dto.atividade;
 
 public class Card {
     private String id;

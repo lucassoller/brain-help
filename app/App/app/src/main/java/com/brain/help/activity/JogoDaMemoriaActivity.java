@@ -11,8 +11,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.brain.help.R;
-import com.brain.help.model.Atividade;
-import com.brain.help.model.Card;
+import com.brain.help.model.dto.atividade.Atividade;
+import com.brain.help.model.dto.atividade.Card;
 import com.brain.help.model.dto.desempenho.DesempenhoDTO;
 import com.brain.help.model.enumerated.AvaliacaoDesempenho;
 import com.brain.help.service.DesempenhoService;

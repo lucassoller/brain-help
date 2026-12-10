@@ -24,7 +24,7 @@
                 android:layout_marginBottom="16dp"
                 android:gravity="center"
                 android:text="Detalhes da lembrança"
-                android:textColor="#000000"
+                android:textColor="#38B6FF"
                 android:textSize="26sp"
                 android:textStyle="bold" />
 
@@ -56,8 +56,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:text="Lugar"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textSize="18sp"/>
 
         <EditText
                 android:id="@+id/et_lugar"
@@ -77,8 +76,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="Data"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textSize="18sp" />
 
         <EditText
                 android:id="@+id/et_data"
@@ -99,8 +97,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="Lembranças"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textSize="18sp" />
 
         <EditText
                 android:id="@+id/et_lembrancas"

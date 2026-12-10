@@ -1,4 +1,4 @@
-package com.brain.help.model;
+package com.brain.help.model.dto.atividade;
 
 import com.brain.help.model.enumerated.TipoAtividade;
 import java.io.Serializable;

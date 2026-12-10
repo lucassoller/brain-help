@@ -5,7 +5,7 @@ import android.widget.ListView;
 
 import com.brain.help.R;
 import com.brain.help.adapter.JogosAdapter;
-import com.brain.help.model.Atividade;
+import com.brain.help.model.dto.atividade.Atividade;
 import com.brain.help.model.enumerated.TipoAtividade;
 
 import java.util.ArrayList;
