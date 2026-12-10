@@ -30,13 +30,6 @@ public class RedefinicaoSenhaRequestDto {
         this.senhaAtual = senhaAtual;
     }
 
-    public RedefinicaoSenhaRequestDto(String email, String senha, String senhaAtual) {
-        super();
-        this.email = email;
-        this.senha = senha;
-        this.senhaAtual = senhaAtual;
-    }
-
     public RedefinicaoSenhaRequestDto() {
         super();
         // TODO Auto-generated constructor stub

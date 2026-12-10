@@ -14,13 +14,6 @@ public class DesempenhoResponseDTO implements Serializable {
 
     public DesempenhoResponseDTO() {}
 
-    public DesempenhoResponseDTO(String atividade, int pontuacao, String dataRealizacao, AvaliacaoDesempenho avaliacaoDesempenho) {
-        this.atividade = atividade;
-        this.pontuacao = pontuacao;
-        this.dataRealizacao = dataRealizacao;
-        this.avaliacaoDesempenho = avaliacaoDesempenho;
-    }
-
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 

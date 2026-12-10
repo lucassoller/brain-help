@@ -30,12 +30,6 @@ public class MudancaSenhaDTO {
         this.confirmarSenha = confirmarSenha;
     }
 
-    public MudancaSenhaDTO(String senhaAtual, String novaSenha, String confirmarSenha) {
-        this.senhaAtual = senhaAtual;
-        this.novaSenha = novaSenha;
-        this.confirmarSenha = confirmarSenha;
-    }
-
     public MudancaSenhaDTO() {
 
     }

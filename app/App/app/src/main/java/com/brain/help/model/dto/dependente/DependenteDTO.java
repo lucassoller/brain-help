@@ -134,24 +134,6 @@ public class DependenteDTO implements Serializable {
         this.enderecoDTO = enderecoDTO;
     }
 
-
-    public DependenteDTO(Integer id, String nome, String sobrenome, String email, String telefone, String senha, String confirmarSenha, String dataNascimento, String dataDiagnostico, Sexo sexo, EstagioAlzheimer estagioAlzheimer, String foto, String chaveSeguranca, EnderecoDTO enderecoDTO) {
-        this.id = id;
-        this.nome = nome;
-        this.sobrenome = sobrenome;
-        this.email = email;
-        this.telefone = telefone;
-        this.senha = senha;
-        this.confirmarSenha = confirmarSenha;
-        this.dataNascimento = dataNascimento;
-        this.dataDiagnostico = dataDiagnostico;
-        this.sexo = sexo;
-        this.estagioAlzheimer = estagioAlzheimer;
-        this.foto = foto;
-        this.chaveSeguranca = chaveSeguranca;
-        this.enderecoDTO = enderecoDTO;
-    }
-
     public DependenteDTO() {
     }
 }

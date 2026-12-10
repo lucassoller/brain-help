@@ -105,21 +105,6 @@ public class EnderecoResponseDTO implements Serializable {
         this.principal = principal;
     }
 
-    public EnderecoResponseDTO(Long id, String titulo, String logradouro, int numero, String complemento,
-                               String bairro, String cidade, String estado, String cep, String foto, boolean principal) {
-        this.id = id;
-        this.titulo = titulo;
-        this.logradouro = logradouro;
-        this.numero = numero;
-        this.complemento = complemento;
-        this.bairro = bairro;
-        this.cidade = cidade;
-        this.estado = estado;
-        this.cep = cep;
-        this.foto = foto;
-        this.principal = principal;
-    }
-
     public EnderecoResponseDTO() {
     }
 }

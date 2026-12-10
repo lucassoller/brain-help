@@ -48,14 +48,6 @@ public class LoginResponseDTO {
         this.role = role;
     }
 
-    public LoginResponseDTO(String email, String token, Long id, String nome, String role) {
-        this.email = email;
-        this.token = token;
-        this.id = id;
-        this.nome = nome;
-        this.role = role;
-    }
-
     public LoginResponseDTO() {
         super();
         // TODO Auto-generated constructor stub

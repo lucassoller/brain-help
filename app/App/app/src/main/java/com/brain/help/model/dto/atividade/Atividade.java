@@ -51,16 +51,6 @@ public class Atividade implements Serializable {
         this.tipoAtividade = tipoAtividade;
     }
 
-    public Atividade(Integer codAtividade, String nome, String descricao, int pontuacaoTotal,
-                     TipoAtividade tipoAtividade) {
-        super();
-        this.codAtividade = codAtividade;
-        this.nome = nome;
-        this.descricao = descricao;
-        this.pontuacaoTotal = pontuacaoTotal;
-        this.tipoAtividade = tipoAtividade;
-    }
-
     public Atividade() {
         super();
         // TODO Auto-generated constructor stub

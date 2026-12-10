@@ -78,18 +78,6 @@ public class EnderecoConsultorioDTO implements Serializable {
         this.cep = cep;
     }
 
-    public EnderecoConsultorioDTO(Long id, String logradouro, int numero, String complemento,
-                                  String bairro, String cidade, String estado, String cep) {
-        this.id = id;
-        this.logradouro = logradouro;
-        this.numero = numero;
-        this.complemento = complemento;
-        this.bairro = bairro;
-        this.cidade = cidade;
-        this.estado = estado;
-        this.cep = cep;
-    }
-
     public EnderecoConsultorioDTO() {
     }
 }

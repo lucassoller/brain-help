@@ -89,20 +89,6 @@ public class EnderecoDTO implements Serializable {
         this.titulo = titulo;
     }
 
-    public EnderecoDTO(String logradouro, String cidade, String estado, Integer numero,
-                       String complemento, String bairro, String cep, String foto, String titulo) {
-        super();
-        this.logradouro = logradouro;
-        this.cidade = cidade;
-        this.estado = estado;
-        this.numero = numero;
-        this.complemento = complemento;
-        this.bairro = bairro;
-        this.cep = cep;
-        this.foto = foto;
-        this.titulo = titulo;
-    }
-
     public EnderecoDTO() {
         super();
         // TODO Auto-generated constructor stub

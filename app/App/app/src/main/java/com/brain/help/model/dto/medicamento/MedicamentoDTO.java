@@ -101,17 +101,4 @@ public class MedicamentoDTO implements Serializable {
     public void setDataHoraInicial(String dataHoraInicial) {
         this.dataHoraInicial = dataHoraInicial;
     }
-
-    public MedicamentoDTO(String nomeMedicamento, String funcao, String contraIndicacoes, String efeitosColaterais, Integer quantidade, Medida medida, String dataHoraInicial, String dataHoraFinal, Frequencia frequencia, String foto) {
-        this.nomeMedicamento = nomeMedicamento;
-        this.funcao = funcao;
-        this.contraIndicacoes = contraIndicacoes;
-        this.efeitosColaterais = efeitosColaterais;
-        this.quantidade = quantidade;
-        this.medida = medida;
-        this.dataHoraInicial = dataHoraInicial;
-        this.dataHoraFinal = dataHoraFinal;
-        this.frequencia = frequencia;
-        this.foto = foto;
-    }
 }
