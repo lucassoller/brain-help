@@ -1,11 +1,15 @@
 package com.brain.help.adapter;
 
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.ImageButton;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -30,8 +34,10 @@ public class ContatosAdapter extends ArrayAdapter<VinculoResponseDTO> {
     private static class ViewHolder {
         CircleImageView ivFoto;
         TextView tvNome;
-        TextView tvBadgeEmergencia;
         TextView tvVinculo;
+        TextView tvTelefone;
+        TextView tvBadgeEmergencia;
+        ImageButton ibLigarContato;
     }
 
     @NonNull
@@ -45,8 +51,10 @@ public class ContatosAdapter extends ArrayAdapter<VinculoResponseDTO> {
             holder = new ViewHolder();
             holder.ivFoto = convertView.findViewById(R.id.iv_foto);
             holder.tvNome = convertView.findViewById(R.id.tv_nome);
-            holder.tvBadgeEmergencia = convertView.findViewById(R.id.tv_badge_emergencia);
             holder.tvVinculo = convertView.findViewById(R.id.tv_vinculo);
+            holder.tvTelefone = convertView.findViewById(R.id.tv_telefone);
+            holder.tvBadgeEmergencia = convertView.findViewById(R.id.tv_badge_emergencia);
+            holder.ibLigarContato = convertView.findViewById(R.id.ib_ligar_contato);
             convertView.setTag(holder);
         } else {
             holder = (ViewHolder) convertView.getTag();
@@ -54,12 +62,35 @@ public class ContatosAdapter extends ArrayAdapter<VinculoResponseDTO> {
 
         if (vinculo != null) {
             holder.tvNome.setText(vinculo.getNome() + " " + vinculo.getSobrenome());
-            String detalhe = vinculo.getVinculo();
-            if (vinculo.getTelefone() != null && !vinculo.getTelefone().isBlank()) {
-                detalhe += " • " + vinculo.getTelefone();
+            holder.tvVinculo.setText(vinculo.getVinculo());
+
+            String telefone = vinculo.getTelefone();
+            boolean temTelefone = telefone != null && !telefone.isBlank();
+
+            if (temTelefone) {
+                holder.tvTelefone.setText(telefone);
+                holder.tvTelefone.setVisibility(View.VISIBLE);
+                holder.ibLigarContato.setVisibility(View.VISIBLE);
+                holder.ibLigarContato.setOnClickListener(v -> {
+                    String apenasDigitos = telefone.replaceAll("[^0-9+]", "");
+                    if (apenasDigitos.isEmpty()) {
+                        Toast.makeText(context, "Telefone inválido", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + apenasDigitos));
+                    if (!(context instanceof android.app.Activity)) {
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    }
+                    context.startActivity(intent);
+                });
+            } else {
+                holder.tvTelefone.setText("");
+                holder.tvTelefone.setVisibility(View.GONE);
+                holder.ibLigarContato.setVisibility(View.GONE);
+                holder.ibLigarContato.setOnClickListener(null);
             }
-            holder.tvVinculo.setText(detalhe);
-            holder.tvBadgeEmergencia.setVisibility(vinculo.isContatoEmergencia() ? View.VISIBLE : View.GONE);
+
+            holder.tvBadgeEmergencia.setVisibility(vinculo.isContatoEmergencia() ? View.VISIBLE : View.INVISIBLE);
             AppUtils.carregarImagemBase64(holder.ivFoto, vinculo.getFoto(), R.drawable.my_user);
         }
 
