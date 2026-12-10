@@ -17,6 +17,15 @@ public interface TarefaRepository extends JpaRepository<Tarefa, Long> {
 
 	Optional<Tarefa> findByIdAndDependenteId(Long id, Long dependenteId);
 
+	@Query("""
+		SELECT t FROM Tarefa t
+		WHERE t.dependente.id = :dependenteId
+		  AND LOWER(t.tarefa) LIKE LOWER(CONCAT('%', :termo, '%'))
+		ORDER BY t.tarefa ASC
+	""")
+	List<Tarefa> buscarPorDependenteETarefa(@Param("dependenteId") Long dependenteId,
+											 @Param("termo") String termo);
+
 	@Modifying(clearAutomatically = true, flushAutomatically = true)
 	@Query("""
         UPDATE Tarefa t

@@ -44,6 +44,19 @@ public class FotografiaService {
 		return toDTO(entity);
 	}
 
+	@Transactional(readOnly = true)
+	public List<FotografiaResponseDTO> buscarPorLugar(String termo) {
+		if (termo == null || termo.isBlank()) {
+			return buscarTodosDoLogado();
+		}
+
+		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
+		return fotografiaRepository.buscarPorDependenteELugar(dependenteId, termo.trim())
+				.stream()
+				.map(this::toDTO)
+				.toList();
+	}
+
 	@Transactional
 	public FotografiaResponseDTO editar(Long id, FotografiaDTO dto) {
 		Fotografia entity = buscarFotografiaDoDependente(id);

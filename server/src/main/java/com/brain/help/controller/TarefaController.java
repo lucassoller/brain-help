@@ -33,6 +33,11 @@ public class TarefaController {
 		return ResponseEntity.ok(tarefaService.buscarPorId(id));
 	}
 
+	@GetMapping("/buscar")
+	public ResponseEntity<List<TarefaResponseDTO>> buscarPorTarefa(@RequestParam(required = false) String termo) {
+		return ResponseEntity.ok(tarefaService.buscarPorTarefa(termo));
+	}
+
 	@PutMapping("/editar/{id}")
 	public ResponseEntity<TarefaResponseDTO> editar(@PathVariable Long id,
 													@Valid @RequestBody TarefaDTO dto) {

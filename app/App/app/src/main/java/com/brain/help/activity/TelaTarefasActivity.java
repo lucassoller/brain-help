@@ -3,7 +3,12 @@ package com.brain.help.activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Toast;
 
@@ -24,10 +29,17 @@ import retrofit2.Response;
 
 public class TelaTarefasActivity extends BaseActivity {
 
+    private static final long DEBOUNCE_DELAY_MS = 400L;
+
+    private EditText etPesquisaTarefa;
     private ListView lvTarefas;
     private Button btAdicionarTarefa;
     private final List<TarefaResponseDTO> tarefas = new ArrayList<>();
     private TarefasAdapter tarefasAdapter;
+
+    private final Handler searchHandler = new Handler(Looper.getMainLooper());
+    private Runnable searchRunnable;
+    private Call<List<TarefaResponseDTO>> chamadaAtual;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +47,7 @@ public class TelaTarefasActivity extends BaseActivity {
         setContentView(R.layout.activity_tela_tarefas);
         RetrofitUtils.init(this);
         this.inicializaComponentes();
+        this.configurarPesquisa();
 
         this.lvTarefas.setOnItemClickListener((adapterView, view, i, l) -> {
             TarefaResponseDTO tarefa = tarefas.get(i);
@@ -54,10 +67,23 @@ public class TelaTarefasActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        this.getTarefas();
+        String termoAtual = etPesquisaTarefa.getText().toString().trim();
+        this.getTarefas(termoAtual);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (searchRunnable != null) {
+            searchHandler.removeCallbacks(searchRunnable);
+        }
+        if (chamadaAtual != null) {
+            chamadaAtual.cancel();
+        }
     }
 
     private void inicializaComponentes() {
+        this.etPesquisaTarefa = findViewById(R.id.et_pesquisa_tarefa);
         this.lvTarefas = findViewById(R.id.lv_tarefas);
         this.btAdicionarTarefa = findViewById(R.id.bt_adicionar_tarefa);
         this.tarefasAdapter = new TarefasAdapter(this, R.layout.list_tarefas, tarefas,
@@ -75,11 +101,41 @@ public class TelaTarefasActivity extends BaseActivity {
         this.lvTarefas.setAdapter(tarefasAdapter);
     }
 
-    private void getTarefas() {
+    private void configurarPesquisa() {
+        this.etPesquisaTarefa.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (searchRunnable != null) {
+                    searchHandler.removeCallbacks(searchRunnable);
+                }
+                String termo = s != null ? s.toString().trim() : "";
+                searchRunnable = () -> getTarefas(termo);
+                searchHandler.postDelayed(searchRunnable, DEBOUNCE_DELAY_MS);
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
+    }
+
+    private void getTarefas(String termo) {
+        if (chamadaAtual != null && !chamadaAtual.isCanceled()) {
+            chamadaAtual.cancel();
+        }
+
         TarefaService tarefaService = RetrofitUtils.retrofit.create(TarefaService.class);
-        tarefaService.buscarTodasTarefas().enqueue(new Callback<>() {
+        chamadaAtual = termo.isEmpty()
+                ? tarefaService.buscarTodasTarefas()
+                : tarefaService.buscarPorTarefa(termo);
+
+        chamadaAtual.enqueue(new Callback<>() {
             @Override
             public void onResponse(Call<List<TarefaResponseDTO>> call, Response<List<TarefaResponseDTO>> response) {
+                if (call.isCanceled()) return;
+
                 if (response.isSuccessful() && response.body() != null) {
                     tarefas.clear();
                     tarefas.addAll(response.body());
@@ -91,6 +147,7 @@ public class TelaTarefasActivity extends BaseActivity {
 
             @Override
             public void onFailure(Call<List<TarefaResponseDTO>> call, Throwable t) {
+                if (call.isCanceled()) return;
                 Toast.makeText(getApplicationContext(), "Falha na conexão: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
@@ -114,7 +171,7 @@ public class TelaTarefasActivity extends BaseActivity {
                 if (response.isSuccessful()) {
                     AlarmSender.cancelarTarefa(TelaTarefasActivity.this, id);
                     Toast.makeText(getApplicationContext(), "Tarefa concluída!", Toast.LENGTH_SHORT).show();
-                    getTarefas();
+                    getTarefas(etPesquisaTarefa.getText().toString().trim());
                 } else {
                     AppUtils.exibirErroApi(TelaTarefasActivity.this, response, "Erro ao concluir tarefa");
                 }
@@ -147,7 +204,7 @@ public class TelaTarefasActivity extends BaseActivity {
                         AlarmSender.agendarTarefa(TelaTarefasActivity.this, response.body());
                     }
                     Toast.makeText(getApplicationContext(), "Tarefa reaberta!", Toast.LENGTH_SHORT).show();
-                    getTarefas();
+                    getTarefas(etPesquisaTarefa.getText().toString().trim());
                 } else {
                     AppUtils.exibirErroApi(TelaTarefasActivity.this, response, "Erro ao reabrir tarefa");
                 }

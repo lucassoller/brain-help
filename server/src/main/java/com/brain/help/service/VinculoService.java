@@ -52,27 +52,13 @@ public class VinculoService {
 	}
 
 	@Transactional(readOnly = true)
-	public List<VinculoResponseDTO> buscarPorNome(String nome) {
-		if (nome == null || nome.isBlank()) {
+	public List<VinculoResponseDTO> buscarPorNomeOuVinculo(String termo) {
+		if (termo == null || termo.isBlank()) {
 			return buscarVinculosDoLogado();
 		}
 
 		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
-		return vinculoRepository.buscarPorDependenteENome(dependenteId, nome.trim())
-				.stream()
-				.map(this::toDTO)
-				.toList();
-	}
-
-	@Transactional(readOnly = true)
-	public List<VinculoResponseDTO> buscarPorTipoVinculo(String vinculo) {
-		if (vinculo == null || vinculo.isBlank()) {
-			return buscarVinculosDoLogado();
-		}
-
-		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
-		return vinculoRepository
-				.findByDependenteIdAndVinculoContainingIgnoreCaseOrderByContatoEmergenciaDescNomeAsc(dependenteId, vinculo.trim())
+		return vinculoRepository.buscarPorDependenteENomeOuVinculo(dependenteId, termo.trim())
 				.stream()
 				.map(this::toDTO)
 				.toList();

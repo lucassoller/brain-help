@@ -25,11 +25,8 @@ public interface VinculoService {
     @GET("vinculos/buscar/{id}")
     Call<VinculoResponseDTO> buscarVinculoPorId(@Path("id") Long id);
 
-    @GET("vinculos/buscar/nome")
-    Call<List<VinculoResponseDTO>> buscarPorNome(@Query("nome") String nome);
-
-    @GET("vinculos/buscar/vinculo")
-    Call<List<VinculoResponseDTO>> buscarPorVinculo(@Query("vinculo") String vinculo);
+    @GET("vinculos/buscar")
+    Call<List<VinculoResponseDTO>> buscarPorNomeOuVinculo(@Query("termo") String termo);
 
     @PUT("vinculos/editar/{id}")
     Call<VinculoResponseDTO> editarVinculo(@Path("id") Long id, @Body VinculoDTO vinculoDTO);

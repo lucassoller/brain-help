@@ -33,14 +33,9 @@ public class VinculoController {
 		return ResponseEntity.ok(vinculoService.buscarPorId(id));
 	}
 
-	@GetMapping("/buscar/nome")
-	public ResponseEntity<List<VinculoResponseDTO>> buscarPorNome(@RequestParam String nome) {
-		return ResponseEntity.ok(vinculoService.buscarPorNome(nome));
-	}
-
-	@GetMapping("/buscar/vinculo")
-	public ResponseEntity<List<VinculoResponseDTO>> buscarPorVinculo(@RequestParam String vinculo) {
-		return ResponseEntity.ok(vinculoService.buscarPorTipoVinculo(vinculo));
+	@GetMapping("/buscar")
+	public ResponseEntity<List<VinculoResponseDTO>> buscarPorNomeOuVinculo(@RequestParam(required = false) String termo) {
+		return ResponseEntity.ok(vinculoService.buscarPorNomeOuVinculo(termo));
 	}
 
 	@PutMapping("/editar/{id}")

@@ -6,13 +6,7 @@ import com.brain.help.model.dto.tarefa.TarefaResponseDTO;
 import java.util.List;
 
 import retrofit2.Call;
-import retrofit2.http.Body;
-import retrofit2.http.DELETE;
-import retrofit2.http.GET;
-import retrofit2.http.PATCH;
-import retrofit2.http.POST;
-import retrofit2.http.PUT;
-import retrofit2.http.Path;
+import retrofit2.http.*;
 
 public interface TarefaService {
 
@@ -24,6 +18,9 @@ public interface TarefaService {
 
     @GET("tarefas/buscar/{id}")
     Call<TarefaResponseDTO> buscarTarefaPorId(@Path("id") Long id);
+
+    @GET("tarefas/buscar")
+    Call<List<TarefaResponseDTO>> buscarPorTarefa(@Query("termo") String termo);
 
     @PUT("tarefas/editar/{id}")
     Call<TarefaResponseDTO> editarTarefa(@Path("id") Long id, @Body TarefaDTO tarefaDTO);

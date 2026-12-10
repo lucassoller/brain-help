@@ -33,6 +33,11 @@ public class FotografiaController {
 		return ResponseEntity.ok(fotografiaService.buscarPorId(id));
 	}
 
+	@GetMapping("/buscar")
+	public ResponseEntity<List<FotografiaResponseDTO>> buscarPorLugar(@RequestParam(required = false) String termo) {
+		return ResponseEntity.ok(fotografiaService.buscarPorLugar(termo));
+	}
+
 	@PutMapping("/editar/{id}")
 	public ResponseEntity<FotografiaResponseDTO> editar(@PathVariable Long id,
 														@Valid @RequestBody FotografiaDTO dto) throws Exception {

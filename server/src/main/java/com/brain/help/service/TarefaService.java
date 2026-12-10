@@ -47,6 +47,19 @@ public class TarefaService {
 		return sincronizarESerializar(entity);
 	}
 
+	@Transactional(readOnly = true)
+	public List<TarefaResponseDTO> buscarPorTarefa(String termo) {
+		if (termo == null || termo.isBlank()) {
+			return buscarTodosDoLogado();
+		}
+
+		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
+		return tarefaRepository.buscarPorDependenteETarefa(dependenteId, termo.trim())
+				.stream()
+				.map(this::toDTO)
+				.toList();
+	}
+
 	@Transactional
 	public TarefaResponseDTO editar(Long id, TarefaDTO dto) {
 		Tarefa entity = buscarTarefaDoDependente(id);

@@ -4,14 +4,8 @@ import com.brain.help.model.dto.fotografia.FotografiaDTO;
 import com.brain.help.model.dto.fotografia.FotografiaResponseDTO;
 
 import java.util.List;
-
 import retrofit2.Call;
-import retrofit2.http.Body;
-import retrofit2.http.DELETE;
-import retrofit2.http.GET;
-import retrofit2.http.POST;
-import retrofit2.http.PUT;
-import retrofit2.http.Path;
+import retrofit2.http.*;
 
 public interface FotografiaService {
 
@@ -20,6 +14,9 @@ public interface FotografiaService {
 
     @GET("fotografias/buscar/{id}")
     Call<FotografiaResponseDTO> buscarFotografiaPorId(@Path("id") Long id);
+
+    @GET("fotografias/buscar")
+    Call<List<FotografiaResponseDTO>> buscarPorLugar(@Query("termo") String termo);
 
     @POST("fotografias/cadastrar")
     Call<Void> cadastrarFotografia(@Body FotografiaDTO fotografiaDTO);

@@ -8,7 +8,6 @@ import com.brain.help.exception.BusinessException;
 import com.brain.help.exception.NotFoundException;
 import com.brain.help.mapper.EnderecoMapper;
 import com.brain.help.repository.EnderecoRepository;
-import com.brain.help.repository.VinculoRepository;
 import com.brain.help.security.UsuarioLogadoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -21,7 +20,6 @@ import java.util.List;
 public class EnderecoService {
 
 	private final EnderecoRepository enderecoRepository;
-	private final VinculoRepository vinculoRepository;
 	private final UsuarioLogadoService usuarioLogadoService;
 	private final EnderecoMapper enderecoMapper;
 
@@ -48,6 +46,19 @@ public class EnderecoService {
 	public EnderecoResponseDTO buscarDoLogodaPorId(Long id) {
 		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
 		return enderecoMapper.toDTO(buscarEnderecoDoDependente(id, dependenteId));
+	}
+
+	@Transactional(readOnly = true)
+	public List<EnderecoResponseDTO> buscarPorTitulo(String termo) {
+		if (termo == null || termo.isBlank()) {
+			return buscarTodosDoLogado();
+		}
+
+		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
+		return enderecoRepository.buscarPorDependenteETitulo(dependenteId, termo.trim())
+				.stream()
+				.map(enderecoMapper::toDTO)
+				.toList();
 	}
 
 	@Transactional

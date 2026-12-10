@@ -15,13 +15,13 @@ public interface VinculoRepository extends JpaRepository<Vinculo, Long>{
 	@Query("""
 		SELECT v FROM Vinculo v
 		WHERE v.dependente.id = :dependenteId
-		  AND LOWER(CONCAT(v.nome, ' ', v.sobrenome)) LIKE LOWER(CONCAT('%', :nome, '%'))
+		  AND LOWER(CONCAT(v.nome, ' ', v.sobrenome)) LIKE LOWER(CONCAT('%', :termo, '%'))
+			OR LOWER(v.vinculo) LIKE LOWER(CONCAT('%', :termo, '%'))
 		ORDER BY v.contatoEmergencia DESC, v.nome ASC
 	""")
-	List<Vinculo> buscarPorDependenteENome(@Param("dependenteId") Long dependenteId,
-										   @Param("nome") String nome);
+	List<Vinculo> buscarPorDependenteENomeOuVinculo(@Param("dependenteId") Long dependenteId,
+										   @Param("termo") String termo);
 
-	List<Vinculo> findByDependenteIdAndVinculoContainingIgnoreCaseOrderByContatoEmergenciaDescNomeAsc(Long dependenteId, String vinculo);
 
 	Optional<Vinculo> findByIdAndDependenteId(Long id, Long dependenteId);
 

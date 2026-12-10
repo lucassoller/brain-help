@@ -33,6 +33,11 @@ public class EnderecoController {
 		return ResponseEntity.ok(enderecoService.buscarDoLogodaPorId(id));
 	}
 
+	@GetMapping("/buscar")
+	public ResponseEntity<List<EnderecoResponseDTO>> buscarPorTitulo(@RequestParam(required = false) String termo) {
+		return ResponseEntity.ok(enderecoService.buscarPorTitulo(termo));
+	}
+
 	@PutMapping("/editar/{id}")
 	public ResponseEntity<EnderecoResponseDTO> editar(@PathVariable Long id,
 													  @Valid @RequestBody EnderecoDTO dto) throws Exception {
