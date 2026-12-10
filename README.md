@@ -1,5 +1,7 @@
 # Brain Help
 
+<img width="2986" height="1280" alt="logotipo2" src="https://github.com/user-attachments/assets/de582422-8811-4bd3-90a0-a5762bf7c9d4" />
+
 Plataforma multiplataforma voltada para o apoio diário de pessoas diagnosticadas com a doença de Alzheimer e acompanhamento clínico por profissionais de saúde.
 
 O **Brain Help** tem como objetivo auxiliar na redução e retardamento do comprometimento cognitivo por meio de atividades interativas e um chatbot de apoio à memória, enquanto permite aos médicos acompanhar a evolução clínica, gerenciar vínculos e consultar relatórios de desempenho dos pacientes.
