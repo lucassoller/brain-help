@@ -27,7 +27,7 @@ import com.brain.help.activity.TelaAlarmeActivity;
 public class AlarmSoundService extends Service {
 
     public static final String ACTION_STOP = "com.brain.help.ACTION_STOP_ALARM";
-    private static final String CHANNEL_ID = "brain_help_despertador_v2";
+    private static final String CHANNEL_ID = "brain_help_alarme_normal_v1";
 
     private MediaPlayer mediaPlayer;
     private Vibrator vibrator;
@@ -50,14 +50,14 @@ public class AlarmSoundService extends Service {
 
         createNotificationChannel();
 
-        Intent fullScreenIntent = new Intent(this, TelaAlarmeActivity.class);
-        fullScreenIntent.putExtra("titulo", titulo);
-        fullScreenIntent.putExtra("texto", texto);
-        fullScreenIntent.putExtra("tela", tela);
-        fullScreenIntent.putExtra("id", id);
-        fullScreenIntent.putExtra("tarefaId", tarefaId);
-        fullScreenIntent.putExtra("medicamentoId", medicamentoId);
-        fullScreenIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+        Intent abrirAlarmeIntent = new Intent(this, TelaAlarmeActivity.class);
+        abrirAlarmeIntent.putExtra("titulo", titulo);
+        abrirAlarmeIntent.putExtra("texto", texto);
+        abrirAlarmeIntent.putExtra("tela", tela);
+        abrirAlarmeIntent.putExtra("id", id);
+        abrirAlarmeIntent.putExtra("tarefaId", tarefaId);
+        abrirAlarmeIntent.putExtra("medicamentoId", medicamentoId);
+        abrirAlarmeIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                 | Intent.FLAG_ACTIVITY_CLEAR_TOP
                 | Intent.FLAG_ACTIVITY_SINGLE_TOP);
 
@@ -65,7 +65,12 @@ public class AlarmSoundService extends Service {
                 ? PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
                 : PendingIntent.FLAG_UPDATE_CURRENT;
 
-        PendingIntent fullScreenPendingIntent = PendingIntent.getActivity(this, id, fullScreenIntent, piFlags);
+        PendingIntent abrirAlarmePendingIntent = PendingIntent.getActivity(
+                this,
+                id,
+                abrirAlarmeIntent,
+                piFlags
+        );
 
         Intent stopIntent = new Intent(this, AlarmSoundService.class);
         stopIntent.setAction(ACTION_STOP);
@@ -80,23 +85,17 @@ public class AlarmSoundService extends Service {
                 .setSmallIcon(R.drawable.brain)
                 .setContentTitle(titulo != null ? titulo : "Alarme Brain Help")
                 .setContentText(texto != null ? texto : "")
-                .setPriority(NotificationCompat.PRIORITY_MAX)
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setCategory(NotificationCompat.CATEGORY_ALARM)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setLights(Color.WHITE, 2000, 3000)
-                .setContentIntent(fullScreenPendingIntent)
-                .setFullScreenIntent(fullScreenPendingIntent, true)
+                .setContentIntent(abrirAlarmePendingIntent)
                 .addAction(android.R.drawable.ic_media_pause, "Parar Alarme", stopPendingIntent)
                 .setOngoing(true)
                 .build();
 
         startForeground(id == 0 ? 1 : id, notification);
         iniciarSomEVibracao();
-
-        try {
-            startActivity(fullScreenIntent);
-        } catch (Exception ignored) {
-        }
 
         return START_NOT_STICKY;
     }
@@ -167,12 +166,12 @@ public class AlarmSoundService extends Service {
 
             NotificationChannel channel = new NotificationChannel(
                     CHANNEL_ID,
-                    "Despertador Brain Help",
+                    "Alarmes Brain Help",
                     NotificationManager.IMPORTANCE_HIGH
             );
-            channel.setDescription("Toque contínuo de alarme do Brain Help");
+            channel.setDescription("Notificações de lembretes e alarmes do Brain Help");
             channel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
-            channel.setBypassDnd(true);
+            channel.enableVibration(true);
             channel.setSound(null, null);
             nm.createNotificationChannel(channel);
         }

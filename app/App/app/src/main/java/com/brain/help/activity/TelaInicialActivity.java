@@ -16,6 +16,7 @@ public class TelaInicialActivity extends AppCompatActivity {
         RetrofitUtils.init(this);
 
         if (RetrofitUtils.isSessaoValida() && RetrofitUtils.getDependenteLogado() != null) {
+            super.onCreate(savedInstanceState);
             Intent itTelaHome = new Intent(TelaInicialActivity.this, TelaHomeActivity.class);
             startActivity(itTelaHome);
             finish();

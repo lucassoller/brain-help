@@ -1,11 +1,7 @@
 package com.brain.help.activity;
 
-import android.app.KeyguardManager;
-import android.content.Context;
 import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
-import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -26,7 +22,6 @@ public class TelaAlarmeActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        configurarTelaBloqueio();
         setContentView(R.layout.activity_tela_alarme);
 
         tvTitulo = findViewById(R.id.tv_alarme_titulo);
@@ -52,7 +47,6 @@ public class TelaAlarmeActivity extends AppCompatActivity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        configurarTelaBloqueio();
         carregarExtrasEAtualizarTela(intent);
     }
 
@@ -65,24 +59,6 @@ public class TelaAlarmeActivity extends AppCompatActivity {
 
         tvTitulo.setText(titulo != null ? titulo : "Alarme Brain Help");
         tvTexto.setText(texto != null ? texto : "");
-    }
-
-    private void configurarTelaBloqueio() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-            setShowWhenLocked(true);
-            setTurnScreenOn(true);
-            KeyguardManager km = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
-            if (km != null) {
-                km.requestDismissKeyguard(this, null);
-            }
-        } else {
-            getWindow().addFlags(
-                    WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
-                            | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
-                            | WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
-                            | WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD
-            );
-        }
     }
 
     private void pararAlarme() {
