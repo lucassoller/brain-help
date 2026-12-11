@@ -53,6 +53,7 @@
         <activity android:name=".activity.TelaEmergenciaActivity" />
         <activity android:name=".activity.TelaMedicoActivity" />
         <activity android:name=".activity.TelaLoginActivity" />
+        <activity android:name=".activity.TelaRecuperarSenhaActivity" />
 
         <activity
                 android:name=".activity.TelaInicialActivity"

@@ -2,9 +2,9 @@ package com.brain.help.model.dto.senha;
 
 public class MudancaSenhaDTO {
 
-    String senhaAtual;
-    String novaSenha;
-    String confirmarSenha;
+    private String senhaAtual;
+    private String novaSenha;
+    private String confirmarSenha;
 
     public String getSenhaAtual() {
         return senhaAtual;

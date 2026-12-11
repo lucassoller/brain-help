@@ -63,6 +63,15 @@ public class TelaLoginActivity extends AppCompatActivity implements Validator.Va
 
         this.btEntrar.setOnClickListener(view -> validator.validate());
 
+        this.tvEsqueceuSenha.setOnClickListener(view -> {
+            Intent itRecuperarSenha = new Intent(TelaLoginActivity.this, TelaRecuperarSenhaActivity.class);
+            String emailDigitado = etEmail.getText().toString().trim();
+            if (!emailDigitado.isEmpty()) {
+                itRecuperarSenha.putExtra("email", emailDigitado);
+            }
+            startActivity(itRecuperarSenha);
+        });
+
         this.tvCadastrar.setOnClickListener(view -> {
             Intent itTelaCadastro = new Intent(TelaLoginActivity.this, TelaCadastroActivity.class);
             startActivity(itTelaCadastro);
