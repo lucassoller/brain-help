@@ -56,7 +56,8 @@
 
         <activity
                 android:name=".activity.TelaInicialActivity"
-                android:exported="true">
+                android:exported="true"
+                android:theme="@style/LauncherTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

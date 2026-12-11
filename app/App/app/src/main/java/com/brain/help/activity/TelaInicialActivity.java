@@ -13,7 +13,6 @@ public class TelaInicialActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
         RetrofitUtils.init(this);
 
         if (RetrofitUtils.isSessaoValida() && RetrofitUtils.getDependenteLogado() != null) {
@@ -23,6 +22,8 @@ public class TelaInicialActivity extends AppCompatActivity {
             return;
         }
 
+        setTheme(R.style.AppTheme);
+        super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
         Button btLogin = findViewById(R.id.bt_entrar);
