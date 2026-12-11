@@ -69,7 +69,12 @@ public class AlarmSoundService extends Service {
 
         Intent stopIntent = new Intent(this, AlarmSoundService.class);
         stopIntent.setAction(ACTION_STOP);
-        PendingIntent stopPendingIntent = PendingIntent.getService(this, id + 50000, stopIntent, piFlags);
+        PendingIntent stopPendingIntent = PendingIntent.getService(
+                this,
+                300000 + Math.abs(id),
+                stopIntent,
+                piFlags
+        );
 
         Notification notification = new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.brain)

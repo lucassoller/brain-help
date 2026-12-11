@@ -47,8 +47,16 @@ public class TelaLoginActivity extends AppCompatActivity implements Validator.Va
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_tela_login);
         RetrofitUtils.init(this);
+
+        if (RetrofitUtils.isSessaoValida() && RetrofitUtils.getDependenteLogado() != null) {
+            Intent itTelaHome = new Intent(TelaLoginActivity.this, TelaHomeActivity.class);
+            startActivity(itTelaHome);
+            finish();
+            return;
+        }
+
+        setContentView(R.layout.activity_tela_login);
         this.inicializaComponentes();
 
         AppUtils.configurarToggleSenha(this.etSenha, this.ivToggleSenha);
@@ -74,6 +82,7 @@ public class TelaLoginActivity extends AppCompatActivity implements Validator.Va
                     RetrofitUtils.salvarSessao(response.body());
 
                     Intent itTelaHome = new Intent(TelaLoginActivity.this, TelaHomeActivity.class);
+                    itTelaHome.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(itTelaHome);
                     finish();
                 } else {

@@ -20,25 +20,21 @@ public class TelaAlarmeActivity extends AppCompatActivity {
     private long tarefaId;
     private long medicamentoId;
 
+    private TextView tvTitulo;
+    private TextView tvTexto;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         configurarTelaBloqueio();
         setContentView(R.layout.activity_tela_alarme);
 
-        String titulo = getIntent().getStringExtra("titulo");
-        String texto = getIntent().getStringExtra("texto");
-        this.tela = getIntent().getIntExtra("tela", 0);
-        this.tarefaId = getIntent().getLongExtra("tarefaId", -1L);
-        this.medicamentoId = getIntent().getLongExtra("medicamentoId", -1L);
-
-        TextView tvTitulo = findViewById(R.id.tv_alarme_titulo);
-        TextView tvTexto = findViewById(R.id.tv_alarme_texto);
+        tvTitulo = findViewById(R.id.tv_alarme_titulo);
+        tvTexto = findViewById(R.id.tv_alarme_texto);
         Button btParar = findViewById(R.id.bt_parar_alarme);
         Button btVerDetalhes = findViewById(R.id.bt_abrir_detalhes);
 
-        tvTitulo.setText(titulo != null ? titulo : "Alarme Brain Help");
-        tvTexto.setText(texto != null ? texto : "");
+        carregarExtrasEAtualizarTela(getIntent());
 
         btParar.setOnClickListener(v -> {
             pararAlarme();
@@ -50,6 +46,25 @@ public class TelaAlarmeActivity extends AppCompatActivity {
             abrirTelaDestino();
             finish();
         });
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        configurarTelaBloqueio();
+        carregarExtrasEAtualizarTela(intent);
+    }
+
+    private void carregarExtrasEAtualizarTela(Intent intent) {
+        String titulo = intent != null ? intent.getStringExtra("titulo") : null;
+        String texto = intent != null ? intent.getStringExtra("texto") : null;
+        this.tela = intent != null ? intent.getIntExtra("tela", 0) : 0;
+        this.tarefaId = intent != null ? intent.getLongExtra("tarefaId", -1L) : -1L;
+        this.medicamentoId = intent != null ? intent.getLongExtra("medicamentoId", -1L) : -1L;
+
+        tvTitulo.setText(titulo != null ? titulo : "Alarme Brain Help");
+        tvTexto.setText(texto != null ? texto : "");
     }
 
     private void configurarTelaBloqueio() {

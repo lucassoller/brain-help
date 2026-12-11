@@ -13,6 +13,7 @@ import android.widget.ImageView;
 
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+
 import com.brain.help.R;
 import com.brain.help.util.RetrofitUtils;
 
@@ -36,8 +37,9 @@ public class TelaHomeActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         RetrofitUtils.init(this);
 
-        if (RetrofitUtils.getToken() == null || RetrofitUtils.getDependenteLogado() == null) {
+        if (!RetrofitUtils.isSessaoValida() || RetrofitUtils.getDependenteLogado() == null) {
             Intent itTelaInicial = new Intent(TelaHomeActivity.this, TelaInicialActivity.class);
+            itTelaInicial.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(itTelaInicial);
             finish();
             return;
@@ -60,6 +62,17 @@ public class TelaHomeActivity extends BaseActivity {
         this.ivDesempenhos.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaDesempenhosActivity.class)));
         this.ivEmergencia.setOnClickListener(view -> startActivity(new Intent(TelaHomeActivity.this, TelaEmergenciaActivity.class)));
         solicitarPermissaoNotificacao(this);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (!RetrofitUtils.isSessaoValida() || RetrofitUtils.getDependenteLogado() == null) {
+            Intent itTelaInicial = new Intent(TelaHomeActivity.this, TelaInicialActivity.class);
+            itTelaInicial.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(itTelaInicial);
+            finish();
+        }
     }
 
     private void inicializaComponentes() {
