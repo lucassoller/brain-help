@@ -2,6 +2,7 @@ package com.brain.help.controller;
 
 import java.util.List;
 
+import com.brain.help.dto.TelefoneResponseDTO;
 import com.brain.help.dto.dependente.DependenteCardResponseDTO;
 import com.brain.help.dto.dependente.DependenteDTO;
 import com.brain.help.dto.dependente.DependenteEdicaoDTO;
@@ -59,6 +60,11 @@ public class DependenteController {
 	@GetMapping("/buscar/vinculados")
 	public ResponseEntity<List<DependenteCardResponseDTO>> buscarVinculadosPorNomeOuEmail(@RequestParam String termo) {
 		return ResponseEntity.ok(dependenteService.buscarVinculadosPorNomeOuEmail(termo));
+	}
+
+	@GetMapping("/buscar/telefones")
+	public ResponseEntity<List<TelefoneResponseDTO>> listarTelefonesEmergencia(){
+		return ResponseEntity.ok(dependenteService.listarTelefonesEmergencia());
 	}
 	
 	@PutMapping("/editar")

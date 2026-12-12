@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                xmlns:tools="http://schemas.android.com/tools"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#B9E5FF"
+                tools:context=".activity.TelaEmergenciaActivity">
+
+    <LinearLayout
+            android:id="@+id/layout_topo_emergencia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/border"
+            android:orientation="vertical"
+            android:paddingTop="14dp"
+            android:paddingBottom="14dp">
+
+        <TextView
+                android:id="@+id/tv_titulo_emergencia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Emergência"
+                android:textAlignment="center"
+                android:textColor="#38B6FF"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@+id/layout_botoes_emergencia"
+            android:layout_below="@+id/layout_topo_emergencia"
+            android:fillViewport="true">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingTop="18dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="14dp">
+
+            <TextView
+                    android:id="@+id/tv_subtitulo_emergencia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="Acione o alerta de emergência ou ligue diretamente para o suporte."
+                    android:textAlignment="center"
+                    android:textColor="#000000"
+                    android:textSize="17sp" />
+
+            <LinearLayout
+                    android:id="@+id/box_descricao_emergencia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#FFFFFF"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Descrição ou observação (opcional)"
+                        android:textColor="#38B6FF"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                <EditText
+                        android:id="@+id/etDescricaoEmergencia"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@android:drawable/edit_text"
+                        android:gravity="top|start"
+                        android:hint="Ex.: Desorientação, mal-estar, queda..."
+                        android:inputType="textCapSentences|textMultiLine"
+                        android:lineSpacingExtra="2dp"
+                        android:maxLines="6"
+                        android:maxLength="500"
+                        android:minHeight="130dp"
+                        android:minLines="5"
+                        android:padding="12dp"
+                        android:textColor="#000000"
+                        android:textColorHint="#38B6FF"
+                        android:textSize="16sp" />
+            </LinearLayout>
+
+            <ProgressBar
+                    android:id="@+id/progressEmergencia"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="16dp"
+                    android:indeterminateTint="#38B6FF"
+                    android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+            android:id="@+id/layout_botoes_emergencia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginBottom="16dp"
+            android:orientation="vertical">
+
+        <Button
+                android:id="@+id/btnAcionarEmergencia"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:background="@drawable/button_corner_purple"
+                android:text="Acionar emergência"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+        <Button
+                android:id="@+id/btnLigarEmergencia"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/button_corner_white"
+                android:text="Ligar para emergência (192)"
+                android:textColor="#38B6FF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+        <Button
+                android:id="@+id/btnVoltarEmergencia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@android:color/transparent"
+                android:text="@string/back"
+                android:textColor="#000000"
+                android:textSize="15sp" />
+    </LinearLayout>
+
+</RelativeLayout>

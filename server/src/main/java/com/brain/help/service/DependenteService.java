@@ -1,5 +1,6 @@
 package com.brain.help.service;
 
+import com.brain.help.dto.TelefoneResponseDTO;
 import com.brain.help.dto.dependente.DependenteCardResponseDTO;
 import com.brain.help.dto.dependente.DependenteDTO;
 import com.brain.help.dto.dependente.DependenteEdicaoDTO;
@@ -195,6 +196,22 @@ public class DependenteService {
         return dependenteRepository.buscarVinculadosPorNomeOuEmail(medicoLogado.getId(), termo.trim())
                 .stream()
                 .map(this::toShortDTO)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<TelefoneResponseDTO> listarTelefonesEmergencia() {
+        Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
+        return dependenteRepository.buscarTelefonesEmergencia(dependenteId)
+                .stream()
+                .map(p -> {
+                    TelefoneResponseDTO dto = new TelefoneResponseDTO();
+                    dto.setNome(p.getNome());
+                    dto.setSobrenome(p.getSobrenome());
+                    dto.setTelefone(p.getTelefone());
+                    dto.setVinculo(p.getVinculo());
+                    return dto;
+                })
                 .toList();
     }
 
