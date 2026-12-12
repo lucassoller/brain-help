@@ -13,7 +13,7 @@
             android:layout_width="260dp"
             android:layout_height="260dp"
             android:layout_marginBottom="24dp"
-            android:contentDescription="Ícone Brain Help"
+            android:contentDescription="@string/cd_icone_brain_help"
             android:src="@drawable/logotipo" />
 
     <TextView
@@ -24,7 +24,7 @@
             android:textColor="#000000"
             android:textSize="26sp"
             android:textStyle="bold"
-            tools:text="Está na hora de realizar sua tarefa" />
+            tools:text="@string/alarme_titulo_exemplo" />
 
     <TextView
             android:id="@+id/tv_alarme_texto"
@@ -36,7 +36,7 @@
             android:padding="20dp"
             android:textColor="#000000"
             android:textSize="22sp"
-            tools:text="Tomar remédio da pressão" />
+            tools:text="@string/alarme_texto_exemplo" />
 
     <Button
             android:id="@+id/bt_parar_alarme"
@@ -44,7 +44,7 @@
             android:layout_height="60dp"
             android:layout_marginTop="36dp"
             android:background="@drawable/button_corner_red"
-            android:text="Parar Alarme"
+            android:text="@string/parar_alarme"
             android:textColor="#FFFFFF"
             android:textSize="20sp"
             android:textStyle="bold" />
@@ -55,7 +55,7 @@
             android:layout_height="52dp"
             android:layout_marginTop="14dp"
             android:background="@drawable/button_corner_purple"
-            android:text="Ver detalhes"
+            android:text="@string/ver_detalhes"
             android:textColor="#FFFFFF"
             android:textSize="17sp" />
 

@@ -24,7 +24,7 @@
                 android:textColor="#000000"
                 android:textSize="20sp"
                 android:textStyle="bold"
-                tools:text="Tomar remédio da manhã" />
+                tools:text="@string/tarefa_titulo_exemplo" />
 
         <TextView
                 android:id="@+id/tv_data"
@@ -33,7 +33,7 @@
                 android:layout_marginTop="4dp"
                 android:textColor="#333333"
                 android:textSize="14sp"
-                tools:text="Prevista para: 08/12/2026 09:30" />
+                tools:text="@string/tarefa_data_prevista_exemplo" />
     </LinearLayout>
 
     <LinearLayout
@@ -53,7 +53,7 @@
                 android:paddingTop="2dp"
                 android:paddingEnd="10dp"
                 android:paddingBottom="2dp"
-                android:text="Pendente"
+                android:text="@string/status_pendente"
                 android:textColor="#FFFFFF"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -63,7 +63,7 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="@android:color/transparent"
-                android:contentDescription="Alternar status da tarefa"
+                android:contentDescription="@string/cd_alternar_status_tarefa"
                 android:focusable="false"
                 android:focusableInTouchMode="false"
                 android:padding="6dp"

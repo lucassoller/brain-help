@@ -34,7 +34,7 @@
                 android:textColor="#000000"
                 android:textSize="20sp"
                 android:textStyle="bold"
-                tools:text="Maria Silva" />
+                tools:text="@string/contato_nome_exemplo" />
 
         <TextView
                 android:id="@+id/tv_vinculo"
@@ -43,7 +43,7 @@
                 android:layout_marginTop="4dp"
                 android:textColor="#333333"
                 android:textSize="15sp"
-                tools:text="Filha" />
+                tools:text="@string/contato_vinculo_exemplo" />
 
         <TextView
                 android:id="@+id/tv_telefone"
@@ -52,7 +52,7 @@
                 android:layout_marginTop="2dp"
                 android:textColor="#333333"
                 android:textSize="14sp"
-                tools:text="(51) 99999-9999" />
+                tools:text="@string/contato_telefone_exemplo" />
     </LinearLayout>
 
     <LinearLayout
@@ -72,7 +72,7 @@
                 android:paddingTop="3dp"
                 android:paddingEnd="8dp"
                 android:paddingBottom="3dp"
-                android:text="Emergência"
+                android:text="@string/badge_emergencia"
                 android:textColor="#FFFFFF"
                 android:textSize="11sp"
                 android:textStyle="bold"
@@ -85,7 +85,7 @@
                 android:layout_height="44dp"
                 android:layout_marginTop="4dp"
                 android:background="@android:color/transparent"
-                android:contentDescription="Ligar para o contato"
+                android:contentDescription="@string/cd_ligar_para_o_contato"
                 android:focusable="false"
                 android:focusableInTouchMode="false"
                 android:padding="6dp"

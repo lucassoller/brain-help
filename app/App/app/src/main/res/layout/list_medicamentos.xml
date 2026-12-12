@@ -22,6 +22,7 @@
                 android:layout_width="90dp"
                 android:layout_height="90dp"
                 android:layout_marginEnd="14dp"
+                android:contentDescription="@string/cd_foto_medicamento"
                 android:scaleType="centerCrop"
                 android:src="@drawable/sem_foto"
                 tools:srcCompat="@drawable/sem_foto" />
@@ -46,7 +47,7 @@
                         android:textColor="#000000"
                         android:textSize="20sp"
                         android:textStyle="bold"
-                        tools:text="Omeprazol" />
+                        tools:text="@string/medicamento_titulo_exemplo" />
 
                 <TextView
                         android:id="@+id/tv_badge_status"
@@ -58,7 +59,7 @@
                         android:paddingTop="3dp"
                         android:paddingEnd="10dp"
                         android:paddingBottom="3dp"
-                        android:text="Em andamento"
+                        android:text="@string/badge_em_andamento"
                         android:textColor="#FFFFFF"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -71,7 +72,7 @@
                     android:layout_marginTop="4dp"
                     android:textColor="#1A1A1A"
                     android:textSize="15sp"
-                    tools:text="Próxima dose: 09/12/2026 às 14:00" />
+                    tools:text="@string/proxima_dose_exemplo" />
 
             <TextView
                     android:id="@+id/tv_quantidade"
@@ -80,7 +81,7 @@
                     android:layout_marginTop="2dp"
                     android:textColor="#333333"
                     android:textSize="15sp"
-                    tools:text="Quantidade: 1 comprimidos" />
+                    tools:text="@string/medicamento_quantidade_exemplo" />
 
             <TextView
                     android:id="@+id/tv_frequencia"
@@ -89,7 +90,7 @@
                     android:layout_marginTop="2dp"
                     android:textColor="#333333"
                     android:textSize="15sp"
-                    tools:text="Frequência: A cada 8 horas" />
+                    tools:text="@string/medicamento_frequencia_exemplo" />
         </LinearLayout>
 
     </LinearLayout>

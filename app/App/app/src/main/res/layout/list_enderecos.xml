@@ -14,7 +14,7 @@
             android:layout_width="match_parent"
             android:layout_height="220dp"
             android:background="@drawable/image_corner_white"
-            android:contentDescription="Foto do endereço"
+            android:contentDescription="@string/cd_foto_endereco"
             android:padding="8dp"
             android:scaleType="centerCrop"
             android:src="@drawable/sem_foto"
@@ -31,7 +31,7 @@
                 android:id="@+id/tv_titulo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Minha Casa"
+                android:text="@string/endereco_titulo_exemplo"
                 android:textColor="#000000"
                 android:textSize="22sp"
                 android:textStyle="bold" />
@@ -46,7 +46,7 @@
                 android:paddingTop="3dp"
                 android:paddingEnd="10dp"
                 android:paddingBottom="3dp"
-                android:text="Principal"
+                android:text="@string/badge_principal"
                 android:textColor="#FFFFFF"
                 android:textSize="12sp"
                 android:textStyle="bold"
@@ -61,6 +61,6 @@
             android:gravity="center"
             android:textColor="#222222"
             android:textSize="16sp"
-            tools:text="Rua Vitalino Batista de Andrade, 43 - Centro, Sapucaia do Sul - RS" />
+            tools:text="@string/endereco_completo_exemplo" />
 
 </LinearLayout>

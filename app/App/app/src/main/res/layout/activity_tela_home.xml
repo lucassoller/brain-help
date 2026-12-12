@@ -31,7 +31,7 @@
                     android:ellipsize="end"
                     android:gravity="center"
                     android:maxLines="1"
-                    android:text="Meu Perfil"
+                    android:text="@string/meu_perfil"
                     android:textColor="#000000"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -42,7 +42,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/image_corner_white"
-                    android:contentDescription="Meu Perfil"
+                    android:contentDescription="@string/meu_perfil"
                     android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/resume" />
@@ -64,7 +64,7 @@
                     android:ellipsize="end"
                     android:gravity="center"
                     android:maxLines="1"
-                    android:text="Família e Amigos"
+                    android:text="@string/familia_e_amigos"
                     android:textColor="#000000"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -75,7 +75,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/image_corner_white"
-                    android:contentDescription="Família e Amigos"
+                    android:contentDescription="@string/familia_e_amigos"
                     android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/contatos" />
@@ -96,7 +96,7 @@
                     android:ellipsize="end"
                     android:gravity="center"
                     android:maxLines="1"
-                    android:text="Endereços"
+                    android:text="@string/enderecos"
                     android:textColor="#000000"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -107,7 +107,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/image_corner_white"
-                    android:contentDescription="Endereços"
+                    android:contentDescription="@string/enderecos"
                     android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/house" />
@@ -138,7 +138,7 @@
                     android:ellipsize="end"
                     android:gravity="center"
                     android:maxLines="1"
-                    android:text="Álbum"
+                    android:text="@string/album"
                     android:textColor="#000000"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -149,7 +149,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/image_corner_white"
-                    android:contentDescription="Álbum"
+                    android:contentDescription="@string/album"
                     android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/album" />
@@ -171,7 +171,7 @@
                     android:ellipsize="end"
                     android:gravity="center"
                     android:maxLines="1"
-                    android:text="Tarefas"
+                    android:text="@string/tarefas"
                     android:textColor="#000000"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -182,7 +182,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/image_corner_white"
-                    android:contentDescription="Tarefas"
+                    android:contentDescription="@string/tarefas"
                     android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/tarefas" />
@@ -203,7 +203,7 @@
                     android:ellipsize="end"
                     android:gravity="center"
                     android:maxLines="1"
-                    android:text="Músicas"
+                    android:text="@string/musicas"
                     android:textColor="#000000"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -214,7 +214,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/image_corner_white"
-                    android:contentDescription="Músicas"
+                    android:contentDescription="@string/musicas"
                     android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/music" />
@@ -245,7 +245,7 @@
                     android:ellipsize="end"
                     android:gravity="center"
                     android:maxLines="1"
-                    android:text="Jogos"
+                    android:text="@string/jogos"
                     android:textColor="#000000"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -256,7 +256,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/image_corner_white"
-                    android:contentDescription="Jogos"
+                    android:contentDescription="@string/jogos"
                     android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/puzzle" />
@@ -278,7 +278,7 @@
                     android:ellipsize="end"
                     android:gravity="center"
                     android:maxLines="1"
-                    android:text="Desempenhos"
+                    android:text="@string/desempenhos"
                     android:textColor="#000000"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -289,7 +289,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/image_corner_white"
-                    android:contentDescription="Desempenhos"
+                    android:contentDescription="@string/desempenhos"
                     android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/performance" />
@@ -310,7 +310,7 @@
                     android:ellipsize="end"
                     android:gravity="center"
                     android:maxLines="1"
-                    android:text="Chatbot"
+                    android:text="@string/chatbot"
                     android:textColor="#000000"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -321,7 +321,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/image_corner_white"
-                    android:contentDescription="Chatbot"
+                    android:contentDescription="@string/chatbot"
                     android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/chatbot" />
@@ -352,7 +352,7 @@
                     android:ellipsize="end"
                     android:gravity="center"
                     android:maxLines="1"
-                    android:text="Medicamentos"
+                    android:text="@string/medicamentos"
                     android:textColor="#000000"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -363,7 +363,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/image_corner_white"
-                    android:contentDescription="Medicamentos"
+                    android:contentDescription="@string/medicamentos"
                     android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/medicine" />
@@ -385,7 +385,7 @@
                     android:ellipsize="end"
                     android:gravity="center"
                     android:maxLines="1"
-                    android:text="Meu Médico"
+                    android:text="@string/meu_medico"
                     android:textColor="#000000"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -396,7 +396,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/image_corner_white"
-                    android:contentDescription="Meu Médico"
+                    android:contentDescription="@string/meu_medico"
                     android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/staff" />
@@ -417,7 +417,7 @@
                     android:ellipsize="end"
                     android:gravity="center"
                     android:maxLines="1"
-                    android:text="Emergência"
+                    android:text="@string/emergencia"
                     android:textColor="#B00020"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -428,7 +428,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/image_corner_white"
-                    android:contentDescription="Emergência"
+                    android:contentDescription="@string/emergencia"
                     android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/emergency" />

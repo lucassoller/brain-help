@@ -22,7 +22,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:gravity="center"
-                android:text="Detalhes do endereço"
+                android:text="@string/detalhes_do_endereco"
                 android:textColor="#38B6FF"
                 android:textSize="28sp"
                 android:textStyle="bold" />
@@ -38,7 +38,7 @@
                 android:paddingTop="4dp"
                 android:paddingEnd="14dp"
                 android:paddingBottom="4dp"
-                android:text="Endereço Principal"
+                android:text="@string/endereco_principal"
                 android:textColor="#FFFFFF"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -49,7 +49,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="220dp"
                 android:background="@drawable/image_corner_white"
-                android:contentDescription="Foto do endereço"
+                android:contentDescription="@string/cd_foto_endereco"
                 android:padding="8dp"
                 android:scaleType="centerCrop"
                 android:src="@drawable/sem_foto"
@@ -61,7 +61,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:gravity="center"
-                android:text="Toque na imagem para selecionar uma foto"
+                android:text="@string/dica_selecionar_foto"
                 android:textColor="#333333"
                 android:textSize="13sp"
                 android:visibility="gone" />
@@ -70,7 +70,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Título"
+                android:text="@string/titulo"
                 android:textSize="18sp" />
 
         <EditText
@@ -79,7 +79,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Ex: Minha Casa, Casa da Filha"
+                android:hint="@string/hint_titulo_endereco"
                 android:inputType="textCapSentences"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -89,7 +89,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Logradouro"
+                android:text="@string/logradouro"
                 android:textSize="18sp" />
 
         <EditText
@@ -98,7 +98,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Logradouro"
+                android:hint="@string/logradouro"
                 android:inputType="textPostalAddress|textCapWords"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -108,7 +108,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Número"
+                android:text="@string/numero"
                 android:textSize="18sp" />
 
         <EditText
@@ -117,7 +117,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Número"
+                android:hint="@string/numero"
                 android:inputType="number"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -127,7 +127,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Complemento"
+                android:text="@string/complemento"
                 android:textSize="18sp" />
 
         <EditText
@@ -136,7 +136,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Complemento (opcional)"
+                android:hint="@string/hint_complemento_opcional"
                 android:inputType="textCapSentences"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -146,7 +146,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Estado"
+                android:text="@string/estado"
                 android:textSize="18sp" />
 
         <Spinner
@@ -162,7 +162,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Cidade"
+                android:text="@string/cidade"
                 android:textSize="18sp" />
 
         <EditText
@@ -171,7 +171,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Cidade"
+                android:hint="@string/cidade"
                 android:inputType="textCapWords"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -181,7 +181,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Bairro"
+                android:text="@string/bairro"
                 android:textSize="18sp" />
 
         <EditText
@@ -190,7 +190,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Bairro"
+                android:hint="@string/bairro"
                 android:inputType="textCapWords"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -200,7 +200,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="CEP"
+                android:text="@string/cep"
                 android:textSize="18sp" />
 
         <EditText
@@ -209,25 +209,23 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="CEP xxxxx-xxx"
+                android:hint="@string/formato_cep"
                 android:inputType="number"
                 android:maxLength="9"
                 android:padding="12dp"
                 android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
-        <!-- Botão Cadastro -->
         <Button
                 android:id="@+id/bt_cadastrar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:background="@drawable/button_corner_purple"
-                android:text="Cadastrar"
+                android:text="@string/cadastrar"
                 android:textColor="#FFFFFF"
                 android:visibility="gone" />
 
-        <!-- Botões Visualização -->
         <LinearLayout
                 android:id="@+id/ll_acoes_visualizacao"
                 android:layout_width="match_parent"
@@ -242,7 +240,7 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_purple"
-                    android:text="Editar"
+                    android:text="@string/editar"
                     android:textColor="#FFFFFF" />
 
             <Button
@@ -252,11 +250,10 @@
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_red"
-                    android:text="Excluir"
+                    android:text="@string/excluir"
                     android:textColor="#FFFFFF" />
         </LinearLayout>
 
-        <!-- Botões Edição -->
         <LinearLayout
                 android:id="@+id/ll_acoes_edicao"
                 android:layout_width="match_parent"
@@ -272,7 +269,7 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_purple"
-                    android:text="Salvar"
+                    android:text="@string/salvar"
                     android:textColor="#FFFFFF" />
 
             <Button
@@ -282,7 +279,7 @@
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_red"
-                    android:text="Cancelar"
+                    android:text="@string/cancelar"
                     android:textColor="#FFFFFF" />
         </LinearLayout>
 

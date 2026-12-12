@@ -11,7 +11,7 @@
             android:id="@+id/tv_nome"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Jogo da memória"
+            android:text="@string/jogo_da_memoria"
             android:textColor="#000000"
             android:textSize="22sp"
             android:textStyle="bold" />
@@ -22,7 +22,7 @@
             android:layout_height="150dp"
             android:layout_marginTop="10dp"
             android:background="@drawable/image_corner_white"
-            android:contentDescription="Imagem do jogo"
+            android:contentDescription="@string/cd_imagem_do_jogo"
             android:padding="12dp"
             android:scaleType="fitCenter"
             android:src="@drawable/memory_card" />
@@ -33,7 +33,7 @@
             android:layout_height="44dp"
             android:layout_marginTop="10dp"
             android:background="@drawable/button_corner_purple"
-            android:text="Descrição"
+            android:text="@string/descricao"
             android:textColor="#FFFFFF" />
 
 </LinearLayout>

@@ -23,7 +23,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:gravity="center"
-                android:text="Detalhes da lembrança"
+                android:text="@string/detalhes_da_lembranca"
                 android:textColor="#38B6FF"
                 android:textSize="26sp"
                 android:textStyle="bold" />
@@ -33,7 +33,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="240dp"
                 android:background="@drawable/image_corner_white"
-                android:contentDescription="Foto da lembrança"
+                android:contentDescription="@string/cd_foto_lembranca"
                 android:padding="6dp"
                 android:scaleType="centerCrop"
                 android:src="@drawable/sem_foto"
@@ -45,7 +45,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:gravity="center"
-                android:text="Toque na imagem para alterar a foto"
+                android:text="@string/dica_alterar_foto_imagem"
                 android:textColor="#333333"
                 android:textSize="13sp"
                 android:visibility="gone" />
@@ -55,8 +55,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="Lugar"
-                android:textSize="18sp"/>
+                android:text="@string/lugar"
+                android:textSize="18sp" />
 
         <EditText
                 android:id="@+id/et_lugar"
@@ -64,7 +64,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Lugar"
+                android:hint="@string/lugar"
                 android:inputType="textCapSentences"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -75,7 +75,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Data"
+                android:text="@string/data"
                 android:textSize="18sp" />
 
         <EditText
@@ -84,7 +84,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="dd/MM/aaaa"
+                android:hint="@string/formato_data_dd_mm_aaaa"
                 android:inputType="number"
                 android:maxLength="10"
                 android:padding="12dp"
@@ -96,7 +96,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Lembranças"
+                android:text="@string/lembrancas"
                 android:textSize="18sp" />
 
         <EditText
@@ -106,20 +106,20 @@
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
                 android:gravity="start|top"
-                android:hint="Escreva suas lembranças..."
+                android:hint="@string/hint_lembrancas_escrever"
                 android:inputType="textMultiLine|textCapSentences"
                 android:minHeight="120dp"
                 android:padding="12dp"
                 android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
-        
+
         <Button
                 android:id="@+id/bt_cadastrar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:background="@drawable/button_corner_purple"
-                android:text="Cadastrar"
+                android:text="@string/cadastrar"
                 android:textColor="#FFFFFF" />
 
         <LinearLayout
@@ -137,7 +137,7 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_purple"
-                    android:text="Editar"
+                    android:text="@string/editar"
                     android:textColor="#FFFFFF" />
 
             <Button
@@ -147,7 +147,7 @@
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_red"
-                    android:text="Excluir"
+                    android:text="@string/excluir"
                     android:textColor="#FFFFFF" />
         </LinearLayout>
 
@@ -166,7 +166,7 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_purple"
-                    android:text="Salvar"
+                    android:text="@string/salvar"
                     android:textColor="#FFFFFF" />
 
             <Button
@@ -176,7 +176,7 @@
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_red"
-                    android:text="Cancelar"
+                    android:text="@string/cancelar"
                     android:textColor="#FFFFFF" />
         </LinearLayout>
 

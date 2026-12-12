@@ -9,4 +9,245 @@
     <string name="open">Abrir</string>
     <string name="close">Fechar</string>
 
+    <!-- Alterar senha -->
+    <string name="alterar_senha">Alterar senha</string>
+    <string name="senha_atual">Senha atual</string>
+    <string name="nova_senha">Nova senha</string>
+    <string name="confirmar_senha">Confirmar senha</string>
+    <string name="cd_toggle_senha_atual">Mostrar ou ocultar senha atual</string>
+    <string name="cd_toggle_nova_senha">Mostrar ou ocultar nova senha</string>
+    <string name="cd_toggle_confirmar_senha">Mostrar ou ocultar confirmação de senha</string>
+
+    <!-- Jogo da memória -->
+    <string name="jogo_da_memoria">Jogo da Memória</string>
+    <string name="iniciar">Iniciar</string>
+    <string name="parar">Parar</string>
+
+    <!-- Tela inicial -->
+    <string name="cd_logo_brain_help">Logo Brain Help</string>
+    <string name="login">Login</string>
+    <string name="cadastrar">Cadastrar</string>
+
+    <!-- Alarme -->
+    <string name="cd_icone_brain_help">Ícone Brain Help</string>
+    <string name="alarme_titulo_exemplo">Está na hora de realizar sua tarefa</string>
+    <string name="alarme_texto_exemplo">Tomar remédio da pressão</string>
+    <string name="parar_alarme">Parar Alarme</string>
+    <string name="ver_detalhes">Ver detalhes</string>
+
+    <!-- Cadastro -->
+    <string name="nome">Nome</string>
+    <string name="sobrenome">Sobrenome</string>
+    <string name="email">Email</string>
+    <string name="senha">Senha</string>
+    <string name="cd_toggle_senha">Mostrar ou ocultar senha</string>
+    <string name="data_nascimento">Data de nascimento</string>
+    <string name="formato_data_dd_mm_aaaa">dd/MM/aaaa</string>
+    <string name="telefone">Telefone</string>
+    <string name="formato_telefone">(xx) xxxxx-xxxx</string>
+    <string name="data_diagnostico">Data do diagnóstico</string>
+    <string name="chave_seguranca">Chave de segurança</string>
+    <string name="estagio_alzheimer">Estágio Alzheimer</string>
+    <string name="estagio_inicial">Inicial</string>
+    <string name="estagio_intermediario">Intermediário</string>
+    <string name="estagio_avancado">Avançado</string>
+    <string name="sexo">Sexo</string>
+    <string name="sexo_masculino">Masculino</string>
+    <string name="sexo_feminino">Feminino</string>
+    <string name="sexo_outro">Outro</string>
+    <string name="sexo_nao_informar">Não informar</string>
+    <string name="logradouro">Logradouro</string>
+    <string name="numero">Número</string>
+    <string name="complemento">Complemento</string>
+    <string name="estado">Estado</string>
+    <string name="cidade">Cidade</string>
+    <string name="bairro">Bairro</string>
+    <string name="cep">CEP</string>
+    <string name="formato_cep">CEP xxxxx-xxx</string>
+
+    <!-- Detalhes do contato -->
+    <string name="detalhes_do_contato">Detalhes do contato</string>
+    <string name="dica_alterar_foto">Toque na foto para alterar</string>
+    <string name="contato_de_emergencia">Contato de emergência</string>
+    <string name="vinculo">Vínculo</string>
+    <string name="hint_vinculo">Ex: Filha, Esposo, Amigo</string>
+    <string name="formato_data_dd_mm_yyyy">dd/MM/yyyy</string>
+    <string name="sexo_prefiro_nao_informar">Prefiro não informar</string>
+    <string name="lembrancas">Lembranças</string>
+    <string name="hint_lembrancas">Histórias, detalhes importantes ou memórias</string>
+    <string name="ligar_para_o_contato">Ligar para o contato</string>
+    <string name="editar">Editar</string>
+    <string name="excluir">Excluir</string>
+    <string name="salvar">Salvar</string>
+    <string name="cancelar">Cancelar</string>
+
+    <!-- Lista de contatos -->
+    <string name="familia_e_amigos">Família e Amigos</string>
+    <string name="pesquisar_nome_ou_vinculo">Pesquisar por nome ou vínculo</string>
+    <string name="adicionar_novo_contato">Adicionar novo contato</string>
+
+    <!-- Desempenhos -->
+    <string name="meus_desempenhos">Meus desempenhos</string>
+
+    <!-- Perfil -->
+    <string name="meu_perfil">Meu Perfil</string>
+    <string name="dica_alterar_foto_imagem">Toque na imagem para alterar a foto</string>
+
+    <!-- Emergência -->
+    <string name="emergencia">Emergência</string>
+    <string name="subtitulo_emergencia">Acione o alerta de emergência ou ligue diretamente para o suporte.</string>
+    <string name="descricao_observacao_opcional">Descrição ou observação (opcional)</string>
+    <string name="hint_descricao_emergencia">Ex.: Desorientação, mal-estar, queda...</string>
+    <string name="acionar_emergencia">Acionar emergência</string>
+    <string name="ligar_emergencia_192">Ligar para emergência (192)</string>
+
+    <!-- Endereço -->
+    <string name="detalhes_do_endereco">Detalhes do endereço</string>
+    <string name="endereco_principal">Endereço Principal</string>
+    <string name="cd_foto_endereco">Foto do endereço</string>
+    <string name="dica_selecionar_foto">Toque na imagem para selecionar uma foto</string>
+    <string name="titulo">Título</string>
+    <string name="hint_titulo_endereco">Ex: Minha Casa, Casa da Filha</string>
+    <string name="hint_complemento_opcional">Complemento (opcional)</string>
+    <string name="enderecos">Endereços</string>
+    <string name="pesquisar_por_titulo">Pesquisar por título</string>
+    <string name="adicionar_novo_endereco">Adicionar novo endereço</string>
+
+    <!-- Lembranças / Fotos -->
+    <string name="detalhes_da_lembranca">Detalhes da lembrança</string>
+    <string name="cd_foto_lembranca">Foto da lembrança</string>
+    <string name="lugar">Lugar</string>
+    <string name="data">Data</string>
+    <string name="hint_lembrancas_escrever">Escreva suas lembranças...</string>
+    <string name="meu_album">Meu álbum</string>
+    <string name="pesquisar_por_lugar">Pesquisar por lugar</string>
+    <string name="adicionar_nova_foto">Adicionar nova foto</string>
+
+    <!-- Home -->
+    <string name="album">Álbum</string>
+    <string name="tarefas">Tarefas</string>
+    <string name="musicas">Músicas</string>
+    <string name="jogos">Jogos</string>
+    <string name="desempenhos">Desempenhos</string>
+    <string name="chatbot">Chatbot</string>
+    <string name="medicamentos">Medicamentos</string>
+    <string name="meu_medico">Meu Médico</string>
+
+    <!-- Medicamentos -->
+    <string name="detalhes_do_medicamento">Detalhes do medicamento</string>
+    <string name="status_tratamento_exemplo">Status: Em andamento</string>
+    <string name="proxima_dose_exemplo">Próxima dose: 09/12/2026 às 14:00</string>
+    <string name="dica_alterar_foto_medicamento">Toque na imagem para adicionar ou alterar foto</string>
+    <string name="nome_do_medicamento">Nome do medicamento</string>
+    <string name="hint_nome_medicamento">Ex: Omeprazol, Losartana</string>
+    <string name="funcao_do_medicamento">Função do medicamento</string>
+    <string name="hint_funcao_medicamento">Ex: Controle de pressão, Protetor gástrico</string>
+    <string name="contraindicacoes_opcional">Contraindicações (opcional)</string>
+    <string name="hint_contraindicacoes">Ex: Não tomar em jejum</string>
+    <string name="efeitos_colaterais_opcional">Efeitos colaterais (opcional)</string>
+    <string name="hint_efeitos_colaterais">Ex: Sonolência, tontura</string>
+    <string name="quantidade">Quantidade</string>
+    <string name="hint_quantidade">Ex: 1</string>
+    <string name="medida">Medida</string>
+    <string name="frequencia">Frequência</string>
+    <string name="data_inicial">Data inicial</string>
+    <string name="hora_inicial">Hora inicial</string>
+    <string name="formato_hora_hh_mm">HH:mm</string>
+    <string name="data_final_opcional">Data final (opcional)</string>
+    <string name="hora_opcional">Hora (opcional)</string>
+    <string name="meus_medicamentos">Meus Medicamentos</string>
+    <string name="pesquisar_por_medicamento">Pesquisar por medicamento</string>
+    <string name="adicionar_novo_medicamento">Adicionar novo medicamento</string>
+
+    <!-- Médico -->
+    <string name="cd_sem_medico_vinculado">Sem médico vinculado</string>
+    <string name="nenhum_medico_vinculado">Nenhum médico vinculado</string>
+    <string name="instrucao_vinculo_medico">Peça ao seu médico ou responsável para realizar o vínculo pelo portal médico usando seu e-mail cadastrado.</string>
+    <string name="nome_medico_exemplo">Dr. Carlos Andrade</string>
+    <string name="especializacao_medico_exemplo">Neurologia</string>
+    <string name="contato">Contato</string>
+    <string name="telefone_medico_exemplo">(51) 99999-9999</string>
+    <string name="rotulo_email">E-mail</string>
+    <string name="email_medico_exemplo">carlos.neuro@clinica.com</string>
+    <string name="ligar_para_o_medico">Ligar para o médico</string>
+    <string name="consultorio">Consultório</string>
+    <string name="endereco_linha1_exemplo">Av. Independência, 1200 - Sala 405</string>
+    <string name="endereco_linha2_exemplo">Bairro Independência - Porto Alegre/RS</string>
+    <string name="endereco_cep_exemplo">CEP: 90035-072</string>
+
+    <!-- Músicas -->
+    <string name="detalhes_da_musica">Detalhes da música</string>
+    <string name="nome_da_musica">Nome da música</string>
+    <string name="cantor">Cantor</string>
+    <string name="hint_cantor_banda">Cantor ou banda</string>
+    <string name="link_do_youtube">Link do YouTube</string>
+    <string name="hint_link_youtube">Cole o link do YouTube aqui</string>
+    <string name="hint_lembrancas_musica">Histórias, momentos ou pessoas ligadas a essa música</string>
+    <string name="abrir_no_youtube">Abrir no YouTube</string>
+    <string name="minhas_musicas">Minhas Músicas</string>
+    <string name="pesquisar_por_musica_ou_cantor">Pesquisar por música ou cantor</string>
+    <string name="adicionar_nova_musica">Adicionar nova música</string>
+
+    <!-- Recuperar senha -->
+    <string name="recuperar_senha">Recuperar senha</string>
+    <string name="descricao_recuperar_senha">Informe seu e-mail cadastrado para receber as instruções de recuperação.</string>
+    <string name="enviar">Enviar</string>
+
+    <!-- Tarefas -->
+    <string name="detalhes_da_tarefa">Detalhes da tarefa</string>
+    <string name="status_tarefa_exemplo">Status: Pendente</string>
+    <string name="tarefa">Tarefa</string>
+    <string name="hint_tarefa_exemplo">Ex: Tomar remédio, Regar plantas</string>
+    <string name="hint_descricao_tarefa">Detalhes ou instruções da tarefa</string>
+    <string name="data_prevista_opcional">Data prevista (opcional)</string>
+    <string name="data_de_criacao">Data de criação</string>
+    <string name="data_criacao_exemplo">08/12/2026 09:30</string>
+    <string name="data_de_finalizacao">Data de finalização</string>
+    <string name="data_finalizacao_exemplo">08/12/2026 11:15</string>
+    <string name="marcar_como_concluida">Marcar como concluída</string>
+    <string name="reabrir_tarefa">Reabrir tarefa</string>
+    <string name="minhas_tarefas">Minhas Tarefas</string>
+    <string name="pesquisar_tarefa">Pesquisar tarefa</string>
+    <string name="adicionar_nova_tarefa">Adicionar nova tarefa</string>
+    <string name="tarefa_titulo_exemplo">Tomar remédio da manhã</string>
+    <string name="tarefa_data_prevista_exemplo">Prevista para: 08/12/2026 09:30</string>
+    <string name="status_pendente">Pendente</string>
+    <string name="cd_alternar_status_tarefa">Alternar status da tarefa</string>
+
+    <!-- Itens / Cards de lista -->
+    <string name="contato_nome_exemplo">Maria Silva</string>
+    <string name="contato_vinculo_exemplo">Filha</string>
+    <string name="contato_telefone_exemplo">(51) 99999-9999</string>
+    <string name="badge_emergencia">Emergência</string>
+    <string name="cd_ligar_para_o_contato">Ligar para o contato</string>
+
+    <string name="rotulo_atividade">Atividade:</string>
+    <string name="rotulo_pontuacao">Pontuação:</string>
+    <string name="rotulo_tempo">Tempo:</string>
+    <string name="rotulo_desempenho">Desempenho:</string>
+    <string name="rotulo_data_realizacao">Data realização:</string>
+
+    <string name="endereco_titulo_exemplo">Minha Casa</string>
+    <string name="badge_principal">Principal</string>
+    <string name="endereco_completo_exemplo">Rua Vitalino Batista de Andrade, 43 - Centro, Sapucaia do Sul - RS</string>
+
+    <string name="cd_fotografia_do_album">Fotografia do álbum</string>
+    <string name="foto_titulo_exemplo">Praia de Ipanema - 1982</string>
+    <string name="foto_lembrancas_exemplo">Uma praia muito bonita. Eu, filho, marido</string>
+
+    <string name="cd_imagem_do_jogo">Imagem do jogo</string>
+    <string name="descricao">Descrição</string>
+
+    <string name="cd_foto_medicamento">Foto do medicamento</string>
+    <string name="medicamento_titulo_exemplo">Omeprazol</string>
+    <string name="badge_em_andamento">Em andamento</string>
+    <string name="medicamento_quantidade_exemplo">Quantidade: 1 comprimidos</string>
+    <string name="medicamento_frequencia_exemplo">Frequência: A cada 8 horas</string>
+
+    <string name="musica_titulo_exemplo">Garota de Ipanema</string>
+    <string name="musica_cantor_exemplo">Tom Jobim</string>
+
+    <!-- Menu -->
+    <string name="sair">Sair</string>
+
 </resources>

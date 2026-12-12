@@ -20,7 +20,7 @@
                 android:id="@+id/tv_titulo_tela"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Meu Médico"
+                android:text="@string/meu_medico"
                 android:textAlignment="center"
                 android:textColor="#38B6FF"
                 android:textSize="30sp"
@@ -41,7 +41,7 @@
         <ImageView
                 android:layout_width="110dp"
                 android:layout_height="110dp"
-                android:contentDescription="Sem médico vinculado"
+                android:contentDescription="@string/cd_sem_medico_vinculado"
                 android:src="@drawable/staff" />
 
         <TextView
@@ -49,7 +49,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:gravity="center"
-                android:text="Nenhum médico vinculado"
+                android:text="@string/nenhum_medico_vinculado"
                 android:textColor="#000000"
                 android:textSize="22sp"
                 android:textStyle="bold" />
@@ -59,7 +59,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:gravity="center"
-                android:text="Peça ao seu médico ou responsável para realizar o vínculo pelo portal médico usando seu e-mail cadastrado."
+                android:text="@string/instrucao_vinculo_medico"
                 android:textColor="#333333"
                 android:textSize="16sp" />
     </LinearLayout>
@@ -100,7 +100,7 @@
                     android:textColor="#000000"
                     android:textSize="24sp"
                     android:textStyle="bold"
-                    tools:text="Dr. Carlos Andrade" />
+                    tools:text="@string/nome_medico_exemplo" />
 
             <TextView
                     android:id="@+id/tv_especializacao_medico"
@@ -110,7 +110,7 @@
                     android:gravity="center"
                     android:textColor="#222222"
                     android:textSize="17sp"
-                    tools:text="Neurologia" />
+                    tools:text="@string/especializacao_medico_exemplo" />
 
             <!-- Card Contato -->
             <LinearLayout
@@ -124,7 +124,7 @@
                 <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Contato"
+                        android:text="@string/contato"
                         android:textColor="#000000"
                         android:textSize="18sp"
                         android:textStyle="bold" />
@@ -133,7 +133,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="Telefone"
+                        android:text="@string/telefone"
                         android:textColor="#555555"
                         android:textSize="14sp" />
 
@@ -144,13 +144,13 @@
                         android:layout_marginTop="2dp"
                         android:textColor="#000000"
                         android:textSize="17sp"
-                        tools:text="(51) 99999-9999" />
+                        tools:text="@string/telefone_medico_exemplo" />
 
                 <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="E-mail"
+                        android:text="@string/rotulo_email"
                         android:textColor="#555555"
                         android:textSize="14sp" />
 
@@ -161,7 +161,7 @@
                         android:layout_marginTop="2dp"
                         android:textColor="#000000"
                         android:textSize="17sp"
-                        tools:text="carlos.neuro@clinica.com" />
+                        tools:text="@string/email_medico_exemplo" />
 
                 <Button
                         android:id="@+id/bt_ligar_medico"
@@ -169,7 +169,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:background="@drawable/button_corner_purple"
-                        android:text="Ligar para o médico"
+                        android:text="@string/ligar_para_o_medico"
                         android:textColor="#FFFFFF" />
             </LinearLayout>
 
@@ -186,7 +186,7 @@
                 <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Consultório"
+                        android:text="@string/consultorio"
                         android:textColor="#000000"
                         android:textSize="18sp"
                         android:textStyle="bold" />
@@ -198,7 +198,7 @@
                         android:layout_marginTop="10dp"
                         android:textColor="#000000"
                         android:textSize="17sp"
-                        tools:text="Av. Independência, 1200 - Sala 405" />
+                        tools:text="@string/endereco_linha1_exemplo" />
 
                 <TextView
                         android:id="@+id/tv_endereco_linha2"
@@ -207,7 +207,7 @@
                         android:layout_marginTop="4dp"
                         android:textColor="#333333"
                         android:textSize="16sp"
-                        tools:text="Bairro Independência - Porto Alegre/RS" />
+                        tools:text="@string/endereco_linha2_exemplo" />
 
                 <TextView
                         android:id="@+id/tv_endereco_cep"
@@ -216,7 +216,7 @@
                         android:layout_marginTop="4dp"
                         android:textColor="#555555"
                         android:textSize="15sp"
-                        tools:text="CEP: 90035-072" />
+                        tools:text="@string/endereco_cep_exemplo" />
             </LinearLayout>
 
         </LinearLayout>

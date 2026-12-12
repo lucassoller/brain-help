@@ -19,7 +19,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="Meu álbum"
+                android:text="@string/meu_album"
                 android:textColor="#38B6FF"
                 android:textSize="28sp"
                 android:textStyle="bold" />
@@ -37,7 +37,7 @@
             android:background="#FFFFFF"
             android:drawableStart="@android:drawable/ic_menu_search"
             android:drawablePadding="8dp"
-            android:hint="Pesquisar por lugar"
+            android:hint="@string/pesquisar_por_lugar"
             android:imeOptions="actionSearch"
             android:inputType="text"
             android:maxLines="1"
@@ -55,7 +55,7 @@
             android:layout_marginEnd="30dp"
             android:layout_marginBottom="16dp"
             android:background="@drawable/button_corner_purple"
-            android:text="Adicionar nova foto"
+            android:text="@string/adicionar_nova_foto"
             android:textColor="#FFFFFF" />
 
     <ListView

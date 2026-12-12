@@ -19,7 +19,7 @@
                 android:id="@+id/tv_titulo_contatos"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Família e Amigos"
+                android:text="@string/familia_e_amigos"
                 android:textAlignment="center"
                 android:textColor="#38B6FF"
                 android:textSize="30sp"
@@ -38,7 +38,7 @@
             android:background="#FFFFFF"
             android:drawableStart="@android:drawable/ic_menu_search"
             android:drawablePadding="8dp"
-            android:hint="Pesquisar por nome ou vínculo"
+            android:hint="@string/pesquisar_nome_ou_vinculo"
             android:imeOptions="actionSearch"
             android:inputType="text"
             android:maxLines="1"
@@ -56,7 +56,7 @@
             android:layout_marginEnd="30dp"
             android:layout_marginBottom="14dp"
             android:background="@drawable/button_corner_purple"
-            android:text="Adicionar novo contato"
+            android:text="@string/adicionar_novo_contato"
             android:textColor="#FFFFFF" />
 
     <ListView

@@ -10,7 +10,7 @@
             android:id="@+id/tv_atividade"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Atividade:"
+            android:text="@string/rotulo_atividade"
             android:textColor="#000000"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -20,7 +20,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Pontuação:"
+            android:text="@string/rotulo_pontuacao"
             android:textColor="#000000"
             android:textSize="16sp" />
 
@@ -29,7 +29,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Tempo:"
+            android:text="@string/rotulo_tempo"
             android:textColor="#000000"
             android:textSize="16sp" />
 
@@ -38,7 +38,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Desempenho:"
+            android:text="@string/rotulo_desempenho"
             android:textColor="#000000"
             android:textSize="16sp" />
 
@@ -47,7 +47,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Data realização:"
+            android:text="@string/rotulo_data_realizacao"
             android:textColor="#444444"
             android:textSize="15sp" />
 

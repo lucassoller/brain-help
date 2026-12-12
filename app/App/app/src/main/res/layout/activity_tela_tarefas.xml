@@ -19,7 +19,7 @@
                 android:id="@+id/tv_titulo_tarefas"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Minhas Tarefas"
+                android:text="@string/minhas_tarefas"
                 android:textAlignment="center"
                 android:textColor="#38B6FF"
                 android:textSize="30sp"
@@ -38,7 +38,7 @@
             android:background="#FFFFFF"
             android:drawableStart="@android:drawable/ic_menu_search"
             android:drawablePadding="8dp"
-            android:hint="Pesquisar tarefa"
+            android:hint="@string/pesquisar_tarefa"
             android:imeOptions="actionSearch"
             android:inputType="text"
             android:maxLines="1"
@@ -56,7 +56,7 @@
             android:layout_marginEnd="30dp"
             android:layout_marginBottom="14dp"
             android:background="@drawable/button_corner_purple"
-            android:text="Adicionar nova tarefa"
+            android:text="@string/adicionar_nova_tarefa"
             android:textColor="#FFFFFF" />
 
     <ListView

@@ -22,7 +22,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:gravity="center"
-                android:text="Detalhes da tarefa"
+                android:text="@string/detalhes_da_tarefa"
                 android:textColor="#38B6FF"
                 android:textSize="28sp"
                 android:textStyle="bold" />
@@ -45,14 +45,14 @@
                     android:textColor="#000000"
                     android:textSize="17sp"
                     android:textStyle="bold"
-                    tools:text="Status: Pendente" />
+                    tools:text="@string/status_tarefa_exemplo" />
         </LinearLayout>
 
         <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Tarefa"
+                android:text="@string/tarefa"
                 android:textSize="18sp" />
 
         <EditText
@@ -61,7 +61,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Ex: Tomar remédio, Regar plantas"
+                android:hint="@string/hint_tarefa_exemplo"
                 android:inputType="textCapSentences"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -71,7 +71,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Descrição"
+                android:text="@string/descricao"
                 android:textSize="18sp" />
 
         <EditText
@@ -81,7 +81,7 @@
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
                 android:gravity="start|top"
-                android:hint="Detalhes ou instruções da tarefa"
+                android:hint="@string/hint_descricao_tarefa"
                 android:inputType="textMultiLine|textCapSentences"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -107,7 +107,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Data prevista (opcional)"
+                        android:text="@string/data_prevista_opcional"
                         android:textSize="15sp" />
 
                 <EditText
@@ -116,7 +116,7 @@
                         android:layout_height="48dp"
                         android:layout_marginTop="5dp"
                         android:background="#FFFFFF"
-                        android:hint="dd/MM/yyyy"
+                        android:hint="@string/formato_data_dd_mm_yyyy"
                         android:inputType="number"
                         android:maxLength="10"
                         android:padding="12dp"
@@ -135,7 +135,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Hora (opcional)"
+                        android:text="@string/hora_opcional"
                         android:textSize="15sp" />
 
                 <EditText
@@ -144,7 +144,7 @@
                         android:layout_height="48dp"
                         android:layout_marginTop="5dp"
                         android:background="#FFFFFF"
-                        android:hint="HH:mm"
+                        android:hint="@string/formato_hora_hh_mm"
                         android:inputType="number"
                         android:maxLength="5"
                         android:padding="12dp"
@@ -165,7 +165,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Data de criação"
+                    android:text="@string/data_de_criacao"
                     android:textSize="18sp" />
 
             <EditText
@@ -178,7 +178,7 @@
                     android:focusable="false"
                     android:padding="12dp"
                     android:textColor="#000000"
-                    tools:text="08/12/2026 09:30" />
+                    tools:text="@string/data_criacao_exemplo" />
 
             <LinearLayout
                     android:id="@+id/ll_data_finalizacao"
@@ -191,7 +191,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:text="Data de finalização"
+                        android:text="@string/data_de_finalizacao"
                         android:textSize="18sp" />
 
                 <EditText
@@ -204,7 +204,7 @@
                         android:focusable="false"
                         android:padding="12dp"
                         android:textColor="#000000"
-                        tools:text="08/12/2026 11:15" />
+                        tools:text="@string/data_finalizacao_exemplo" />
             </LinearLayout>
         </LinearLayout>
 
@@ -215,7 +215,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:background="@drawable/button_corner_purple"
-                android:text="Marcar como concluída"
+                android:text="@string/marcar_como_concluida"
                 android:textColor="#FFFFFF"
                 android:visibility="gone" />
 
@@ -226,7 +226,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:background="@drawable/button_corner_purple"
-                android:text="Reabrir tarefa"
+                android:text="@string/reabrir_tarefa"
                 android:textColor="#FFFFFF"
                 android:visibility="gone" />
 
@@ -237,7 +237,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:background="@drawable/button_corner_purple"
-                android:text="Cadastrar"
+                android:text="@string/cadastrar"
                 android:textColor="#FFFFFF"
                 android:visibility="gone" />
 
@@ -256,7 +256,7 @@
                     android:layout_marginEnd="16dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_purple"
-                    android:text="Editar"
+                    android:text="@string/editar"
                     android:textColor="#FFFFFF" />
 
             <Button
@@ -265,7 +265,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_red"
-                    android:text="Excluir"
+                    android:text="@string/excluir"
                     android:textColor="#FFFFFF" />
         </LinearLayout>
 
@@ -285,7 +285,7 @@
                     android:layout_marginEnd="16dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_purple"
-                    android:text="Salvar"
+                    android:text="@string/salvar"
                     android:textColor="#FFFFFF" />
 
             <Button
@@ -294,7 +294,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_red"
-                    android:text="Cancelar"
+                    android:text="@string/cancelar"
                     android:textColor="#FFFFFF" />
         </LinearLayout>
 

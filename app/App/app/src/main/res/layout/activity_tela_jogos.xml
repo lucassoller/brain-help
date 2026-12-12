@@ -20,7 +20,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="Jogos"
+                android:text="@string/jogos"
                 android:textColor="#38B6FF"
                 android:textSize="28sp"
                 android:textStyle="bold" />

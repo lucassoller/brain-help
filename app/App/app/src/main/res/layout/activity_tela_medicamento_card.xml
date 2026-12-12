@@ -22,7 +22,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:gravity="center"
-                android:text="Detalhes do medicamento"
+                android:text="@string/detalhes_do_medicamento"
                 android:textColor="#38B6FF"
                 android:textSize="28sp"
                 android:textStyle="bold" />
@@ -45,7 +45,7 @@
                     android:textColor="#000000"
                     android:textSize="17sp"
                     android:textStyle="bold"
-                    tools:text="Status: Em andamento" />
+                    tools:text="@string/status_tratamento_exemplo" />
 
             <TextView
                     android:id="@+id/tv_proxima_dose"
@@ -54,7 +54,7 @@
                     android:layout_marginTop="4dp"
                     android:textColor="#333333"
                     android:textSize="14sp"
-                    tools:text="Próxima dose: 09/12/2026 às 14:00" />
+                    tools:text="@string/proxima_dose_exemplo" />
         </LinearLayout>
 
         <ImageView
@@ -74,7 +74,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
                 android:gravity="center"
-                android:text="Toque na imagem para adicionar ou alterar foto"
+                android:text="@string/dica_alterar_foto_medicamento"
                 android:textColor="#333333"
                 android:textSize="13sp" />
 
@@ -82,7 +82,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Nome do medicamento"
+                android:text="@string/nome_do_medicamento"
                 android:textSize="18sp" />
 
         <EditText
@@ -91,7 +91,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Ex: Omeprazol, Losartana"
+                android:hint="@string/hint_nome_medicamento"
                 android:inputType="textCapSentences"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -101,7 +101,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Função do medicamento"
+                android:text="@string/funcao_do_medicamento"
                 android:textSize="18sp" />
 
         <EditText
@@ -110,7 +110,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Ex: Controle de pressão, Protetor gástrico"
+                android:hint="@string/hint_funcao_medicamento"
                 android:inputType="textCapSentences"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -120,7 +120,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Contraindicações (opcional)"
+                android:text="@string/contraindicacoes_opcional"
                 android:textSize="18sp" />
 
         <EditText
@@ -130,7 +130,7 @@
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
                 android:gravity="start|top"
-                android:hint="Ex: Não tomar em jejum"
+                android:hint="@string/hint_contraindicacoes"
                 android:inputType="textMultiLine|textCapSentences"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -140,7 +140,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Efeitos colaterais (opcional)"
+                android:text="@string/efeitos_colaterais_opcional"
                 android:textSize="18sp" />
 
         <EditText
@@ -150,7 +150,7 @@
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
                 android:gravity="start|top"
-                android:hint="Ex: Sonolência, tontura"
+                android:hint="@string/hint_efeitos_colaterais"
                 android:inputType="textMultiLine|textCapSentences"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -174,7 +174,7 @@
                 <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Quantidade"
+                        android:text="@string/quantidade"
                         android:textSize="16sp" />
 
                 <EditText
@@ -183,7 +183,7 @@
                         android:layout_height="48dp"
                         android:layout_marginTop="5dp"
                         android:background="#FFFFFF"
-                        android:hint="Ex: 1"
+                        android:hint="@string/hint_quantidade"
                         android:inputType="number"
                         android:padding="12dp"
                         android:textColor="#000000"
@@ -199,7 +199,7 @@
                 <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Medida"
+                        android:text="@string/medida"
                         android:textSize="16sp" />
 
                 <Spinner
@@ -215,7 +215,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Frequência"
+                android:text="@string/frequencia"
                 android:textSize="18sp" />
 
         <Spinner
@@ -245,7 +245,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Data inicial"
+                        android:text="@string/data_inicial"
                         android:textSize="15sp" />
 
                 <EditText
@@ -254,7 +254,7 @@
                         android:layout_height="48dp"
                         android:layout_marginTop="5dp"
                         android:background="#FFFFFF"
-                        android:hint="dd/MM/yyyy"
+                        android:hint="@string/formato_data_dd_mm_yyyy"
                         android:inputType="number"
                         android:maxLength="10"
                         android:padding="12dp"
@@ -273,7 +273,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Hora inicial"
+                        android:text="@string/hora_inicial"
                         android:textSize="15sp" />
 
                 <EditText
@@ -282,7 +282,7 @@
                         android:layout_height="48dp"
                         android:layout_marginTop="5dp"
                         android:background="#FFFFFF"
-                        android:hint="HH:mm"
+                        android:hint="@string/formato_hora_hh_mm"
                         android:inputType="number"
                         android:maxLength="5"
                         android:padding="12dp"
@@ -311,7 +311,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Data final (opcional)"
+                        android:text="@string/data_final_opcional"
                         android:textSize="15sp" />
 
                 <EditText
@@ -320,7 +320,7 @@
                         android:layout_height="48dp"
                         android:layout_marginTop="5dp"
                         android:background="#FFFFFF"
-                        android:hint="dd/MM/yyyy"
+                        android:hint="@string/formato_data_dd_mm_yyyy"
                         android:inputType="number"
                         android:maxLength="10"
                         android:padding="12dp"
@@ -339,7 +339,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Hora (opcional)"
+                        android:text="@string/hora_opcional"
                         android:textSize="15sp" />
 
                 <EditText
@@ -348,7 +348,7 @@
                         android:layout_height="48dp"
                         android:layout_marginTop="5dp"
                         android:background="#FFFFFF"
-                        android:hint="HH:mm"
+                        android:hint="@string/formato_hora_hh_mm"
                         android:inputType="number"
                         android:maxLength="5"
                         android:padding="12dp"
@@ -364,7 +364,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:background="@drawable/button_corner_purple"
-                android:text="Cadastrar"
+                android:text="@string/cadastrar"
                 android:textColor="#FFFFFF"
                 android:visibility="gone" />
 
@@ -383,7 +383,7 @@
                     android:layout_marginEnd="16dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_purple"
-                    android:text="Editar"
+                    android:text="@string/editar"
                     android:textColor="#FFFFFF" />
 
             <Button
@@ -392,7 +392,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_red"
-                    android:text="Excluir"
+                    android:text="@string/excluir"
                     android:textColor="#FFFFFF" />
         </LinearLayout>
 
@@ -412,7 +412,7 @@
                     android:layout_marginEnd="16dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_purple"
-                    android:text="Salvar"
+                    android:text="@string/salvar"
                     android:textColor="#FFFFFF" />
 
             <Button
@@ -421,7 +421,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_red"
-                    android:text="Cancelar"
+                    android:text="@string/cancelar"
                     android:textColor="#FFFFFF" />
         </LinearLayout>
 

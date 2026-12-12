@@ -22,7 +22,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="20dp"
                         android:gravity="center"
-                        android:text="Alterar senha"
+                        android:text="@string/alterar_senha"
                         android:textColor="#38B6FF"
                         android:textSize="28sp"
                         android:textStyle="bold" />
@@ -32,7 +32,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="Senha atual"
+                        android:text="@string/senha_atual"
                         android:textSize="18sp" />
 
                 <RelativeLayout
@@ -47,7 +47,7 @@
                                 android:layout_height="match_parent"
                                 android:layout_toStartOf="@id/iv_toggle_senha_atual"
                                 android:background="@android:color/transparent"
-                                android:hint="Senha atual"
+                                android:hint="@string/senha_atual"
                                 android:inputType="textPassword"
                                 android:padding="12dp"
                                 android:textColorHint="#38B6FF" />
@@ -57,7 +57,7 @@
                                 android:layout_width="48dp"
                                 android:layout_height="match_parent"
                                 android:layout_alignParentEnd="true"
-                                android:contentDescription="Mostrar ou ocultar senha atual"
+                                android:contentDescription="@string/cd_toggle_senha_atual"
                                 android:padding="12dp"
                                 android:src="@drawable/eye" />
                 </RelativeLayout>
@@ -67,7 +67,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:text="Nova senha"
+                        android:text="@string/nova_senha"
                         android:textSize="18sp" />
 
                 <RelativeLayout
@@ -82,7 +82,7 @@
                                 android:layout_height="match_parent"
                                 android:layout_toStartOf="@id/iv_toggle_nova_senha"
                                 android:background="@android:color/transparent"
-                                android:hint="Nova senha"
+                                android:hint="@string/nova_senha"
                                 android:inputType="textPassword"
                                 android:padding="12dp"
                                 android:textColorHint="#38B6FF" />
@@ -92,7 +92,7 @@
                                 android:layout_width="48dp"
                                 android:layout_height="match_parent"
                                 android:layout_alignParentEnd="true"
-                                android:contentDescription="Mostrar ou ocultar nova senha"
+                                android:contentDescription="@string/cd_toggle_nova_senha"
                                 android:padding="12dp"
                                 android:src="@drawable/eye" />
                 </RelativeLayout>
@@ -102,7 +102,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:text="Confirmar senha"
+                        android:text="@string/confirmar_senha"
                         android:textSize="18sp" />
 
                 <RelativeLayout
@@ -117,7 +117,7 @@
                                 android:layout_height="match_parent"
                                 android:layout_toStartOf="@id/iv_toggle_confirmar_senha"
                                 android:background="@android:color/transparent"
-                                android:hint="Confirmar senha"
+                                android:hint="@string/confirmar_senha"
                                 android:inputType="textPassword"
                                 android:padding="12dp"
                                 android:textColorHint="#38B6FF" />
@@ -127,7 +127,7 @@
                                 android:layout_width="48dp"
                                 android:layout_height="match_parent"
                                 android:layout_alignParentEnd="true"
-                                android:contentDescription="Mostrar ou ocultar confirmação de senha"
+                                android:contentDescription="@string/cd_toggle_confirmar_senha"
                                 android:padding="12dp"
                                 android:src="@drawable/eye" />
                 </RelativeLayout>
@@ -138,7 +138,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="28dp"
                         android:background="@drawable/button_corner_purple"
-                        android:text="Alterar senha"
+                        android:text="@string/alterar_senha"
                         android:textColor="#FFFFFF" />
 
         </LinearLayout>

@@ -23,7 +23,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:gravity="center"
-                android:text="Detalhes da música"
+                android:text="@string/detalhes_da_musica"
                 android:textColor="#38B6FF"
                 android:textSize="28sp"
                 android:textStyle="bold" />
@@ -50,7 +50,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Nome da música"
+                android:text="@string/nome_da_musica"
                 android:textSize="18sp" />
 
         <EditText
@@ -59,7 +59,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Nome da música"
+                android:hint="@string/nome_da_musica"
                 android:inputType="textCapSentences"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -69,7 +69,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Cantor"
+                android:text="@string/cantor"
                 android:textSize="18sp" />
 
         <EditText
@@ -78,7 +78,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Cantor ou banda"
+                android:hint="@string/hint_cantor_banda"
                 android:inputType="textPersonName|textCapWords"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -88,7 +88,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Link do YouTube"
+                android:text="@string/link_do_youtube"
                 android:textSize="18sp" />
 
         <EditText
@@ -97,7 +97,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Cole o link do YouTube aqui"
+                android:hint="@string/hint_link_youtube"
                 android:inputType="textUri"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -107,7 +107,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Lembranças"
+                android:text="@string/lembrancas"
                 android:textSize="18sp" />
 
         <EditText
@@ -117,7 +117,7 @@
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
                 android:gravity="start|top"
-                android:hint="Histórias, momentos ou pessoas ligadas a essa música"
+                android:hint="@string/hint_lembrancas_musica"
                 android:inputType="textMultiLine|textCapSentences"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -130,7 +130,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:background="@drawable/button_corner_purple"
-                android:text="Abrir no YouTube"
+                android:text="@string/abrir_no_youtube"
                 android:textColor="#FFFFFF"
                 android:visibility="gone" />
 
@@ -141,7 +141,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:background="@drawable/button_corner_purple"
-                android:text="Cadastrar"
+                android:text="@string/cadastrar"
                 android:textColor="#FFFFFF"
                 android:visibility="gone" />
 
@@ -160,7 +160,7 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_purple"
-                    android:text="Editar"
+                    android:text="@string/editar"
                     android:textColor="#FFFFFF" />
 
             <Button
@@ -170,7 +170,7 @@
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_red"
-                    android:text="Excluir"
+                    android:text="@string/excluir"
                     android:textColor="#FFFFFF" />
         </LinearLayout>
 
@@ -190,7 +190,7 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_purple"
-                    android:text="Salvar"
+                    android:text="@string/salvar"
                     android:textColor="#FFFFFF" />
 
             <Button
@@ -200,7 +200,7 @@
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_red"
-                    android:text="Cancelar"
+                    android:text="@string/cancelar"
                     android:textColor="#FFFFFF" />
         </LinearLayout>
 

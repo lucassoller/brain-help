@@ -22,7 +22,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
                 android:gravity="center"
-                android:text="Meu Perfil"
+                android:text="@string/meu_perfil"
                 android:textColor="#38B6FF"
                 android:textSize="30sp"
                 android:textStyle="bold" />
@@ -42,7 +42,7 @@
                 android:layout_marginTop="6dp"
                 android:layout_marginBottom="10dp"
                 android:gravity="center"
-                android:text="Toque na imagem para alterar a foto"
+                android:text="@string/dica_alterar_foto_imagem"
                 android:textColor="#333333"
                 android:textSize="13sp"
                 android:visibility="gone" />
@@ -52,7 +52,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Nome"
+                android:text="@string/nome"
                 android:textSize="18sp" />
 
         <EditText
@@ -61,7 +61,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Nome"
+                android:hint="@string/nome"
                 android:inputType="textPersonName|textCapWords"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -72,7 +72,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Sobrenome"
+                android:text="@string/sobrenome"
                 android:textSize="18sp" />
 
         <EditText
@@ -81,7 +81,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Sobrenome"
+                android:hint="@string/sobrenome"
                 android:inputType="textPersonName|textCapWords"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -92,7 +92,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Email"
+                android:text="@string/email"
                 android:textSize="18sp" />
 
         <EditText
@@ -101,7 +101,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Email"
+                android:hint="@string/email"
                 android:inputType="textEmailAddress"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -112,7 +112,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Data de nascimento"
+                android:text="@string/data_nascimento"
                 android:textSize="18sp" />
 
         <EditText
@@ -121,7 +121,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="dd/MM/aaaa"
+                android:hint="@string/formato_data_dd_mm_aaaa"
                 android:inputType="number"
                 android:maxLength="10"
                 android:padding="12dp"
@@ -133,7 +133,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Telefone"
+                android:text="@string/telefone"
                 android:textSize="18sp" />
 
         <EditText
@@ -142,7 +142,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="(xx) xxxxx-xxxx"
+                android:hint="@string/formato_telefone"
                 android:inputType="phone"
                 android:maxLength="15"
                 android:padding="12dp"
@@ -154,7 +154,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Data do diagnóstico"
+                android:text="@string/data_diagnostico"
                 android:textSize="18sp" />
 
         <EditText
@@ -163,7 +163,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="dd/MM/aaaa"
+                android:hint="@string/formato_data_dd_mm_aaaa"
                 android:inputType="number"
                 android:maxLength="10"
                 android:padding="12dp"
@@ -175,7 +175,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Chave de segurança"
+                android:text="@string/chave_seguranca"
                 android:textSize="18sp" />
 
         <EditText
@@ -184,7 +184,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Chave de segurança"
+                android:hint="@string/chave_seguranca"
                 android:inputType="text"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -208,7 +208,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="4dp"
-                        android:text="Estágio Alzheimer"
+                        android:text="@string/estagio_alzheimer"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -221,19 +221,19 @@
                             android:id="@+id/rb_inicial"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Inicial" />
+                            android:text="@string/estagio_inicial" />
 
                     <RadioButton
                             android:id="@+id/rb_intermediario"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Intermediário" />
+                            android:text="@string/estagio_intermediario" />
 
                     <RadioButton
                             android:id="@+id/rb_avancado"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Avançado" />
+                            android:text="@string/estagio_avancado" />
                 </RadioGroup>
             </LinearLayout>
 
@@ -248,7 +248,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="4dp"
-                        android:text="Sexo"
+                        android:text="@string/sexo"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -261,25 +261,25 @@
                             android:id="@+id/rb_masculino"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Masculino" />
+                            android:text="@string/sexo_masculino" />
 
                     <RadioButton
                             android:id="@+id/rb_feminino"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Feminino" />
+                            android:text="@string/sexo_feminino" />
 
                     <RadioButton
                             android:id="@+id/rb_outro"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Outro" />
+                            android:text="@string/sexo_outro" />
 
                     <RadioButton
                             android:id="@+id/rb_nao_informar"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Não informar" />
+                            android:text="@string/sexo_nao_informar" />
                 </RadioGroup>
             </LinearLayout>
         </LinearLayout>
@@ -289,7 +289,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="Logradouro"
+                android:text="@string/logradouro"
                 android:textSize="18sp" />
 
         <EditText
@@ -298,7 +298,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Logradouro"
+                android:hint="@string/logradouro"
                 android:inputType="textPostalAddress|textCapWords"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -309,7 +309,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Número"
+                android:text="@string/numero"
                 android:textSize="18sp" />
 
         <EditText
@@ -318,7 +318,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Número"
+                android:hint="@string/numero"
                 android:inputType="number"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -329,7 +329,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Complemento"
+                android:text="@string/complemento"
                 android:textSize="18sp" />
 
         <EditText
@@ -338,7 +338,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Complemento"
+                android:hint="@string/complemento"
                 android:inputType="textCapSentences"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -349,7 +349,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Estado"
+                android:text="@string/estado"
                 android:textSize="18sp" />
 
         <Spinner
@@ -366,7 +366,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Cidade"
+                android:text="@string/cidade"
                 android:textSize="18sp" />
 
         <EditText
@@ -375,7 +375,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Cidade"
+                android:hint="@string/cidade"
                 android:inputType="textCapWords"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -386,7 +386,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Bairro"
+                android:text="@string/bairro"
                 android:textSize="18sp" />
 
         <EditText
@@ -395,7 +395,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Bairro"
+                android:hint="@string/bairro"
                 android:inputType="textCapWords"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -406,7 +406,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="CEP"
+                android:text="@string/cep"
                 android:textSize="18sp" />
 
         <EditText
@@ -415,14 +415,13 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="CEP xxxxx-xxx"
+                android:hint="@string/formato_cep"
                 android:inputType="number"
                 android:maxLength="9"
                 android:padding="12dp"
                 android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
-        <!-- Botões no modo Visualização -->
         <LinearLayout
                 android:id="@+id/ll_acoes_visualizacao"
                 android:layout_width="match_parent"
@@ -437,7 +436,7 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_purple"
-                    android:text="Editar"
+                    android:text="@string/editar"
                     android:textColor="#FFFFFF" />
 
             <Button
@@ -447,11 +446,10 @@
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_red"
-                    android:text="Excluir"
+                    android:text="@string/excluir"
                     android:textColor="#FFFFFF" />
         </LinearLayout>
 
-        <!-- Botões no modo Edição -->
         <LinearLayout
                 android:id="@+id/ll_acoes_edicao"
                 android:layout_width="match_parent"
@@ -467,7 +465,7 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_purple"
-                    android:text="Salvar"
+                    android:text="@string/salvar"
                     android:textColor="#FFFFFF" />
 
             <Button
@@ -477,7 +475,7 @@
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_red"
-                    android:text="Cancelar"
+                    android:text="@string/cancelar"
                     android:textColor="#FFFFFF" />
         </LinearLayout>
 

@@ -17,7 +17,7 @@
             android:layout_gravity="center"
             android:layout_marginBottom="50dp"
             android:adjustViewBounds="true"
-            android:contentDescription="Logo Brain Help"
+            android:contentDescription="@string/cd_logo_brain_help"
             android:maxHeight="360dp"
             android:scaleType="fitCenter"
             android:src="@drawable/logotipo" />
@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:background="@drawable/button_corner"
-            android:text="Login"
+            android:text="@string/login"
             android:textColor="#FFFFFF"
             android:textSize="18sp" />
 
@@ -39,7 +39,7 @@
             android:layout_gravity="center"
             android:layout_marginTop="16dp"
             android:background="@drawable/button_corner"
-            android:text="Cadastrar"
+            android:text="@string/cadastrar"
             android:textColor="#FFFFFF"
             android:textSize="18sp" />
 

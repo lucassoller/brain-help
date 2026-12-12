@@ -19,7 +19,7 @@
                 android:id="@+id/tv_titulo_emergencia"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Emergência"
+                android:text="@string/emergencia"
                 android:textAlignment="center"
                 android:textColor="#38B6FF"
                 android:textSize="32sp"
@@ -48,7 +48,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
                     android:lineSpacingExtra="2dp"
-                    android:text="Acione o alerta de emergência ou ligue diretamente para o suporte."
+                    android:text="@string/subtitulo_emergencia"
                     android:textAlignment="center"
                     android:textColor="#000000"
                     android:textSize="17sp" />
@@ -64,7 +64,7 @@
                 <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Descrição ou observação (opcional)"
+                        android:text="@string/descricao_observacao_opcional"
                         android:textColor="#38B6FF"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -76,11 +76,11 @@
                         android:layout_marginTop="10dp"
                         android:background="@android:drawable/edit_text"
                         android:gravity="top|start"
-                        android:hint="Ex.: Desorientação, mal-estar, queda..."
+                        android:hint="@string/hint_descricao_emergencia"
                         android:inputType="textCapSentences|textMultiLine"
                         android:lineSpacingExtra="2dp"
-                        android:maxLines="6"
                         android:maxLength="500"
+                        android:maxLines="6"
                         android:minHeight="130dp"
                         android:minLines="5"
                         android:padding="12dp"
@@ -115,7 +115,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
                 android:background="@drawable/button_corner_purple"
-                android:text="Acionar emergência"
+                android:text="@string/acionar_emergencia"
                 android:textColor="#FFFFFF"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -126,7 +126,7 @@
                 android:layout_height="50dp"
                 android:layout_marginTop="10dp"
                 android:background="@drawable/button_corner_white"
-                android:text="Ligar para emergência (192)"
+                android:text="@string/ligar_emergencia_192"
                 android:textColor="#38B6FF"
                 android:textSize="15sp"
                 android:textStyle="bold" />

@@ -22,7 +22,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:gravity="center"
-                android:text="Detalhes do contato"
+                android:text="@string/detalhes_do_contato"
                 android:textColor="#38B6FF"
                 android:textSize="28sp"
                 android:textStyle="bold" />
@@ -42,7 +42,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:gravity="center"
-                android:text="Toque na foto para alterar"
+                android:text="@string/dica_alterar_foto"
                 android:textColor="#333333"
                 android:textSize="13sp"
                 android:visibility="gone" />
@@ -54,7 +54,7 @@
                 android:layout_marginTop="18dp"
                 android:background="#FFFFFF"
                 android:padding="12dp"
-                android:text="Contato de emergência"
+                android:text="@string/contato_de_emergencia"
                 android:textColor="#000000"
                 android:textSize="17sp"
                 android:textStyle="bold" />
@@ -63,7 +63,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Nome"
+                android:text="@string/nome"
                 android:textSize="18sp" />
 
         <EditText
@@ -72,7 +72,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Nome"
+                android:hint="@string/nome"
                 android:inputType="textPersonName|textCapWords"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -82,7 +82,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Sobrenome"
+                android:text="@string/sobrenome"
                 android:textSize="18sp" />
 
         <EditText
@@ -91,7 +91,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Sobrenome"
+                android:hint="@string/sobrenome"
                 android:inputType="textPersonName|textCapWords"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -101,7 +101,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Vínculo"
+                android:text="@string/vinculo"
                 android:textSize="18sp" />
 
         <EditText
@@ -110,7 +110,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="Ex: Filha, Esposo, Amigo"
+                android:hint="@string/hint_vinculo"
                 android:inputType="textCapSentences"
                 android:padding="12dp"
                 android:textColor="#000000"
@@ -120,7 +120,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Telefone"
+                android:text="@string/telefone"
                 android:textSize="18sp" />
 
         <EditText
@@ -129,7 +129,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="(xx) xxxxx-xxxx"
+                android:hint="@string/formato_telefone"
                 android:inputType="phone"
                 android:maxLength="15"
                 android:padding="12dp"
@@ -140,7 +140,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Data de nascimento"
+                android:text="@string/data_nascimento"
                 android:textSize="18sp" />
 
         <EditText
@@ -149,7 +149,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
-                android:hint="dd/MM/yyyy"
+                android:hint="@string/formato_data_dd_mm_yyyy"
                 android:inputType="number"
                 android:maxLength="10"
                 android:padding="12dp"
@@ -160,7 +160,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Sexo"
+                android:text="@string/sexo"
                 android:textSize="18sp" />
 
         <RadioGroup
@@ -173,32 +173,32 @@
                     android:id="@+id/rb_masculino"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Masculino" />
+                    android:text="@string/sexo_masculino" />
 
             <RadioButton
                     android:id="@+id/rb_feminino"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Feminino" />
+                    android:text="@string/sexo_feminino" />
 
             <RadioButton
                     android:id="@+id/rb_outro"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Outro" />
+                    android:text="@string/sexo_outro" />
 
             <RadioButton
                     android:id="@+id/rb_nao_informar"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Prefiro não informar" />
+                    android:text="@string/sexo_prefiro_nao_informar" />
         </RadioGroup>
 
         <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Lembranças"
+                android:text="@string/lembrancas"
                 android:textSize="18sp" />
 
         <EditText
@@ -208,35 +208,32 @@
                 android:layout_marginTop="5dp"
                 android:background="#FFFFFF"
                 android:gravity="start|top"
-                android:hint="Histórias, detalhes importantes ou memórias"
+                android:hint="@string/hint_lembrancas"
                 android:inputType="textMultiLine|textCapSentences"
                 android:padding="12dp"
                 android:textColor="#000000"
                 android:textColorHint="#38B6FF" />
 
-        <!-- Botão Ligar (somente visualização quando houver telefone) -->
         <Button
                 android:id="@+id/bt_ligar_contato"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:background="@drawable/button_corner_purple"
-                android:text="Ligar para o contato"
+                android:text="@string/ligar_para_o_contato"
                 android:textColor="#FFFFFF"
                 android:visibility="gone" />
 
-        <!-- Botão Cadastro -->
         <Button
                 android:id="@+id/bt_cadastrar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:background="@drawable/button_corner_purple"
-                android:text="Cadastrar"
+                android:text="@string/cadastrar"
                 android:textColor="#FFFFFF"
                 android:visibility="gone" />
 
-        <!-- Botões Visualização -->
         <LinearLayout
                 android:id="@+id/ll_acoes_visualizacao"
                 android:layout_width="match_parent"
@@ -251,7 +248,7 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_purple"
-                    android:text="Editar"
+                    android:text="@string/editar"
                     android:textColor="#FFFFFF" />
 
             <Button
@@ -261,11 +258,10 @@
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_red"
-                    android:text="Excluir"
+                    android:text="@string/excluir"
                     android:textColor="#FFFFFF" />
         </LinearLayout>
 
-        <!-- Botões Edição -->
         <LinearLayout
                 android:id="@+id/ll_acoes_edicao"
                 android:layout_width="match_parent"
@@ -281,7 +277,7 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_purple"
-                    android:text="Salvar"
+                    android:text="@string/salvar"
                     android:textColor="#FFFFFF" />
 
             <Button
@@ -291,7 +287,7 @@
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/button_corner_red"
-                    android:text="Cancelar"
+                    android:text="@string/cancelar"
                     android:textColor="#FFFFFF" />
         </LinearLayout>
 
