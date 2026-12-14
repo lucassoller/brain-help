@@ -25,7 +25,7 @@ public class TelaInicialActivity extends AppCompatActivity {
 
         setTheme(R.style.AppTheme);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_tela_inicial);
 
         Button btLogin = findViewById(R.id.bt_entrar);
         Button btCadastrar = findViewById(R.id.bt_cadastrar);

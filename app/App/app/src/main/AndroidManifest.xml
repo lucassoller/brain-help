@@ -32,7 +32,7 @@
 
         <activity android:name=".activity.TelaDesempenhosActivity" />
         <activity android:name=".activity.TelaAlterarSenhaActivity" />
-        <activity android:name=".activity.JogoDaMemoriaActivity" />
+        <activity android:name=".activity.TelaJogoDaMemoriaActivity" />
         <activity android:name=".activity.TelaEnderecoCardActivity" />
         <activity android:name=".activity.TelaEnderecosActivity" />
         <activity android:name=".activity.TelaMedicamentoCardActivity" />
@@ -54,6 +54,7 @@
         <activity android:name=".activity.TelaMedicoActivity" />
         <activity android:name=".activity.TelaLoginActivity" />
         <activity android:name=".activity.TelaRecuperarSenhaActivity" />
+        <activity android:name=".activity.TelaGeniusActivity" />
 
         <activity
                 android:name=".activity.TelaInicialActivity"

@@ -7,7 +7,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.Chronometer;
 import android.widget.ImageView;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import com.brain.help.R;
@@ -26,10 +25,8 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class JogoDaMemoriaActivity extends BaseActivity {
-
+public class TelaJogoDaMemoriaActivity extends BaseActivity {
     private Chronometer cronometro;
-    private TextView tvNomeJogo;
     private Button btIniciar;
     private Button btParar;
     private Atividade atividade;
@@ -50,13 +47,9 @@ public class JogoDaMemoriaActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_jogo_da_memoria);
+        setContentView(R.layout.activity_tela_jogo_da_memoria);
         RetrofitUtils.init(this);
         this.inicializaComponentes();
-
-        if (atividade != null) {
-            this.tvNomeJogo.setText(atividade.getNome());
-        }
 
         this.btParar.setClickable(false);
         this.btParar.setVisibility(View.INVISIBLE);
@@ -102,6 +95,7 @@ public class JogoDaMemoriaActivity extends BaseActivity {
 
                     if (totalCartasViradas == 12) {
                         Toast.makeText(getApplicationContext(), "Parabéns, você ganhou!", Toast.LENGTH_LONG).show();
+                        calcularDesempenho();
                         reiniciar();
                         showDialog();
                     } else {
@@ -114,7 +108,6 @@ public class JogoDaMemoriaActivity extends BaseActivity {
 
     private void inicializaComponentes() {
         this.idJogoMemoria = R.drawable.memory_card;
-        this.tvNomeJogo = findViewById(R.id.tv_nome_jogo);
         this.btIniciar = findViewById(R.id.bt_iniciar);
         this.btParar = findViewById(R.id.bt_parar);
         this.atividade = (Atividade) getIntent().getSerializableExtra("atividade");
@@ -190,8 +183,8 @@ public class JogoDaMemoriaActivity extends BaseActivity {
         desempenhoDTO = new DesempenhoDTO();
         desempenhoDTO.setAtividade(atividade.getNome());
 
-        long segundos = (SystemClock.elapsedRealtime() - cronometro.getBase()) / 1000;
-        desempenhoDTO.setTempoSegundos((int) segundos);
+        long segundos = Math.max(1L, (SystemClock.elapsedRealtime() - cronometro.getBase()) / 1000L);
+        desempenhoDTO.setTempoSegundos((int) Math.min(Integer.MAX_VALUE, segundos));
 
         int pontuacaoMaxima = atividade.getPontuacaoTotal();
         pontuacao = (int) (pontuacaoMaxima - (segundos - 15));
@@ -218,14 +211,14 @@ public class JogoDaMemoriaActivity extends BaseActivity {
     }
 
     private void showDialog() {
-        calcularDesempenho();
-        new AlertDialog.Builder(JogoDaMemoriaActivity.this)
+        new AlertDialog.Builder(TelaJogoDaMemoriaActivity.this)
                 .setTitle("Desempenho")
                 .setMessage("Você obteve " + pontuacao + " pontos em "
                         + AppUtils.formatarTempoExtenso(desempenhoDTO.getTempoSegundos())
                         + " e uma avaliação " + desempenhoDTO.getAvaliacaoDesempenho().toString()
                         + " na atividade " + atividade.getNome())
-                .setPositiveButton("Fechar", null)
+                .setPositiveButton("Jogar novamente", (dialog, which) -> iniciar())
+                .setNegativeButton("Fechar", (dialog, which) -> finish())
                 .show();
     }
 
@@ -235,7 +228,7 @@ public class JogoDaMemoriaActivity extends BaseActivity {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if (!response.isSuccessful()) {
-                    AppUtils.exibirErroApi(JogoDaMemoriaActivity.this, response, "Erro ao salvar desempenho");
+                    AppUtils.exibirErroApi(TelaJogoDaMemoriaActivity.this, response, "Erro ao salvar desempenho");
                 }
             }
 

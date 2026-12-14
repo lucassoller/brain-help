@@ -15,7 +15,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.brain.help.R;
-import com.brain.help.activity.JogoDaMemoriaActivity;
+import com.brain.help.activity.TelaJogoDaMemoriaActivity;
+import com.brain.help.activity.TelaGeniusActivity;
 import com.brain.help.model.dto.atividade.Atividade;
 
 import java.util.List;
@@ -56,14 +57,30 @@ public class JogosAdapter extends ArrayAdapter<Atividade> {
             holder.tvNome.setText(item.getNome());
             holder.btDescricao.setOnClickListener(view -> showDialog(item));
 
-            holder.ivFoto.setOnClickListener(view -> {
-                Intent itTelaJogo = new Intent(context, JogoDaMemoriaActivity.class);
-                itTelaJogo.putExtra("atividade", item);
-                context.startActivity(itTelaJogo);
-            });
+            // Se quiser ícones distintos por jogo, pode ajustar aqui (ex.: R.drawable.puzzle para Genius)
+            if ("Genius".equalsIgnoreCase(item.getNome())) {
+                holder.ivFoto.setImageResource(R.drawable.puzzle);
+            } else {
+                holder.ivFoto.setImageResource(R.drawable.memory_card);
+            }
+
+            holder.ivFoto.setOnClickListener(view -> abrirJogo(item));
         }
 
         return convertView;
+    }
+
+    private void abrirJogo(Atividade atividade) {
+        Class<?> destino;
+        if ("Genius".equalsIgnoreCase(atividade.getNome())) {
+            destino = TelaGeniusActivity.class;
+        } else {
+            destino = TelaJogoDaMemoriaActivity.class;
+        }
+
+        Intent intent = new Intent(context, destino);
+        intent.putExtra("atividade", atividade);
+        context.startActivity(intent);
     }
 
     private void showDialog(Atividade atividade) {

@@ -48,7 +48,7 @@ public class TelaAlterarSenhaActivity extends BaseActivity implements Validator.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_alterar_senha);
+        setContentView(R.layout.activity_tela_alterar_senha);
         RetrofitUtils.init(this);
         this.inicializaComponentes();
 
