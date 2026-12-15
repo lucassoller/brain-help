@@ -247,7 +247,29 @@
 
 .dep-info-subcard-actions {
     display: flex;
-    justify-content: flex-end;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-dep-secundario {
+    width: 100%;
+    height: 44px;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-dep-secundario:hover {
+    background-color: #e2e8f0;
+}
+
+.btn-dep-secundario:active {
+    transform: scale(0.98);
 }
 
 .btn-dep-primario {

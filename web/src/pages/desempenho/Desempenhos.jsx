@@ -1,9 +1,10 @@
 import { useState } from "react";
 import api from "../../api/api.js";
+import { baixarRelatorioAtividadesCsv } from "../../utils/relatorioAtividades.js";
 import DesempenhoCard from "./DesempenhoCard.jsx";
 import "./DesempenhoCard.css";
 
-function Desempenhos({ dependenteId, onErro }) {
+function Desempenhos({ dependenteId, dependente, onErro }) {
     const [dataInicio, setDataInicio] = useState("");
     const [dataFim, setDataFim] = useState("");
     const [gerando, setGerando] = useState(false);
@@ -39,6 +40,19 @@ function Desempenhos({ dependenteId, onErro }) {
         } finally {
             setGerando(false);
         }
+    }
+
+    function handleBaixar() {
+        if (desempenhos === null) {
+            return;
+        }
+
+        baixarRelatorioAtividadesCsv({
+            dependente,
+            desempenhos,
+            dataInicio,
+            dataFim,
+        });
     }
 
     return (
@@ -81,6 +95,16 @@ function Desempenhos({ dependenteId, onErro }) {
                     >
                         {gerando ? "Gerando..." : "Gerar relatório"}
                     </button>
+
+                    {desempenhos !== null && (
+                        <button
+                            type="button"
+                            className="btn-dep-secundario"
+                            onClick={handleBaixar}
+                        >
+                            Baixar relatório
+                        </button>
+                    )}
                 </div>
             </form>
 

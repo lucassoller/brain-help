@@ -11,7 +11,6 @@ import {
 } from "../../utils/mascaras.js";
 import { ESTAGIO_LABEL, SEXO_LABEL } from "../../utils/utils.js";
 import Desempenhos from "../desempenho/Desempenhos.jsx";
-
 function InformacoesDependente() {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -83,7 +82,6 @@ function InformacoesDependente() {
             setGerandoChat(false);
         }
     }
-
     if (carregando) {
         return (
             <div className="dep-info-container">
@@ -273,7 +271,7 @@ function InformacoesDependente() {
                 </div>
 
                 <div className="dep-info-grid">
-                    <Desempenhos dependenteId={id} onErro={exibirErro} />
+                    <Desempenhos dependenteId={id} onErro={exibirErro} dependente={dependente}/>
 
                     <div className="dep-info-subcard">
                         <h3 className="dep-info-subcard-title">
