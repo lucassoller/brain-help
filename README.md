@@ -112,8 +112,18 @@ docker compose up --build
 
 Atenção: em produção, ajustar a URL da API no frontend através da variável `VITE_API_URL` e configurar as variáveis de ambiente no Railway para o backend.
 
+## Telas do aplicativo
+
+<img width="368" height="653" alt="image" src="https://github.com/user-attachments/assets/9e88b35c-b436-4dfd-95a7-2d7e2fb8342b" />
+<img width="366" height="656" alt="image" src="https://github.com/user-attachments/assets/0344f61e-76a5-4a9f-91ec-4ee51ead868e" />
+<img width="366" height="654" alt="image" src="https://github.com/user-attachments/assets/ff323081-ef30-4b6f-9708-2a8174a82a56" />
+<img width="368" height="656" alt="image" src="https://github.com/user-attachments/assets/6e0636f7-084e-4a4f-8835-15cc8f74a441" />
+
 ## Autor
 
 **Lucas Soller**
 
 Projeto originalmente idealizado e premiado durante o Curso Técnico em Informática no IFSul (Câmpus Sapucaia do Sul) e posteriormente modernizado e reestruturado com arquitetura full-stack em Java 17, Spring Boot e React.
+
+
+
