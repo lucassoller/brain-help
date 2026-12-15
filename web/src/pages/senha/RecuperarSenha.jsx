@@ -73,7 +73,7 @@ function RecuperarSenha() {
                 <div className="esquecer-card">
                     <div className="esquecer-header">
                         <img
-                            src="/logo.png"
+                            src="/logotipo.png"
                             alt="Logo Brain Help"
                             className="esquecer-logo"
                             onError={(e) => {

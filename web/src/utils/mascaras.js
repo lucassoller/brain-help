@@ -1,5 +1,3 @@
-
-
 export function formatarTelefone(telefone) {
     if (!telefone) return "-";
     const nums = telefone.replace(/\D/g, "");

@@ -1,4 +1,3 @@
-
 export const ESTAGIO_LABEL = {
     INICIAL: "Inicial",
     INTERMEDIARIO: "Intermediário",

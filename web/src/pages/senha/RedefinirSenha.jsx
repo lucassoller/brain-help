@@ -112,7 +112,7 @@ function RedefinirSenha() {
                 <div className="redefinir-card">
                     <div className="redefinir-header">
                         <img
-                            src="/logo.png"
+                            src="/logotipo.png"
                             alt="Logo Brain Help"
                             className="redefinir-logo"
                             onError={(e) => {
