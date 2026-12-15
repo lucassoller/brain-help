@@ -3,7 +3,6 @@ package com.brain.help.activity;
 import android.app.AlertDialog;
 import android.os.Bundle;
 import android.os.SystemClock;
-import android.view.View;
 import android.widget.Button;
 import android.widget.Chronometer;
 import android.widget.ImageView;
@@ -27,8 +26,7 @@ import retrofit2.Response;
 
 public class TelaJogoDaMemoriaActivity extends BaseActivity {
     private Chronometer cronometro;
-    private Button btIniciar;
-    private Button btParar;
+    private Button btIniciarReiniciar;
     private Atividade atividade;
 
     private final ArrayList<ImageView> ivCards = new ArrayList<>();
@@ -51,11 +49,8 @@ public class TelaJogoDaMemoriaActivity extends BaseActivity {
         RetrofitUtils.init(this);
         this.inicializaComponentes();
 
-        this.btParar.setClickable(false);
-        this.btParar.setVisibility(View.INVISIBLE);
-
-        this.btIniciar.setOnClickListener(view -> iniciar());
-        this.btParar.setOnClickListener(view -> reiniciar());
+        this.btIniciarReiniciar.setText(R.string.iniciar);
+        this.btIniciarReiniciar.setOnClickListener(view -> iniciar());
 
         for (int i = 0; i < 12; i++) {
             final int index = i;
@@ -108,8 +103,7 @@ public class TelaJogoDaMemoriaActivity extends BaseActivity {
 
     private void inicializaComponentes() {
         this.idJogoMemoria = R.drawable.memory_card;
-        this.btIniciar = findViewById(R.id.bt_iniciar);
-        this.btParar = findViewById(R.id.bt_parar);
+        this.btIniciarReiniciar = findViewById(R.id.bt_iniciar_reiniciar);
         this.atividade = (Atividade) getIntent().getSerializableExtra("atividade");
         this.cronometro = findViewById(R.id.chronometer);
 
@@ -149,11 +143,7 @@ public class TelaJogoDaMemoriaActivity extends BaseActivity {
 
         cronometro.stop();
         cronometro.setActivated(false);
-
-        btParar.setClickable(false);
-        btParar.setVisibility(View.INVISIBLE);
-        btIniciar.setClickable(true);
-        btIniciar.setVisibility(View.VISIBLE);
+        btIniciarReiniciar.setText(R.string.iniciar);
     }
 
     private void iniciar() {
@@ -172,11 +162,7 @@ public class TelaJogoDaMemoriaActivity extends BaseActivity {
         cronometro.setBase(SystemClock.elapsedRealtime());
         cronometro.start();
         cronometro.setActivated(true);
-
-        btParar.setClickable(true);
-        btParar.setVisibility(View.VISIBLE);
-        btIniciar.setClickable(false);
-        btIniciar.setVisibility(View.INVISIBLE);
+        btIniciarReiniciar.setText(R.string.reiniciar);
     }
 
     private void calcularDesempenho() {

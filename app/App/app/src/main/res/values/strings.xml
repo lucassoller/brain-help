@@ -22,6 +22,13 @@
     <string name="jogo_da_memoria">Jogo da Memória</string>
     <string name="iniciar">Iniciar</string>
     <string name="parar">Parar</string>
+    <string name="reiniciar">Reiniciar jogo</string>
+
+    <!-- Genius -->
+    <string name="fim_jogo">Fim de jogo!</string>
+    <string name="observe_seq">Observe a sequência…</string>
+    <string name="repita_seq">Sua vez! Repita a sequência.</string>
+    <string name="prox_rodada">Muito bem! Preparando próxima rodada…</string>
 
     <!-- Tela inicial -->
     <string name="cd_logo_brain_help">Logo Brain Help</string>
@@ -97,7 +104,7 @@
     <string name="emergencia">Emergência</string>
     <string name="subtitulo_emergencia">Acione o alerta de emergência ou ligue diretamente para o suporte.</string>
     <string name="descricao_observacao_opcional">Descrição ou observação (opcional)</string>
-    <string name="hint_descricao_emergencia">Ex.: Desorientação, mal-estar, queda...</string>
+    <string name="hint_descricao_emergencia">Ex.: Desorientação, mal-estar, queda…</string>
     <string name="acionar_emergencia">Acionar emergência</string>
     <string name="ligar_emergencia_192">Ligar para emergência (192)</string>
 
@@ -118,7 +125,7 @@
     <string name="cd_foto_lembranca">Foto da lembrança</string>
     <string name="lugar">Lugar</string>
     <string name="data">Data</string>
-    <string name="hint_lembrancas_escrever">Escreva suas lembranças...</string>
+    <string name="hint_lembrancas_escrever">Escreva suas lembranças…</string>
     <string name="meu_album">Meu álbum</string>
     <string name="pesquisar_por_lugar">Pesquisar por lugar</string>
     <string name="adicionar_nova_foto">Adicionar nova foto</string>
@@ -166,14 +173,14 @@
     <string name="nome_medico_exemplo">Dr. Carlos Andrade</string>
     <string name="especializacao_medico_exemplo">Neurologia</string>
     <string name="contato">Contato</string>
-    <string name="telefone_medico_exemplo">(51) 99999-9999</string>
+    <string name="telefone_medico_exemplo">(51) 99999–9999</string>
     <string name="rotulo_email">E-mail</string>
     <string name="email_medico_exemplo">carlos.neuro@clinica.com</string>
     <string name="ligar_para_o_medico">Ligar para o médico</string>
     <string name="consultorio">Consultório</string>
     <string name="endereco_linha1_exemplo">Av. Independência, 1200 - Sala 405</string>
     <string name="endereco_linha2_exemplo">Bairro Independência - Porto Alegre/RS</string>
-    <string name="endereco_cep_exemplo">CEP: 90035-072</string>
+    <string name="endereco_cep_exemplo">CEP: 90035–072</string>
 
     <!-- Músicas -->
     <string name="detalhes_da_musica">Detalhes da música</string>
@@ -217,7 +224,7 @@
     <!-- Itens / Cards de lista -->
     <string name="contato_nome_exemplo">Maria Silva</string>
     <string name="contato_vinculo_exemplo">Filha</string>
-    <string name="contato_telefone_exemplo">(51) 99999-9999</string>
+    <string name="contato_telefone_exemplo">(51) 99999–9999</string>
     <string name="badge_emergencia">Emergência</string>
     <string name="cd_ligar_para_o_contato">Ligar para o contato</string>
 

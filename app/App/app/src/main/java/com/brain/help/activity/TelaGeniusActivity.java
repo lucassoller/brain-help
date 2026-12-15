@@ -115,7 +115,7 @@ public class TelaGeniusActivity extends BaseActivity {
         jogoAtivo = true;
         tempoInicioMs = SystemClock.elapsedRealtime();
 
-        btIniciarReiniciar.setText("Reiniciar jogo");
+        btIniciarReiniciar.setText(R.string.reiniciar);
         atualizarPlacar();
         proximaRodada();
     }
@@ -131,7 +131,7 @@ public class TelaGeniusActivity extends BaseActivity {
     private void reproduzirSequencia() {
         reproduzindoSequencia = true;
         definirBotoesHabilitados(false);
-        tvInstrucao.setText("Observe a sequência...");
+        tvInstrucao.setText(R.string.observe_seq);
 
         long atrasoAcumulado = 300L;
 
@@ -148,7 +148,7 @@ public class TelaGeniusActivity extends BaseActivity {
                     reproduzindoSequencia = false;
                     if (jogoAtivo) {
                         definirBotoesHabilitados(true);
-                        tvInstrucao.setText("Sua vez! Repita a sequência.");
+                        tvInstrucao.setText(R.string.repita_seq);
                     }
                 }
             }, atrasoAcumulado);
@@ -177,7 +177,7 @@ public class TelaGeniusActivity extends BaseActivity {
             if (indiceRespostaUsuario == sequencia.size()) {
                 definirBotoesHabilitados(false);
                 adicionarPontos(BONUS_RODADA);
-                tvInstrucao.setText("Muito bem! Preparando próxima rodada...");
+                tvInstrucao.setText(R.string.prox_rodada);
                 handler.postDelayed(this::proximaRodada, 900L);
             }
         } else {
@@ -240,7 +240,7 @@ public class TelaGeniusActivity extends BaseActivity {
         jogoAtivo = false;
         reproduzindoSequencia = false;
         definirBotoesHabilitados(false);
-        tvInstrucao.setText("Fim de jogo!");
+        tvInstrucao.setText(R.string.fim_jogo);
 
         calcularDesempenho();
 
