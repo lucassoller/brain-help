@@ -2,7 +2,6 @@ package com.brain.help.service;
 
 import jakarta.mail.internet.MimeMessage;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.io.ClassPathResource;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
@@ -14,10 +13,9 @@ import java.nio.charset.StandardCharsets;
 public class EmailService {
 
     private static final String TEMPLATE_REDEFINIR_SENHA = "/templates/redefinir-senha.html";
-    private static final String LOGO_PATH = "imagens/logo.png";
-
     private final JavaMailSender mailSender;
     private final String remetente;
+    private final String templateHtml;
 
     public EmailService(
             JavaMailSender mailSender,
@@ -25,27 +23,21 @@ public class EmailService {
     ) {
         this.mailSender = mailSender;
         this.remetente = remetente;
+        this.templateHtml = carregarTexto(TEMPLATE_REDEFINIR_SENHA);
     }
 
     public void enviarEmail(String endereco, String link) {
         String linkNormalizado = normalizarUrl(link);
-        String html = carregarTexto(TEMPLATE_REDEFINIR_SENHA)
-                .replace("{{BH_LINK_REDEFINICAO}}", linkNormalizado);
+        String html = templateHtml.replace("{{BH_LINK_REDEFINICAO}}", linkNormalizado);
 
         try {
             MimeMessage message = mailSender.createMimeMessage();
-            MimeMessageHelper helper = new MimeMessageHelper(message, true, StandardCharsets.UTF_8.name());
+            MimeMessageHelper helper = new MimeMessageHelper(message, false, StandardCharsets.UTF_8.name());
 
             helper.setFrom(remetente, "Brain Help");
             helper.setTo(endereco);
             helper.setSubject("Redefinição de senha - Brain Help");
             helper.setText(html, true);
-
-            ClassPathResource logoResource = new ClassPathResource(LOGO_PATH);
-            if (!logoResource.exists()) {
-                throw new IllegalStateException("Imagem não encontrada: /" + LOGO_PATH);
-            }
-            helper.addInline("logo-brain-help", logoResource, "image/png");
 
             mailSender.send(message);
         } catch (Exception e) {
