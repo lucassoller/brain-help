@@ -6,8 +6,6 @@ import com.brain.help.model.enumerated.Sexo;
 import java.io.Serializable;
 
 public class DependenteDTO implements Serializable {
-
-    private Integer id;
     private String nome;
     private String sobrenome;
     private String email;
@@ -21,14 +19,6 @@ public class DependenteDTO implements Serializable {
     private String foto;
     private String chaveSeguranca;
     private EnderecoDTO enderecoDTO;
-
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
 
     public Sexo getSexo() {
         return sexo;

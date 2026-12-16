@@ -251,7 +251,6 @@ public class TelaPerfilActivity extends BaseActivity implements Validator.Valida
         this.dependenteResponseAtual = responseDto;
 
         dependenteDto = new DependenteDTO();
-        dependenteDto.setId(responseDto.getId());
         dependenteDto.setNome(responseDto.getNome());
         dependenteDto.setSobrenome(responseDto.getSobrenome());
         dependenteDto.setEmail(responseDto.getEmail());

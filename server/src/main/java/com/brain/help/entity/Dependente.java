@@ -55,10 +55,6 @@ public class Dependente implements UserDetails {
 	@Column(nullable = false, length = 30)
 	private EstagioAlzheimer estagioAlzheimer;
 
-	@Enumerated(EnumType.STRING)
-	@Column(length = 30)
-	private AvaliacaoDesempenho desempenhoAtual;
-
 	@Column(columnDefinition = "TEXT")
 	private String foto;
 

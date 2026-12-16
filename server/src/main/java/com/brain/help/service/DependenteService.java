@@ -337,7 +337,6 @@ public class DependenteService {
         dto.setDataDiagnostico(entity.getDataDiagnostico());
         dto.setSexo(entity.getSexo());
         dto.setEstagioAlzheimer(entity.getEstagioAlzheimer());
-        dto.setDesempenhoAtual(entity.getDesempenhoAtual());
         dto.setFoto(entity.getFoto());
 
         if (entity.getId() != null) {
@@ -359,7 +358,6 @@ public class DependenteService {
         dto.setDataNascimento(entity.getDataNascimento());
         dto.setSexo(entity.getSexo());
         dto.setEstagioAlzheimer(entity.getEstagioAlzheimer());
-        dto.setDesempenhoAtual(entity.getDesempenhoAtual());
         dto.setFoto(entity.getFoto());
 
         return dto;

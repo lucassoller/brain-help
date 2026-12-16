@@ -18,7 +18,6 @@ public class DependenteResponseDTO {
     private LocalDate dataNascimento;
     private Sexo sexo;
     private EstagioAlzheimer estagioAlzheimer;
-    private AvaliacaoDesempenho desempenhoAtual;
     private String foto;
     private LocalDate dataDiagnostico;
     private EnderecoResponseDTO endereco;
