@@ -31,17 +31,3 @@ function App() {
 }
 
 export default App;
-
-/*
-
-            <Route path="/email" element={<Email />} />
-            <Route path="/recuperarSenha/:url" element={<RecuperarSenha />} />
-            <Route path="/esquecer" element={<EsquecerSenha />} />
-            <Route path="/404" element={<NotFound />} />
-            <Route path="*" element={<Navigate to="/404" replace />} />
-
-            <Route path="/cadastro-inicial" element={<CadastroInicial />} />
-            <Route path="/homepage" element={<TelaInicial />} />
-
-
-*/

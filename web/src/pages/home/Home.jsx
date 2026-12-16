@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
-import Dependentes from "../dependente/Dependentes.jsx";
 
-import "./Home.css";
+import Dependentes from "../dependente/Dependentes.jsx";
 import MeuPerfil from "../meu-perfil/MeuPerfil.jsx";
 import AlterarSenha from "../alterar-senha/AlterarSenha.jsx";
 import InformacoesDependente from "../dependente/InformacoesDependente.jsx";
+
+import "./Home.css";
 
 function Home() {
     const navigate = useNavigate();
