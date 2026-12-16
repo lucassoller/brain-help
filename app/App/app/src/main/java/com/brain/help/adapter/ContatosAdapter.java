@@ -91,7 +91,7 @@ public class ContatosAdapter extends ArrayAdapter<VinculoResponseDTO> {
             }
 
             holder.tvBadgeEmergencia.setVisibility(vinculo.isContatoEmergencia() ? View.VISIBLE : View.INVISIBLE);
-            AppUtils.carregarImagemBase64(holder.ivFoto, vinculo.getFoto(), R.drawable.my_user);
+            AppUtils.carregarImagemBase64(holder.ivFoto, vinculo.getFoto(), R.drawable.user_blue);
         }
 
         return convertView;

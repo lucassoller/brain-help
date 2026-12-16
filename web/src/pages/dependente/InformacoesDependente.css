@@ -130,7 +130,7 @@
     background-image: url("/user-blue.png");
     background-repeat: no-repeat;
     background-position: center;
-    background-size: 75%;
+    background-size: 100%;
     overflow: hidden;
     display: flex;
     align-items: center;

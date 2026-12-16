@@ -250,7 +250,7 @@ public class TelaContatoCardActivity extends BaseActivity implements Validator.V
     }
 
     private void preencherCampos() {
-        AppUtils.carregarImagemBase64(ivFoto, vinculoResponse.getFoto(), R.drawable.my_user);
+        AppUtils.carregarImagemBase64(ivFoto, vinculoResponse.getFoto(), R.drawable.user_blue);
 
         this.swEmergencia.setChecked(vinculoResponse.isContatoEmergencia());
         this.etNome.setText(vinculoResponse.getNome());
