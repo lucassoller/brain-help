@@ -130,8 +130,8 @@ public class TelaJogoDaMemoriaActivity extends BaseActivity {
         this.cards.add(new Card("D", R.drawable.medicine));
         this.cards.add(new Card("E", R.drawable.puzzle));
         this.cards.add(new Card("E", R.drawable.puzzle));
-        this.cards.add(new Card("F", R.drawable.logo_brain));
-        this.cards.add(new Card("F", R.drawable.logo_brain));
+        this.cards.add(new Card("F", R.drawable.logo));
+        this.cards.add(new Card("F", R.drawable.logo));
     }
 
     private void reiniciar() {

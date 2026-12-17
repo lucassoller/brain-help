@@ -28,6 +28,7 @@ public class VinculoService {
 		Dependente dependenteLogado = usuarioLogadoService.getDependenteLogado();
 
 		validarLimiteContatoEmergencia(dependenteLogado.getId(), dto.isContatoEmergencia(), false);
+		validarContatoEmergencia(dto);
 
 		Vinculo entity = toEntity(dto, dependenteLogado);
 		Vinculo salvo = vinculoRepository.save(entity);
@@ -70,6 +71,7 @@ public class VinculoService {
 		Vinculo entity = buscarVinculoDoDependente(id, dependenteId);
 
 		validarLimiteContatoEmergencia(dependenteId, dto.isContatoEmergencia(), entity.isContatoEmergencia());
+		validarContatoEmergencia(dto);
 
 		preencherDadosBasicos(entity, dto);
 
@@ -88,6 +90,12 @@ public class VinculoService {
 		if (novoStatus && !statusAtual
 				&& vinculoRepository.countByDependenteIdAndContatoEmergenciaTrue(dependenteId) >= LIMITE_CONTATOS_EMERGENCIA) {
 			throw new BusinessException("Você pode ter no máximo " + LIMITE_CONTATOS_EMERGENCIA + " contatos de emergência");
+		}
+	}
+
+	private void validarContatoEmergencia(VinculoDTO dto) {
+		if (dto.isContatoEmergencia() && dto.getTelefone() == null){
+			throw new BusinessException("Apenas vinculos com telefone cadastrado podem ser contatos de emergência");
 		}
 	}
 

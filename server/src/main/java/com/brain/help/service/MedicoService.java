@@ -46,29 +46,8 @@ public class MedicoService {
 	}
 
 	@Transactional(readOnly = true)
-	public List<MedicoResponseDTO> buscarTodos() {
-		return medicoRepository.findAll()
-				.stream()
-				.map(this::toDTO)
-				.toList();
-	}
-
-	@Transactional(readOnly = true)
 	public MedicoResponseDTO buscarPerfilLogado() {
 		Medico entity = usuarioLogadoService.getMedicoLogado();
-		return toDTO(entity);
-	}
-
-	@Transactional(readOnly = true)
-	public MedicoResponseDTO buscarPorId(Long id) {
-		Medico entity = buscarMedicoPorId(id);
-		return toDTO(entity);
-	}
-
-	@Transactional(readOnly = true)
-	public MedicoResponseDTO buscarPorEmail(String email) {
-		Medico entity = medicoRepository.findByEmail(email)
-				.orElseThrow(() -> new NotFoundException("Médico não encontrado com o e-mail: " + email));
 		return toDTO(entity);
 	}
 
@@ -76,15 +55,6 @@ public class MedicoService {
 	public MedicoResponseDTO atualizarPerfilLogado(MedicoEdicaoDTO dto) {
 		Medico entity = usuarioLogadoService.getMedicoLogado();
 		return executarAtualizacao(entity, dto);
-	}
-
-	@Transactional
-	public MedicoResponseDTO atualizar(Long id, MedicoEdicaoDTO dto) {
-		Medico medicoLogado = usuarioLogadoService.getMedicoLogado();
-		if (!Objects.equals(medicoLogado.getId(), id)) {
-			throw new BusinessException("Você não tem permissão para alterar o perfil de outro médico");
-		}
-		return executarAtualizacao(medicoLogado, dto);
 	}
 
 	@Transactional
@@ -161,11 +131,6 @@ public class MedicoService {
 		if (medicoRepository.existsByEmail(email) || dependenteRepository.existsByEmail(email)) {
 			throw new ConflictException("Email já cadastrado");
 		}
-	}
-
-	private Medico buscarMedicoPorId(Long id) {
-		return medicoRepository.findById(id)
-				.orElseThrow(() -> new NotFoundException("Médico não encontrado"));
 	}
 
 	private Medico toEntity(MedicoDTO dto) {

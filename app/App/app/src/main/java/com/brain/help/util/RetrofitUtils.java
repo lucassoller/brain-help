@@ -172,7 +172,8 @@ public class RetrofitUtils {
     public static Retrofit retrofit = new Retrofit.Builder()
             .baseUrl("http://10.0.2.2:8080/") // Emulador Android -> localhost do PC
             .baseUrl("https://brain-help-production.up.railway.app/") // Produção (Railway)
-            .baseUrl("http://192.168.1.9:8080/")
+            .baseUrl("http://192.168.1.5:8080/")
+
             .client(client)
             .addConverterFactory(GsonConverterFactory.create(
                     new GsonBuilder().setDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS").create()))

@@ -43,7 +43,7 @@ public class EnderecoService {
 	}
 
 	@Transactional(readOnly = true)
-	public EnderecoResponseDTO buscarDoLogodaPorId(Long id) {
+	public EnderecoResponseDTO buscarDoLogadoPorId(Long id) {
 		Long dependenteId = usuarioLogadoService.getDependenteIdLogado();
 		return enderecoMapper.toDTO(buscarEnderecoDoDependente(id, dependenteId));
 	}

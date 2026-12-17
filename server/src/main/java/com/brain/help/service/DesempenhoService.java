@@ -55,11 +55,11 @@ public class DesempenhoService {
     public List<DesempenhoResponseDTO> buscarDesempenhosDoVinculadoPorData(
             Long dependenteId, LocalDate dataInicio, LocalDate dataFim) {
 
-        Medico medicoLogado = usuarioLogadoService.getMedicoLogado();
+        Long medicoId = usuarioLogadoService.getMedicoIdLogado();
         Dependente dependente = dependenteRepository.findById(dependenteId)
                 .orElseThrow(() -> new NotFoundException("Dependente não encontrado"));
 
-        if (dependente.getMedico() == null || !Objects.equals(dependente.getMedico().getId(), medicoLogado.getId())) {
+        if (dependente.getMedico() == null || !Objects.equals(dependente.getMedico().getId(), medicoId)) {
             throw new BusinessException("Este dependente não está vinculado ao seu perfil");
         }
 

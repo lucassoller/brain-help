@@ -55,14 +55,6 @@ public class DependenteService {
     }
 
     @Transactional(readOnly = true)
-    public List<DependenteResponseDTO> buscarTodos() {
-        return dependenteRepository.findAll()
-                .stream()
-                .map(this::toDTO)
-                .toList();
-    }
-
-    @Transactional(readOnly = true)
     public DependenteResponseDTO buscarPerfilLogado() {
         return toDTO(usuarioLogadoService.getDependenteLogado());
     }
@@ -80,22 +72,9 @@ public class DependenteService {
         return toDTO(entity);
     }
 
-    @Transactional(readOnly = true)
-    public DependenteResponseDTO buscarPorEmail(String email) {
-        Dependente entity = dependenteRepository.findByEmail(email)
-                .orElseThrow(() -> new NotFoundException("Dependente não encontrado com o e-mail: " + email));
-        return toDTO(entity);
-    }
-
     @Transactional
     public DependenteResponseDTO atualizarPerfilLogado(DependenteEdicaoDTO dto){
         Dependente entity = usuarioLogadoService.getDependenteLogado();
-        return executarAtualizacao(entity, dto);
-    }
-
-    @Transactional
-    public DependenteResponseDTO atualizarPorId(Long id, DependenteEdicaoDTO dto){
-        Dependente entity = buscarDependentePorId(id);
         return executarAtualizacao(entity, dto);
     }
 
@@ -123,11 +102,11 @@ public class DependenteService {
 
     @Transactional
     public void desvincularAoMedicoLogado(Long dependenteId) {
-        Medico medicoLogado = usuarioLogadoService.getMedicoLogado();
+        Long medicoId = usuarioLogadoService.getMedicoIdLogado();
         Dependente dependente = buscarDependentePorId(dependenteId);
 
         if (dependente.getMedico() != null) {
-            if (!Objects.equals(dependente.getMedico().getId(), medicoLogado.getId())) {
+            if (!Objects.equals(dependente.getMedico().getId(), medicoId)) {
                 throw new ConflictException("Este dependente está vinculado a outro médico");
             }
         }
@@ -178,19 +157,19 @@ public class DependenteService {
 
     @Transactional(readOnly = true)
     public Page<DependenteCardResponseDTO> buscarVinculados(Pageable pageable) {
-        Medico medicoLogado = usuarioLogadoService.getMedicoLogado();
-        return dependenteRepository.findByMedicoId(medicoLogado.getId(), pageable)
+        Long medicoId = usuarioLogadoService.getMedicoIdLogado();
+        return dependenteRepository.findByMedicoId(medicoId, pageable)
                 .map(this::toShortDTO);
     }
 
     @Transactional(readOnly = true)
     public Page<DependenteCardResponseDTO> buscarVinculadosPorNomeOuEmail(String termo, Pageable pageable) {
-        Medico medicoLogado = usuarioLogadoService.getMedicoLogado();
+        Long medicoId = usuarioLogadoService.getMedicoIdLogado();
         if (termo == null || termo.trim().length() < 2) {
             throw new BusinessException("Informe pelo menos 2 caracteres para a busca");
         }
 
-        return dependenteRepository.buscarVinculadosPorNomeOuEmail(medicoLogado.getId(), termo.trim(), pageable)
+        return dependenteRepository.buscarVinculadosPorNomeOuEmail(medicoId, termo.trim(), pageable)
                 .map(this::toShortDTO);
     }
 

@@ -2,18 +2,19 @@ package com.brain.help.controller;
 
 import com.brain.help.dto.medicamento.MedicamentoDTO;
 import com.brain.help.dto.medicamento.MedicamentoResponseDTO;
-import com.brain.help.dto.musica.MusicaResponseDTO;
 import com.brain.help.service.MedicamentoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/medicamentos")
+@PreAuthorize("hasRole('DEPENDENTE')")
 @RequiredArgsConstructor
 public class MedicamentoController {
 

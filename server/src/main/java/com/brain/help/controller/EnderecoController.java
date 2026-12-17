@@ -7,12 +7,14 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/enderecos")
+@PreAuthorize("hasRole('DEPENDENTE')")
 @RequiredArgsConstructor
 public class EnderecoController {
 
@@ -30,7 +32,7 @@ public class EnderecoController {
 
 	@GetMapping("/buscar/{id}")
 	public ResponseEntity<EnderecoResponseDTO> buscarPorId(@PathVariable Long id) {
-		return ResponseEntity.ok(enderecoService.buscarDoLogodaPorId(id));
+		return ResponseEntity.ok(enderecoService.buscarDoLogadoPorId(id));
 	}
 
 	@GetMapping("/buscar")

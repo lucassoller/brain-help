@@ -25,10 +25,6 @@ public class UsuarioLogadoService {
         return authentication;
     }
 
-    public String getEmailLogado() {
-        return getAuthentication().getName();
-    }
-
     public Dependente getDependenteLogado() {
         Authentication auth = getAuthentication();
         if (auth.getPrincipal() instanceof Dependente dependente) {
@@ -41,6 +37,10 @@ public class UsuarioLogadoService {
 
     public Long getDependenteIdLogado() {
         return this.getDependenteLogado().getId();
+    }
+
+    public Long getMedicoIdLogado() {
+        return this.getMedicoLogado().getId();
     }
 
     public Medico getMedicoLogado() {
