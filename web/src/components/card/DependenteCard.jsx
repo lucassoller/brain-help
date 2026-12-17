@@ -73,17 +73,6 @@ function DependenteCard({
                             dependente.estagioAlzheimer ||
                             "-"}
                     </span>
-
-                    {tipoDependente === "meus-dependentes" && (
-                        <span
-                            className={`desempenho-badge desempenho-${(
-                                dependente.desempenhoAtual || ""
-                            ).toLowerCase()}`}
-                        >
-                            {DESEMPENHO_LABEL[dependente.desempenhoAtual] ||
-                                "Não avaliado"}
-                        </span>
-                    )}
                 </div>
             </div>
 

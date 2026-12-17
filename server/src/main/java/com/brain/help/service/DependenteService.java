@@ -17,12 +17,14 @@ import com.brain.help.exception.NotFoundException;
 import com.brain.help.mapper.EnderecoMapper;
 import com.brain.help.repository.DependenteRepository;
 import com.brain.help.repository.EnderecoRepository;
+import com.brain.help.repository.MedicoRepository;
 import com.brain.help.security.UsuarioLogadoService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.Objects;
 
@@ -35,6 +37,7 @@ public class DependenteService {
     private final EnderecoMapper enderecoMapper;
     private final UsuarioLogadoService usuarioLogadoService;
     private final PasswordEncoder passwordEncoder;
+    private final MedicoRepository medicoRepository;
 
     @Transactional
     public DependenteResponseDTO criar(DependenteDTO dto) {
@@ -158,45 +161,37 @@ public class DependenteService {
     }
 
     @Transactional(readOnly = true)
-    public List<DependenteCardResponseDTO> buscarDisponiveis() {
-        return dependenteRepository.buscarDisponiveis()
-                .stream()
-                .map(this::toShortDTO)
-                .toList();
+    public Page<DependenteCardResponseDTO> buscarDisponiveis(Pageable pageable) {
+        return dependenteRepository.buscarDisponiveis(pageable)
+                .map(this::toShortDTO);
     }
 
     @Transactional(readOnly = true)
-    public List<DependenteCardResponseDTO> buscarDisponiveisPorNomeOuEmail(String termo) {
+    public Page<DependenteCardResponseDTO> buscarDisponiveisPorNomeOuEmail(String termo, Pageable pageable) {
         if (termo == null || termo.trim().length() < 2) {
             throw new BusinessException("Informe pelo menos 2 caracteres para a busca");
         }
 
-        return dependenteRepository.buscarDisponiveisPorNomeOuEmail(termo.trim())
-                .stream()
-                .map(this::toShortDTO)
-                .toList();
+        return dependenteRepository.buscarDisponiveisPorNomeOuEmail(termo.trim(), pageable)
+                .map(this::toShortDTO);
     }
 
     @Transactional(readOnly = true)
-    public List<DependenteCardResponseDTO> buscarVinculados() {
+    public Page<DependenteCardResponseDTO> buscarVinculados(Pageable pageable) {
         Medico medicoLogado = usuarioLogadoService.getMedicoLogado();
-        return dependenteRepository.findByMedicoIdOrderByNomeAsc(medicoLogado.getId())
-                .stream()
-                .map(this::toShortDTO)
-                .toList();
+        return dependenteRepository.findByMedicoId(medicoLogado.getId(), pageable)
+                .map(this::toShortDTO);
     }
 
     @Transactional(readOnly = true)
-    public List<DependenteCardResponseDTO> buscarVinculadosPorNomeOuEmail(String termo) {
+    public Page<DependenteCardResponseDTO> buscarVinculadosPorNomeOuEmail(String termo, Pageable pageable) {
         Medico medicoLogado = usuarioLogadoService.getMedicoLogado();
         if (termo == null || termo.trim().length() < 2) {
             throw new BusinessException("Informe pelo menos 2 caracteres para a busca");
         }
 
-        return dependenteRepository.buscarVinculadosPorNomeOuEmail(medicoLogado.getId(), termo.trim())
-                .stream()
-                .map(this::toShortDTO)
-                .toList();
+        return dependenteRepository.buscarVinculadosPorNomeOuEmail(medicoLogado.getId(), termo.trim(), pageable)
+                .map(this::toShortDTO);
     }
 
     @Transactional(readOnly = true)
@@ -294,7 +289,7 @@ public class DependenteService {
     }
 
     private void validarDuplicidadeCreate(DependenteDTO dto) {
-        if (dependenteRepository.existsByEmail(dto.getEmail())) {
+        if (dependenteRepository.existsByEmail(dto.getEmail()) || medicoRepository.existsByEmail(dto.getEmail())) {
             throw new ConflictException("Email já cadastrado");
         }
     }

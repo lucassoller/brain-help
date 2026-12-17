@@ -9,6 +9,7 @@ import com.brain.help.exception.BusinessException;
 import com.brain.help.exception.ConflictException;
 import com.brain.help.exception.NotFoundException;
 import com.brain.help.mapper.EnderecoMapper;
+import com.brain.help.repository.DependenteRepository;
 import com.brain.help.repository.MedicoRepository;
 import com.brain.help.security.UsuarioLogadoService;
 import lombok.RequiredArgsConstructor;
@@ -27,8 +28,9 @@ public class MedicoService {
 	private final EnderecoMapper enderecoMapper;
 	private final UsuarioLogadoService usuarioLogadoService;
 	private final PasswordEncoder passwordEncoder;
+    private final DependenteRepository dependenteRepository;
 
-	@Transactional
+    @Transactional
 	public MedicoResponseDTO criar(MedicoDTO dto) {
 		if (dto.getSenha() == null || dto.getSenha().isBlank()) {
 			throw new BusinessException("A senha é obrigatória no cadastro");
@@ -156,7 +158,7 @@ public class MedicoService {
 	}
 
 	private void validarDuplicidadeEmail(String email) {
-		if (medicoRepository.existsByEmail(email)) {
+		if (medicoRepository.existsByEmail(email) || dependenteRepository.existsByEmail(email)) {
 			throw new ConflictException("Email já cadastrado");
 		}
 	}

@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Optional;
 
 import com.brain.help.projection.TelefoneProjection;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import com.brain.help.entity.Dependente;
@@ -14,16 +16,15 @@ public interface DependenteRepository extends JpaRepository<Dependente, Long>{
 
 	boolean existsByEmail(String email);
 
-	List<Dependente> findByMedicoIdOrderByNomeAsc(Long medicoId);
-
 	Dependente findByIdAndMedicoId(Long id, Long medicoId);
+
+	Page<Dependente> findByMedicoId(Long medicoId, Pageable pageable);
 
 	@Query("""
         SELECT d FROM Dependente d
         WHERE d.medico IS NULL
-        ORDER BY d.nome ASC
     """)
-	List<Dependente> buscarDisponiveis();
+    Page<Dependente> buscarDisponiveis(Pageable pageable);
 
 	@Query("""
         SELECT d FROM Dependente d
@@ -32,9 +33,8 @@ public interface DependenteRepository extends JpaRepository<Dependente, Long>{
                LOWER(CONCAT(d.nome, ' ', d.sobrenome)) LIKE LOWER(CONCAT('%', :termo, '%'))
             OR LOWER(d.email) LIKE LOWER(CONCAT('%', :termo, '%'))
           )
-        ORDER BY d.nome ASC
     """)
-	List<Dependente> buscarDisponiveisPorNomeOuEmail(@Param("termo") String termo);
+	Page<Dependente> buscarDisponiveisPorNomeOuEmail(@Param("termo") String termo, Pageable pageable);
 
 
 	@Query("""
@@ -44,9 +44,8 @@ public interface DependenteRepository extends JpaRepository<Dependente, Long>{
                LOWER(CONCAT(d.nome, ' ', d.sobrenome)) LIKE LOWER(CONCAT('%', :termo, '%'))
             OR LOWER(d.email) LIKE LOWER(CONCAT('%', :termo, '%'))
           )
-        ORDER BY d.nome ASC
     """)
-	List<Dependente> buscarVinculadosPorNomeOuEmail(@Param("medicoId") Long medicoId, @Param("termo") String termo);
+	Page<Dependente> buscarVinculadosPorNomeOuEmail(@Param("medicoId") Long medicoId, @Param("termo") String termo, Pageable pageable);
 
 	@Query("""
     SELECT d FROM Dependente d
@@ -55,7 +54,6 @@ public interface DependenteRepository extends JpaRepository<Dependente, Long>{
     WHERE d.id = :id
 """)
 	Optional<Dependente> buscarComMedicoPorId(@Param("id") Long id);
-
 
 	@Query(value = """
         SELECT nome, sobrenome, telefone, vinculo

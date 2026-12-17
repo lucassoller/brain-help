@@ -11,6 +11,10 @@ import com.brain.help.dto.senha.MudancaSenhaDTO;
 import com.brain.help.service.DependenteService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -43,23 +47,27 @@ public class DependenteController {
 	}
 
 	@GetMapping("/buscar/disponiveis/todos")
-	public ResponseEntity<List<DependenteCardResponseDTO>> buscarDisponiveis() {
-		return ResponseEntity.ok(dependenteService.buscarDisponiveis());
+	public ResponseEntity<Page<DependenteCardResponseDTO>> buscarDisponiveis(
+			@PageableDefault(sort = "nome", direction = Sort.Direction.ASC) Pageable pageable) {
+		return ResponseEntity.ok(dependenteService.buscarDisponiveis(pageable));
 	}
 
 	@GetMapping("/buscar/disponiveis")
-	public ResponseEntity<List<DependenteCardResponseDTO>> buscarDisponiveisPorNomeOuEmail(@RequestParam String termo) {
-		return ResponseEntity.ok(dependenteService.buscarDisponiveisPorNomeOuEmail(termo));
+	public ResponseEntity<Page<DependenteCardResponseDTO>> buscarDisponiveisPorNomeOuEmail(
+			@RequestParam String termo, @PageableDefault(sort = "nome", direction = Sort.Direction.ASC) Pageable pageable) {
+		return ResponseEntity.ok(dependenteService.buscarDisponiveisPorNomeOuEmail(termo, pageable));
 	}
 
 	@GetMapping("/buscar/vinculados/todos")
-	public ResponseEntity<List<DependenteCardResponseDTO>> buscarVinculados() {
-		return ResponseEntity.ok(dependenteService.buscarVinculados());
+	public ResponseEntity<Page<DependenteCardResponseDTO>> buscarVinculados(
+			@PageableDefault(sort = "nome", direction = Sort.Direction.ASC) Pageable pageable) {
+		return ResponseEntity.ok(dependenteService.buscarVinculados(pageable));
 	}
 
 	@GetMapping("/buscar/vinculados")
-	public ResponseEntity<List<DependenteCardResponseDTO>> buscarVinculadosPorNomeOuEmail(@RequestParam String termo) {
-		return ResponseEntity.ok(dependenteService.buscarVinculadosPorNomeOuEmail(termo));
+	public ResponseEntity<Page<DependenteCardResponseDTO>> buscarVinculadosPorNomeOuEmail(
+			@RequestParam String termo, @PageableDefault(sort = "nome", direction = Sort.Direction.ASC) Pageable pageable) {
+		return ResponseEntity.ok(dependenteService.buscarVinculadosPorNomeOuEmail(termo, pageable));
 	}
 
 	@GetMapping("/buscar/telefones")

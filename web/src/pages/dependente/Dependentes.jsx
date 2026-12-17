@@ -4,16 +4,27 @@ import api from "../../api/api.js";
 import "./Dependentes.css";
 import DependenteVinculadoModal from "../../components/modal/DependenteVinculadoModal.jsx";
 import DependenteCard from "../../components/card/DependenteCard.jsx";
+import BotaoPagina from "../../components/BotaoPagina.jsx";
+
+const TAMANHO_PAGINA = 12;
 
 function Dependentes({ tipoDependente, nome }) {
     const navigate = useNavigate();
 
     const [dependentes, setDependentes] = useState([]);
+    const [paginaAtual, setPaginaAtual] = useState(0);
+    const [totalPaginas, setTotalPaginas] = useState(0);
+    const [totalElementos, setTotalElementos] = useState(0);
+
     const [mensagem, setMensagem] = useState("");
     const [tipoMensagem, setTipoMensagem] = useState("erro"); // 'erro' | 'sucesso'
     const [carregando, setCarregando] = useState(false);
     const [dependenteParaDesvincular, setDependenteParaDesvincular] = useState(null);
     const [processandoVinculo, setProcessandoVinculo] = useState(null);
+
+    useEffect(() => {
+        setPaginaAtual(0);
+    }, [tipoDependente, nome]);
 
     const carregarDependentes = useCallback(async () => {
         setMensagem("");
@@ -21,26 +32,60 @@ function Dependentes({ tipoDependente, nome }) {
         try {
             setCarregando(true);
             let response;
+            const termoLimpo = nome?.trim() || "";
+            const baseParams = {
+                page: paginaAtual,
+                size: TAMANHO_PAGINA,
+            };
 
             if (tipoDependente === "meus-dependentes") {
-                if (!nome || !nome.trim()) {
-                    response = await api.get("/dependentes/buscar/vinculados/todos");
+                if (!termoLimpo) {
+                    response = await api.get("/dependentes/buscar/vinculados/todos", {
+                        params: baseParams,
+                    });
                 } else {
                     response = await api.get("/dependentes/buscar/vinculados", {
-                        params: { termo: nome.trim() },
+                        params: {
+                            ...baseParams,
+                            termo: termoLimpo,
+                        },
                     });
                 }
             } else if (tipoDependente === "vincular-dependentes") {
-                if (!nome || !nome.trim()) {
-                    response = await api.get("/dependentes/buscar/disponiveis/todos");
+                if (!termoLimpo) {
+                    response = await api.get("/dependentes/buscar/disponiveis/todos", {
+                        params: baseParams,
+                    });
                 } else {
                     response = await api.get("/dependentes/buscar/disponiveis", {
-                        params: { termo: nome.trim() },
+                        params: {
+                            ...baseParams,
+                            termo: termoLimpo,
+                        },
                     });
                 }
             }
 
-            setDependentes(response?.data || []);
+            const data = response?.data;
+            if (Array.isArray(data)) {
+                setDependentes(data);
+                setTotalPaginas(data.length > 0 ? 1 : 0);
+                setTotalElementos(data.length);
+            } else {
+                const conteudo = data?.content || [];
+                const pageMeta = data?.page || data;
+                const totalPages = pageMeta?.totalPages ?? 0;
+                const totalElements = pageMeta?.totalElements ?? conteudo.length;
+
+                if (conteudo.length === 0 && paginaAtual > 0 && totalPages > 0) {
+                    setPaginaAtual(Math.max(0, totalPages - 1));
+                    return;
+                }
+
+                setDependentes(conteudo);
+                setTotalPaginas(totalPages);
+                setTotalElementos(totalElements);
+            }
         } catch (error) {
             setTipoMensagem("erro");
             setMensagem(
@@ -49,7 +94,7 @@ function Dependentes({ tipoDependente, nome }) {
         } finally {
             setCarregando(false);
         }
-    }, [tipoDependente, nome]);
+    }, [tipoDependente, nome, paginaAtual]);
 
     useEffect(() => {
         void carregarDependentes();
@@ -64,7 +109,7 @@ function Dependentes({ tipoDependente, nome }) {
             setMensagem(
                 `${dependente.nome} ${dependente.sobrenome} vinculado(a) com sucesso!`
             );
-            setDependentes((prev) => prev.filter((p) => p.id !== dependente.id));
+            await carregarDependentes();
         } catch (error) {
             setTipoMensagem("erro");
             setMensagem(
@@ -84,8 +129,8 @@ function Dependentes({ tipoDependente, nome }) {
             setMensagem(
                 `Vínculo com ${dependente.nome} ${dependente.sobrenome} removido.`
             );
-            setDependentes((prev) => prev.filter((p) => p.id !== dependente.id));
             setDependenteParaDesvincular(null);
+            await carregarDependentes();
         } catch (error) {
             setTipoMensagem("erro");
             setMensagem(
@@ -138,31 +183,39 @@ function Dependentes({ tipoDependente, nome }) {
                     </div>
 
                     <span className="dependente-count-badge">
-                        {dependentes.length}{" "}
-                        {dependentes.length === 1 ? "dependente" : "dependentes"}
+                        {totalElementos}{" "}
+                        {totalElementos === 1 ? "dependente" : "dependentes"}
                     </span>
                 </div>
 
                 {dependentes.length > 0 ? (
-                    <div className="dependentes-cards-grid">
-                        {dependentes.map((dependente) => (
-                            <DependenteCard
-                                key={dependente.id || dependente.email}
-                                dependente={dependente}
-                                tipoDependente={tipoDependente}
-                                processandoVinculo={processandoVinculo}
-                                onVincular={handleVincular}
-                                onSolicitarDesvincular={setDependenteParaDesvincular}
-                                onVerHistorico={(id) =>
-                                    navigate(
-                                        `/home/dependente/${encodeURIComponent(
-                                            id
-                                        )}`
-                                    )
-                                }
-                            />
-                        ))}
-                    </div>
+                    <>
+                        <div className="dependentes-cards-grid">
+                            {dependentes.map((dependente) => (
+                                <DependenteCard
+                                    key={dependente.id || dependente.email}
+                                    dependente={dependente}
+                                    tipoDependente={tipoDependente}
+                                    processandoVinculo={processandoVinculo}
+                                    onVincular={handleVincular}
+                                    onSolicitarDesvincular={setDependenteParaDesvincular}
+                                    onVerHistorico={(id) =>
+                                        navigate(
+                                            `/home/dependente/${encodeURIComponent(
+                                                id
+                                            )}`
+                                        )
+                                    }
+                                />
+                            ))}
+                        </div>
+
+                        <BotaoPagina
+                            paginaAtual={paginaAtual}
+                            totalPaginas={totalPaginas}
+                            onMudarPagina={setPaginaAtual}
+                        />
+                    </>
                 ) : (
                     <div className="dependente-empty-state">
                         {tipoDependente === "vincular-dependentes" && !nome?.trim()
