@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import api from "../../api/api.js";
 import "./Dependentes.css";
 import DependenteVinculadoModal from "../../components/modal/DependenteVinculadoModal.jsx";
+import DependenteVinculadoSucessoModal from "../../components/modal/DependenteVinculadoSucessoModal.jsx";
 import DependenteCard from "../../components/card/DependenteCard.jsx";
 import BotaoPagina from "../../components/BotaoPagina.jsx";
 
@@ -20,17 +21,22 @@ function Dependentes({ tipoDependente, nome }) {
     const [tipoMensagem, setTipoMensagem] = useState("erro"); // 'erro' | 'sucesso'
     const [carregando, setCarregando] = useState(false);
     const [dependenteParaDesvincular, setDependenteParaDesvincular] = useState(null);
+    const [dependenteVinculadoSucesso, setDependenteVinculadoSucesso] = useState(null);
     const [processandoVinculo, setProcessandoVinculo] = useState(null);
 
     useEffect(() => {
         setPaginaAtual(0);
     }, [tipoDependente, nome]);
 
-    const carregarDependentes = useCallback(async () => {
-        setMensagem("");
+    const carregarDependentes = useCallback(async (silencioso = false) => {
+        if (!silencioso) {
+            setMensagem("");
+        }
 
         try {
-            setCarregando(true);
+            if (!silencioso) {
+                setCarregando(true);
+            }
             let response;
             const termoLimpo = nome?.trim() || "";
             const baseParams = {
@@ -92,24 +98,24 @@ function Dependentes({ tipoDependente, nome }) {
                 error.response?.data?.message || "Erro ao carregar dependentes."
             );
         } finally {
-            setCarregando(false);
+            if (!silencioso) {
+                setCarregando(false);
+            }
         }
     }, [tipoDependente, nome, paginaAtual]);
 
     useEffect(() => {
-        void carregarDependentes();
+        void carregarDependentes(false);
     }, [carregarDependentes]);
 
     async function handleVincular(dependente) {
         try {
+            setMensagem("");
             setProcessandoVinculo(dependente.id);
             await api.patch(`/medicos/vincular/${dependente.id}`);
 
-            setTipoMensagem("sucesso");
-            setMensagem(
-                `${dependente.nome} ${dependente.sobrenome} vinculado(a) com sucesso!`
-            );
-            await carregarDependentes();
+            setDependenteVinculadoSucesso(dependente);
+            await carregarDependentes(true);
         } catch (error) {
             setTipoMensagem("erro");
             setMensagem(
@@ -130,7 +136,7 @@ function Dependentes({ tipoDependente, nome }) {
                 `Vínculo com ${dependente.nome} ${dependente.sobrenome} removido.`
             );
             setDependenteParaDesvincular(null);
-            await carregarDependentes();
+            await carregarDependentes(true);
         } catch (error) {
             setTipoMensagem("erro");
             setMensagem(
@@ -231,6 +237,17 @@ function Dependentes({ tipoDependente, nome }) {
                     onClose={() => setDependenteParaDesvincular(null)}
                     onConfirmarDesvincular={handleDesvincular}
                     processandoVinculo={processandoVinculo}
+                />
+            )}
+
+            {dependenteVinculadoSucesso && (
+                <DependenteVinculadoSucessoModal
+                    dependente={dependenteVinculadoSucesso}
+                    onClose={() => setDependenteVinculadoSucesso(null)}
+                    onIrParaMeusDependentes={() => {
+                        setDependenteVinculadoSucesso(null);
+                        navigate("/home/meus-dependentes");
+                    }}
                 />
             )}
         </div>

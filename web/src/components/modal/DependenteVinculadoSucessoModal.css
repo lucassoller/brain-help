@@ -1,0 +1,151 @@
+.vinculo-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 1000;
+    animation: vinculoModalFadeIn 0.16s ease-out;
+}
+
+.vinculo-modal-box {
+    width: 100%;
+    max-width: 420px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+    overflow: hidden;
+    animation: vinculoModalSlideUp 0.18s ease-out;
+}
+
+.vinculo-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1.15rem 1.35rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.vinculo-modal-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.vinculo-modal-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #64748b;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.vinculo-modal-close:hover {
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+.vinculo-modal-body {
+    padding: 1.25rem 1.35rem;
+}
+
+.vinculo-modal-texto {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #475569;
+}
+
+.vinculo-modal-texto strong {
+    color: #1e293b;
+}
+
+.vinculo-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    padding: 1rem 1.35rem 1.25rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.vinculo-modal-btn-secundario,
+.vinculo-modal-btn-primario {
+    height: 40px;
+    padding: 0 1rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.vinculo-modal-btn-secundario:active,
+.vinculo-modal-btn-primario:active {
+    transform: scale(0.98);
+}
+
+.vinculo-modal-btn-secundario {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+.vinculo-modal-btn-secundario:hover {
+    background-color: #e2e8f0;
+}
+
+.vinculo-modal-btn-primario {
+    background-color: #38B6FF;
+    color: #ffffff;
+    border: none;
+}
+
+.vinculo-modal-btn-primario:hover {
+    background-color: #249ee6;
+}
+
+@keyframes vinculoModalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes vinculoModalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .vinculo-modal-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .vinculo-modal-btn-secundario,
+    .vinculo-modal-btn-primario {
+        width: 100%;
+    }
+}
