@@ -14,6 +14,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
+import java.util.Map;
+
 @Service
 @RequiredArgsConstructor
 public class LoginService {
@@ -49,8 +51,9 @@ public class LoginService {
     }
 
     private LoginResponseDTO montarResponse(UserDetails user, Long id, String nome, String role) {
+        Map<String, Object> claims = Map.of("role", role);
         return LoginResponseDTO.builder()
-                .token(jwtService.generateToken(user))
+                .token(jwtService.generateToken(claims, user))
                 .id(id)
                 .nome(nome)
                 .email(user.getUsername())
