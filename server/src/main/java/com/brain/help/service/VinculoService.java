@@ -94,8 +94,8 @@ public class VinculoService {
 	}
 
 	private void validarContatoEmergencia(VinculoDTO dto) {
-		if (dto.isContatoEmergencia() && dto.getTelefone() == null){
-			throw new BusinessException("Apenas vinculos com telefone cadastrado podem ser contatos de emergência");
+		if (dto.isContatoEmergencia() && (dto.getTelefone() == null || dto.getTelefone().isBlank())){
+			throw new BusinessException("Vinculos sem telefone não podem ser contatos de emergência");
 		}
 	}
 
