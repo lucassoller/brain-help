@@ -12,6 +12,7 @@ import com.brain.help.dto.senha.MudancaSenhaDTO;
 import com.brain.help.entity.Dependente;
 import com.brain.help.entity.Endereco;
 import com.brain.help.entity.Medico;
+import com.brain.help.enums.EstagioAlzheimer;
 import com.brain.help.exception.BusinessException;
 import com.brain.help.exception.ConflictException;
 import com.brain.help.exception.NotFoundException;
@@ -75,6 +76,7 @@ class DependenteServiceTest {
         DependenteDTO dto = new DependenteDTO();
         dto.setNome("Helena");
         dto.setSobrenome("Silva");
+        dto.setEstagioAlzheimer(EstagioAlzheimer.INICIAL);
         dto.setEmail("helena@exemplo.com");
         dto.setTelefone("51999990001");
         dto.setSenha("123456");
@@ -94,7 +96,9 @@ class DependenteServiceTest {
                 "foto-endereco"
         ));
 
-        Dependente salvo = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", null);
+        Dependente salvo = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", null, EstagioAlzheimer.INICIAL
+        );
 
         when(dependenteRepository.existsByEmail(dto.getEmail())).thenReturn(false);
         when(medicoRepository.existsByEmail(dto.getEmail())).thenReturn(false);
@@ -108,10 +112,12 @@ class DependenteServiceTest {
         assertEquals(1L, response.getId());
         assertEquals("Helena", response.getNome());
         assertEquals("helena@exemplo.com", response.getEmail());
+        assertEquals(EstagioAlzheimer.INICIAL, response.getEstagioAlzheimer());
 
         ArgumentCaptor<Dependente> captor = ArgumentCaptor.forClass(Dependente.class);
         verify(dependenteRepository).save(captor.capture());
         assertEquals("hash_123456", captor.getValue().getSenhaHash());
+        assertEquals(EstagioAlzheimer.INICIAL, captor.getValue().getEstagioAlzheimer());
         assertNull(captor.getValue().getFoto());
 
         ArgumentCaptor<Endereco> enderecoCaptor = ArgumentCaptor.forClass(Endereco.class);
@@ -162,7 +168,9 @@ class DependenteServiceTest {
 
     @Test
     void deveBuscarPerfilLogado() {
-        Dependente dep = criarDependente(1L, "Maria", "Oliveira", "maria@exemplo.com", null);
+        Dependente dep = criarDependente(
+                1L, "Maria", "Oliveira", "maria@exemplo.com", null, EstagioAlzheimer.INTERMEDIARIO
+        );
         when(usuarioLogadoService.getDependenteLogado()).thenReturn(dep);
         when(enderecoRepository.findByDependenteIdAndPrincipalTrue(1L)).thenReturn(Optional.empty());
 
@@ -170,11 +178,14 @@ class DependenteServiceTest {
 
         assertEquals(1L, response.getId());
         assertEquals("Maria", response.getNome());
+        assertEquals(EstagioAlzheimer.INTERMEDIARIO, response.getEstagioAlzheimer());
     }
 
     @Test
     void devePreencherEnderecoNoDtoQuandoEnderecoPrincipalExistir() {
-        Dependente dep = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", null);
+        Dependente dep = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", null, EstagioAlzheimer.INICIAL
+        );
         Endereco endereco = criarEndereco(
                 10L,
                 "Meu endereço",
@@ -224,7 +235,9 @@ class DependenteServiceTest {
     @Test
     void deveBuscarVinculadoPorId() {
         Medico medico = criarMedico(10L, "Dr. João", "Souza");
-        Dependente dep = criarDependente(2L, "Carlos", "Pereira", "carlos@exemplo.com", medico);
+        Dependente dep = criarDependente(
+                2L, "Carlos", "Pereira", "carlos@exemplo.com", medico, EstagioAlzheimer.AVANCADO
+        );
 
         when(usuarioLogadoService.getMedicoLogado()).thenReturn(medico);
         when(dependenteRepository.findByIdAndMedicoId(2L, 10L)).thenReturn(dep);
@@ -234,12 +247,15 @@ class DependenteServiceTest {
 
         assertEquals(2L, response.getId());
         assertEquals("Carlos", response.getNome());
+        assertEquals(EstagioAlzheimer.AVANCADO, response.getEstagioAlzheimer());
         verify(dependenteRepository).findByIdAndMedicoId(2L, 10L);
     }
 
     @Test
     void deveBuscarPorIdComSucesso() {
-        Dependente dep = criarDependente(3L, "Rosa", "Ferreira", "rosa@exemplo.com", null);
+        Dependente dep = criarDependente(
+                3L, "Rosa", "Ferreira", "rosa@exemplo.com", null, EstagioAlzheimer.INICIAL
+        );
         when(dependenteRepository.findById(3L)).thenReturn(Optional.of(dep));
         when(enderecoRepository.findByDependenteIdAndPrincipalTrue(3L)).thenReturn(Optional.empty());
 
@@ -247,6 +263,7 @@ class DependenteServiceTest {
 
         assertEquals(3L, response.getId());
         assertEquals("Rosa", response.getNome());
+        assertEquals(EstagioAlzheimer.INICIAL, response.getEstagioAlzheimer());
     }
 
     @Test
@@ -263,11 +280,14 @@ class DependenteServiceTest {
 
     @Test
     void deveAtualizarPerfilLogado() {
-        Dependente entity = criarDependente(1L, "Antigo", "Nome", "helena@exemplo.com", null);
+        Dependente entity = criarDependente(
+                1L, "Antigo", "Nome", "helena@exemplo.com", null, EstagioAlzheimer.INICIAL
+        );
         DependenteEdicaoDTO dto = new DependenteEdicaoDTO();
         dto.setNome("Novo");
         dto.setSobrenome("Sobrenome");
         dto.setTelefone("51988887777");
+        dto.setEstagioAlzheimer(EstagioAlzheimer.INTERMEDIARIO);
         dto.setFoto("base64img");
         dto.setEnderecoDTO(criarEnderecoDTO(
                 null,
@@ -306,6 +326,7 @@ class DependenteServiceTest {
         assertEquals("Novo", response.getNome());
         assertEquals("Sobrenome", response.getSobrenome());
         assertEquals("51988887777", response.getTelefone());
+        assertEquals(EstagioAlzheimer.INTERMEDIARIO, response.getEstagioAlzheimer());
         assertEquals("base64img", response.getFoto());
         assertEquals("Meu endereço", enderecoExistente.getTitulo());
         verify(enderecoMapper).atualizarEntity(enderecoExistente, dto.getEnderecoDTO());
@@ -315,7 +336,9 @@ class DependenteServiceTest {
 
     @Test
     void deveAtualizarSenhaLogadoComSucesso() {
-        Dependente entity = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", null);
+        Dependente entity = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", null, EstagioAlzheimer.INICIAL
+        );
         entity.setSenhaHash("hash_atual");
 
         MudancaSenhaDTO dto = new MudancaSenhaDTO();
@@ -337,7 +360,9 @@ class DependenteServiceTest {
 
     @Test
     void deveLancarExcecaoQuandoSenhaAtualForInvalida() {
-        Dependente entity = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", null);
+        Dependente entity = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", null, EstagioAlzheimer.INICIAL
+        );
         entity.setSenhaHash("hash_atual");
 
         MudancaSenhaDTO dto = new MudancaSenhaDTO();
@@ -356,7 +381,9 @@ class DependenteServiceTest {
 
     @Test
     void deveLancarExcecaoQuandoNovaSenhaEConfirmacaoNaoCoincidirem() {
-        Dependente entity = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", null);
+        Dependente entity = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", null, EstagioAlzheimer.INICIAL
+        );
         entity.setSenhaHash("hash_atual");
 
         MudancaSenhaDTO dto = new MudancaSenhaDTO();
@@ -375,7 +402,9 @@ class DependenteServiceTest {
 
     @Test
     void deveLancarExcecaoQuandoNovaSenhaForIgualAAtual() {
-        Dependente entity = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", null);
+        Dependente entity = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", null, EstagioAlzheimer.INICIAL
+        );
         entity.setSenhaHash("hash_atual");
 
         MudancaSenhaDTO dto = new MudancaSenhaDTO();
@@ -394,7 +423,9 @@ class DependenteServiceTest {
 
     @Test
     void deveIgnorarEnderecoQuandoEnderecoDtoForNuloNaAtualizacao() {
-        Dependente entity = criarDependente(1L, "Antigo", "Nome", "helena@exemplo.com", null);
+        Dependente entity = criarDependente(
+                1L, "Antigo", "Nome", "helena@exemplo.com", null, EstagioAlzheimer.INICIAL
+        );
         DependenteEdicaoDTO dto = new DependenteEdicaoDTO();
         dto.setNome("Novo");
         dto.setSobrenome("Sobrenome");
@@ -421,7 +452,9 @@ class DependenteServiceTest {
     @Test
     void deveVincularDependenteAoMedicoLogado() {
         Medico medico = criarMedico(10L, "Dr. João", "Souza");
-        Dependente dependente = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", null);
+        Dependente dependente = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", null, EstagioAlzheimer.INICIAL
+        );
 
         when(usuarioLogadoService.getMedicoLogado()).thenReturn(medico);
         when(dependenteRepository.findById(1L)).thenReturn(Optional.of(dependente));
@@ -435,7 +468,9 @@ class DependenteServiceTest {
     @Test
     void deveLancarBusinessExceptionAoVincularDependenteJaVinculadoAoMesmoMedico() {
         Medico medico = criarMedico(10L, "Dr. João", "Souza");
-        Dependente dependente = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", medico);
+        Dependente dependente = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", medico, EstagioAlzheimer.INICIAL
+        );
 
         when(usuarioLogadoService.getMedicoLogado()).thenReturn(medico);
         when(dependenteRepository.findById(1L)).thenReturn(Optional.of(dependente));
@@ -450,7 +485,9 @@ class DependenteServiceTest {
     void deveLancarConflictAoVincularDependenteVinculadoAOutroMedico() {
         Medico medicoLogado = criarMedico(10L, "Dr. João", "Souza");
         Medico outroMedico = criarMedico(20L, "Dra. Ana", "Lima");
-        Dependente dependente = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", outroMedico);
+        Dependente dependente = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", outroMedico, EstagioAlzheimer.INICIAL
+        );
 
         when(usuarioLogadoService.getMedicoLogado()).thenReturn(medicoLogado);
         when(dependenteRepository.findById(1L)).thenReturn(Optional.of(dependente));
@@ -464,7 +501,9 @@ class DependenteServiceTest {
     @Test
     void deveDesvincularDependenteDoMedicoLogado() {
         Medico medico = criarMedico(10L, "Dr. João", "Souza");
-        Dependente dependente = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", medico);
+        Dependente dependente = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", medico, EstagioAlzheimer.INICIAL
+        );
 
         when(usuarioLogadoService.getMedicoIdLogado()).thenReturn(10L);
         when(dependenteRepository.findById(1L)).thenReturn(Optional.of(dependente));
@@ -478,7 +517,9 @@ class DependenteServiceTest {
     @Test
     void deveLancarConflictAoDesvincularDependenteDeOutroMedico() {
         Medico outroMedico = criarMedico(20L, "Dra. Ana", "Lima");
-        Dependente dependente = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", outroMedico);
+        Dependente dependente = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", outroMedico, EstagioAlzheimer.INICIAL
+        );
 
         when(usuarioLogadoService.getMedicoIdLogado()).thenReturn(10L);
         when(dependenteRepository.findById(1L)).thenReturn(Optional.of(dependente));
@@ -496,7 +537,9 @@ class DependenteServiceTest {
     @Test
     void deveBuscarMeuMedicoComSucesso() {
         Medico medico = criarMedico(10L, "Dr. João", "Souza");
-        Dependente dep = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", medico);
+        Dependente dep = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", medico, EstagioAlzheimer.INICIAL
+        );
 
         when(usuarioLogadoService.getDependenteIdLogado()).thenReturn(1L);
         when(dependenteRepository.buscarComMedicoPorId(1L)).thenReturn(Optional.of(dep));
@@ -510,7 +553,9 @@ class DependenteServiceTest {
 
     @Test
     void deveRetornarNullQuandoDependenteNaoTiverMedico() {
-        Dependente dep = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", null);
+        Dependente dep = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", null, EstagioAlzheimer.INICIAL
+        );
 
         when(usuarioLogadoService.getDependenteIdLogado()).thenReturn(1L);
         when(dependenteRepository.buscarComMedicoPorId(1L)).thenReturn(Optional.of(dep));
@@ -536,7 +581,9 @@ class DependenteServiceTest {
     @Test
     void deveBuscarDisponiveisPaginado() {
         Pageable pageable = PageRequest.of(0, 12, Sort.by("nome").ascending());
-        Dependente dep = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", null);
+        Dependente dep = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", null, EstagioAlzheimer.INICIAL
+        );
 
         when(dependenteRepository.buscarDisponiveis(pageable))
                 .thenReturn(new PageImpl<>(List.of(dep), pageable, 1));
@@ -551,7 +598,9 @@ class DependenteServiceTest {
     @Test
     void deveBuscarDisponiveisPorNomeOuEmailComTermoLimpo() {
         Pageable pageable = PageRequest.of(0, 12);
-        Dependente dep = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", null);
+        Dependente dep = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", null, EstagioAlzheimer.INICIAL
+        );
 
         when(dependenteRepository.buscarDisponiveisPorNomeOuEmail("helena", pageable))
                 .thenReturn(new PageImpl<>(List.of(dep), pageable, 1));
@@ -589,7 +638,9 @@ class DependenteServiceTest {
     @Test
     void deveBuscarVinculadosPorNomeOuEmailComTermoLimpo() {
         Pageable pageable = PageRequest.of(0, 12);
-        Dependente dep = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", null);
+        Dependente dep = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", null, EstagioAlzheimer.INICIAL
+        );
 
         when(usuarioLogadoService.getMedicoIdLogado()).thenReturn(10L);
         when(dependenteRepository.buscarVinculadosPorNomeOuEmail(10L, "helena", pageable))
@@ -657,7 +708,9 @@ class DependenteServiceTest {
 
     @Test
     void deveDeletarContaLogada() {
-        Dependente dep = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", null);
+        Dependente dep = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", null, EstagioAlzheimer.INICIAL
+        );
         when(usuarioLogadoService.getDependenteLogado()).thenReturn(dep);
 
         dependenteService.deletarContaLogada();
@@ -667,7 +720,9 @@ class DependenteServiceTest {
 
     @Test
     void deveDeletarPorId() {
-        Dependente dep = criarDependente(1L, "Helena", "Silva", "helena@exemplo.com", null);
+        Dependente dep = criarDependente(
+                1L, "Helena", "Silva", "helena@exemplo.com", null, EstagioAlzheimer.INICIAL
+        );
         when(dependenteRepository.findById(1L)).thenReturn(Optional.of(dep));
 
         dependenteService.deletar(1L);
@@ -679,13 +734,19 @@ class DependenteServiceTest {
     // HELPERS
     // -------------------------------------------------------------------------
 
-    private Dependente criarDependente(Long id, String nome, String sobrenome, String email, Medico medico) {
+    private Dependente criarDependente(Long id,
+                                       String nome,
+                                       String sobrenome,
+                                       String email,
+                                       Medico medico,
+                                       EstagioAlzheimer estagioAlzheimer) {
         Dependente d = new Dependente();
         d.setId(id);
         d.setNome(nome);
         d.setSobrenome(sobrenome);
         d.setEmail(email);
         d.setMedico(medico);
+        d.setEstagioAlzheimer(estagioAlzheimer);
         return d;
     }
 

@@ -71,6 +71,7 @@ class DesempenhoServiceTest {
         ArgumentCaptor<Desempenho> captor = ArgumentCaptor.forClass(Desempenho.class);
         verify(desempenhoRepository).save(captor.capture());
         assertEquals(dep, captor.getValue().getDependente());
+        assertEquals(AvaliacaoDesempenho.BOA,  captor.getValue().getAvaliacaoDesempenho());
         assertNotNull(captor.getValue().getDataRealizacao());
     }
 
