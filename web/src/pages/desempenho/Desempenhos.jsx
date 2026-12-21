@@ -1,8 +1,8 @@
 import { useState } from "react";
 import api from "../../api/api.js";
 import { baixarRelatorioAtividadesCsv } from "../../utils/relatorioAtividades.js";
-import DesempenhoCard from "./DesempenhoCard.jsx";
-import "./DesempenhoCard.css";
+import DesempenhoCard from "../../components/card/DesempenhoCard.jsx";
+import "../../components/card/DesempenhoCard.css";
 
 function Desempenhos({ dependenteId, dependente, onErro }) {
     const [dataInicio, setDataInicio] = useState("");
