@@ -1,6 +1,23 @@
-node_modules
-dist
+# Dependências e build
+node_modules/
+dist/
+coverage/
+
+# Logs
+*.log
+
+# Variáveis de ambiente
 .env
 .env.local
-.idea
-.vscode
+.env.*.local
+
+# IDEs e sistema
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
