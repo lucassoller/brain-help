@@ -29,12 +29,6 @@ function RedefinirSenha() {
         setMensagem("");
         setErros({});
 
-        if (!token) {
-            setTipoMensagem("erro");
-            setMensagem("Link inválido ou expirado. Solicite uma nova redefinição de senha.");
-            return;
-        }
-
         const novosErros = {};
         if (!dados.novaSenha?.trim()) {
             novosErros.novaSenha = "A nova senha é obrigatória";

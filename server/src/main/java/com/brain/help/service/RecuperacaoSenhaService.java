@@ -56,7 +56,7 @@ public class RecuperacaoSenhaService {
         }
 
         RecuperacaoSenha recuperacao = recuperacaoSenhaRepository.findByToken(dto.getToken())
-                .orElseThrow(() -> new BusinessException("Link inválido"));
+                .orElseThrow(() -> new BusinessException("Link inválido ou expirado"));
 
         if (recuperacao.isUsado()) {
             throw new BusinessException("Link já utilizado");
