@@ -1,5 +1,5 @@
 import { calcularIdade, formatarData, formatarTelefone } from "../../utils/mascaras.js";
-import {DESEMPENHO_LABEL, ESTAGIO_LABEL, SEXO_LABEL} from "../../utils/utils.js";
+import {ESTAGIO_LABEL, SEXO_LABEL} from "../../utils/utils.js";
 import "./DependenteCard.css";
 
 function DependenteCard({

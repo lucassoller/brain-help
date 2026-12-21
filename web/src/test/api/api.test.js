@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import api from "../api/api";
+import api from "../../api/api.js";
 
 function getRequestFulfilledHandler() {
     return api.interceptors.request.handlers[0].fulfilled;
