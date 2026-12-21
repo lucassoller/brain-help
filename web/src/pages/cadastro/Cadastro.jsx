@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../../context/AuthContext.jsx";
@@ -46,20 +46,12 @@ function Cadastro() {
 
     const limparErroCampo = useCallback((campo) => {
         setErros((prev) => {
+            if (!prev[campo]) return prev;
             const copia = { ...prev };
             delete copia[campo];
             return copia;
         });
     }, []);
-
-    const errosEndereco = useMemo(
-        () => ({
-            ...erros,
-            __setErroCampo: setErroCampo,
-            __limparErroCampo: limparErroCampo,
-        }),
-        [erros, setErroCampo, limparErroCampo]
-    );
 
     function handleFileChange(e) {
         const file = e.target.files?.[0];
@@ -310,7 +302,9 @@ function Cadastro() {
                             register={register}
                             setValue={setValue}
                             watch={watch}
-                            erros={errosEndereco}
+                            erros={erros}
+                            onErroCampo={setErroCampo}
+                            onLimparErroCampo={limparErroCampo}
                             layout="cadastro"
                         />
 

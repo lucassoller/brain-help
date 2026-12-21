@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import api from "../../api/api.js";
 import EnderecoCard from "../../components/card/EnderecoCard.jsx";
 import "./MeuPerfil.css";
-import {formatarSrcFoto} from "../../utils/mascaras.js";
+import { formatarSrcFoto } from "../../utils/mascaras.js";
 
 function MeuPerfil() {
     const fileInputRef = useRef(null);
@@ -120,20 +120,12 @@ function MeuPerfil() {
 
     const limparErroCampo = useCallback((campo) => {
         setErros((prev) => {
+            if (!prev[campo]) return prev;
             const copia = { ...prev };
             delete copia[campo];
             return copia;
         });
     }, []);
-
-    const errosEndereco = useMemo(
-        () => ({
-            ...erros,
-            __setErroCampo: setErroCampo,
-            __limparErroCampo: limparErroCampo,
-        }),
-        [erros, setErroCampo, limparErroCampo]
-    );
 
     function handleFileChange(e) {
         const file = e.target.files?.[0];
@@ -391,7 +383,9 @@ function MeuPerfil() {
                                     register={register}
                                     setValue={setValue}
                                     watch={watch}
-                                    erros={errosEndereco}
+                                    erros={erros}
+                                    onErroCampo={setErroCampo}
+                                    onLimparErroCampo={limparErroCampo}
                                     disabled={!editando}
                                     cidadesExternas={cidades}
                                     onCidadesChange={setCidades}

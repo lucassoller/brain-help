@@ -5,6 +5,8 @@ function EnderecoCard({
                           setValue,
                           watch,
                           erros = {},
+                          onErroCampo,
+                          onLimparErroCampo,
                           disabled = false,
                           prefixo = "enderecoConsultorio",
                           cidadesExternas = null,
@@ -34,12 +36,6 @@ function EnderecoCard({
             onCidadesChange(lista);
         } else {
             setCidadesLocais(lista);
-        }
-    }
-
-    function setErroCampo(campo, msg) {
-        if (typeof erros === "object" && erros.__setErroCampo) {
-            erros.__setErroCampo(campo, msg);
         }
     }
 
@@ -116,13 +112,11 @@ function EnderecoCard({
             const data = await res.json();
 
             if (data.erro) {
-                setErroCampo(campoCep, "CEP não encontrado");
+                onErroCampo?.(campoCep, "CEP não encontrado");
                 return;
             }
 
-            if (erros.__limparErroCampo) {
-                erros.__limparErroCampo(campoCep);
-            }
+            onLimparErroCampo?.(campoCep);
 
             setValue(campoLogradouro, data.logradouro || "");
             setValue(campoBairro, data.bairro || "");
@@ -137,7 +131,7 @@ function EnderecoCard({
                 setValue(campoCidade, data.localidade || "");
             }
         } catch {
-            setErroCampo(campoCep, "Erro ao consultar CEP");
+            onErroCampo?.(campoCep, "Erro ao consultar CEP");
         } finally {
             setBuscandoCep(false);
         }
@@ -286,7 +280,7 @@ function EnderecoCard({
                 </div>
             </div>
 
-            <div className={isPerfil ? rowClass : rowClass}>
+            <div className={rowClass}>
                 <div className={fieldClass}>
                     <input
                         type="text"

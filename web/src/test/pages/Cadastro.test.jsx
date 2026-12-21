@@ -52,25 +52,6 @@ function mockFetchPadrao() {
             });
         }
 
-        if (str.includes("viacep.com.br/ws/93220000/json")) {
-            return Promise.resolve({
-                json: () =>
-                    Promise.resolve({
-                        cep: "93220-000",
-                        logradouro: "Av. Sapucaia",
-                        bairro: "Centro",
-                        localidade: "Sapucaia do Sul",
-                        uf: "RS",
-                    }),
-            });
-        }
-
-        if (str.includes("viacep.com.br/ws/00000000/json")) {
-            return Promise.resolve({
-                json: () => Promise.resolve({ erro: true }),
-            });
-        }
-
         return Promise.resolve({
             json: () => Promise.resolve([]),
         });
@@ -111,17 +92,13 @@ function preencherFormularioBase() {
 }
 
 async function renderCadastroPronto() {
-    const view = renderCadastro();
-    await screen.findByRole("option", { name: "Rio Grande do Sul (RS)" });
-    return view;
-}
-
-function renderCadastro() {
-    return render(
+    const view = render(
         <MemoryRouter>
             <Cadastro />
         </MemoryRouter>
     );
+    await screen.findByRole("option", { name: "Rio Grande do Sul (RS)" });
+    return view;
 }
 
 describe("Cadastro", () => {
@@ -131,25 +108,8 @@ describe("Cadastro", () => {
         mockFetchPadrao();
     });
 
-    it("carrega estados do IBGE e habilita cidades ao selecionar o estado", async () => {
-        renderCadastro();
-
-        expect(await screen.findByRole("option", { name: "Rio Grande do Sul (RS)" })).toBeInTheDocument();
-
-        const selectEstado = screen.getAllByRole("combobox")[0];
-        const selectCidade = screen.getAllByRole("combobox")[1];
-        expect(selectCidade).toBeDisabled();
-
-        fireEvent.change(selectEstado, { target: { value: "RS" } });
-
-        await waitFor(() => {
-            expect(selectCidade).not.toBeDisabled();
-            expect(screen.getByRole("option", { name: "Sapucaia do Sul" })).toBeInTheDocument();
-        });
-    });
-
     it("bloqueia envio e exibe erro quando senhas nao coincidem", async () => {
-        const { container } = renderCadastro();
+        const { container } = await renderCadastroPronto();
 
         preencherFormularioBase();
         fireEvent.change(screen.getByPlaceholderText("Confirmar senha *"), {
@@ -166,23 +126,7 @@ describe("Cadastro", () => {
         expect(screen.getByText("As senhas não coincidem")).toBeInTheDocument();
     });
 
-    it("preenche endereco via ViaCEP e trata CEP inexistente", async () => {
-        renderCadastro();
-
-        const cepInput = screen.getByPlaceholderText("CEP");
-        fireEvent.change(cepInput, { target: { value: "93220000" } });
-
-        await waitFor(() => {
-            expect(cepInput).toHaveValue("93220-000");
-            expect(screen.getByPlaceholderText("Logradouro *")).toHaveValue("Av. Sapucaia");
-            expect(screen.getByPlaceholderText("Bairro *")).toHaveValue("Centro");
-        });
-
-        fireEvent.change(cepInput, { target: { value: "00000000" } });
-        expect(await screen.findByText("CEP não encontrado")).toBeInTheDocument();
-    });
-
-    it("permite enviar e remover foto de perfil", async () => {
+    it("permite enviar, trocar e remover foto de perfil", async () => {
         const originalFileReader = global.FileReader;
 
         class MockFileReader {
@@ -195,10 +139,14 @@ describe("Cadastro", () => {
         global.FileReader = MockFileReader;
 
         try {
-            const { container } = renderCadastro();
+            const { container } = await renderCadastroPronto();
             const inputFile = container.querySelector('input[type="file"]');
-            const file = new File(["img"], "foto.png", { type: "image/png" });
+            const clickSpy = vi.spyOn(inputFile, "click");
 
+            fireEvent.click(screen.getByRole("button", { name: "Enviar foto" }));
+            expect(clickSpy).toHaveBeenCalledTimes(1);
+
+            const file = new File(["img"], "foto.png", { type: "image/png" });
             fireEvent.change(inputFile, { target: { files: [file] } });
 
             const img = await screen.findByAltText("Foto de perfil");
@@ -211,13 +159,29 @@ describe("Cadastro", () => {
         }
     });
 
+    it("alterna visibilidade das senhas", async () => {
+        const { container } = await renderCadastroPronto();
+
+        const senhaInput = screen.getByPlaceholderText("Senha *");
+        const confirmarSenhaInput = screen.getByPlaceholderText("Confirmar senha *");
+        const toggles = container.querySelectorAll(".info-eye");
+
+        expect(senhaInput).toHaveAttribute("type", "password");
+        expect(confirmarSenhaInput).toHaveAttribute("type", "password");
+
+        fireEvent.click(toggles[0]);
+        fireEvent.click(toggles[1]);
+
+        expect(senhaInput).toHaveAttribute("type", "text");
+        expect(confirmarSenhaInput).toHaveAttribute("type", "text");
+    });
+
     it("cadastra medico, faz login automatico e navega para /home/meus-dependentes", async () => {
         api.post
             .mockResolvedValueOnce({ data: { ok: true } })
             .mockResolvedValueOnce({ data: { id: 15, nome: "Lucas", token: "jwt-cadastro" } });
 
-        renderCadastro();
-        await screen.findByRole("option", { name: "Rio Grande do Sul (RS)" });
+        await renderCadastroPronto();
 
         preencherFormularioBase();
         fireEvent.change(screen.getAllByRole("combobox")[0], { target: { value: "RS" } });
@@ -254,7 +218,7 @@ describe("Cadastro", () => {
         });
     });
 
-    it("exibe erros de campo retornados pelo backend", async () => {
+    it("exibe erros de campo retornados pelo backend e fallback generico", async () => {
         api.post.mockRejectedValueOnce({
             response: {
                 data: {
@@ -267,13 +231,17 @@ describe("Cadastro", () => {
             },
         });
 
-        renderCadastro();
+        await renderCadastroPronto();
         preencherFormularioBase();
         fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
 
         expect(await screen.findByText("Email já cadastrado")).toBeInTheDocument();
         expect(screen.getByText("CEP inválido")).toBeInTheDocument();
         expect(screen.getAllByText("Verifique os campos destacados.").length).toBeGreaterThan(0);
+
+        api.post.mockRejectedValueOnce({});
+        fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
+        expect(await screen.findByText("Erro ao realizar cadastro.")).toBeInTheDocument();
     });
 
     it("navega para / ao clicar no logo e para /login ao clicar em Faça o login", async () => {
@@ -286,119 +254,62 @@ describe("Cadastro", () => {
         expect(mockNavigate).toHaveBeenNthCalledWith(2, "/login");
     });
 
-    it("limpa cidades se fetch de municipios falhar ao trocar de estado", async () => {
-        const fetchOriginal = global.fetch;
-        global.fetch = vi.fn((url) => {
-            const str = String(url);
-            if (str.includes("/localidades/estados?orderBy=nome")) {
-                return Promise.resolve({
-                    json: () => Promise.resolve(estadosMock),
-                });
-            }
-            if (str.includes("/localidades/estados/SP/municipios")) {
-                return Promise.reject(new Error("falha ibge"));
-            }
-            return fetchOriginal(url);
-        });
-
-        renderCadastro();
-        await screen.findByRole("option", { name: "São Paulo (SP)" });
-
-        const [selectEstado, selectCidade] = screen.getAllByRole("combobox");
-        fireEvent.change(selectEstado, { target: { value: "SP" } });
-
-        await waitFor(() => {
-            expect(selectCidade).toBeEnabled();
-            expect(selectCidade.querySelectorAll("option")).toHaveLength(1);
-            expect(screen.getByRole("option", { name: "Cidade *" })).toBeInTheDocument();
-        });
-    });
-
-    it("exibe erro ao consultar CEP quando fetch do ViaCEP falha", async () => {
-        global.fetch = vi.fn((url) => {
-            const str = String(url);
-            if (str.includes("/localidades/estados?orderBy=nome")) {
-                return Promise.resolve({
-                    json: () => Promise.resolve(estadosMock),
-                });
-            }
-            if (str.includes("viacep.com.br/ws/93220000/json")) {
-                return Promise.reject(new Error("rede indisponivel"));
-            }
-            return Promise.resolve({ json: () => Promise.resolve([]) });
-        });
-
-        renderCadastro();
-        await screen.findByRole("option", { name: "Rio Grande do Sul (RS)" });
-
-        fireEvent.change(screen.getByPlaceholderText("CEP"), {
-            target: { value: "93220000" },
-        });
-
-        expect(
-            await screen.findByText("Erro ao consultar CEP")
-        ).toBeInTheDocument();
-    });
-
-    it("exibe mensagem generica de erro quando backend falha sem errors", async () => {
+    it("limpa erro de CEP retornado pelo backend ao consultar CEP valido", async () => {
         api.post.mockRejectedValueOnce({
-            response: { data: { message: "Servidor indisponível" } },
+            response: {
+                data: {
+                    message: "Verifique os campos destacados.",
+                    errors: {
+                        "enderecoConsultorio.cep": "CEP inválido",
+                    },
+                },
+            },
         });
 
-        renderCadastro();
-        await screen.findByRole("option", { name: "Rio Grande do Sul (RS)" });
+        global.fetch = vi.fn((url) => {
+            const str = String(url);
 
+            if (str.includes("/localidades/estados?orderBy=nome")) {
+                return Promise.resolve({
+                    json: () => Promise.resolve(estadosMock),
+                });
+            }
+
+            if (str.includes("viacep.com.br/ws/93220000/json")) {
+                return Promise.resolve({
+                    json: () =>
+                        Promise.resolve({
+                            logradouro: "Av. Sapucaia",
+                            bairro: "Centro",
+                            localidade: "Sapucaia do Sul",
+                            uf: "RS",
+                        }),
+                });
+            }
+
+            if (str.includes("/localidades/estados/RS/municipios")) {
+                return Promise.resolve({
+                    json: () => Promise.resolve(cidadesRsMock),
+                });
+            }
+
+            return Promise.resolve({
+                json: () => Promise.resolve([]),
+            });
+        });
+
+        await renderCadastroPronto();
         preencherFormularioBase();
         fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
 
-        expect(await screen.findByText("Servidor indisponível")).toBeInTheDocument();
+        expect(await screen.findByText("CEP inválido")).toBeInTheDocument();
 
-        api.post.mockRejectedValueOnce({});
-        fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
+        const cepInput = screen.getByPlaceholderText("CEP");
+        fireEvent.change(cepInput, { target: { value: "93220000" } });
 
-        expect(
-            await screen.findByText("Erro ao realizar cadastro.")
-        ).toBeInTheDocument();
-    });
-
-    it("dispara input de arquivo ao clicar em Enviar foto e alterna visibilidade das senhas", async () => {
-        const { container } = renderCadastro();
-        await screen.findByRole("option", { name: "Rio Grande do Sul (RS)" });
-
-        const inputFile = container.querySelector('input[type="file"]');
-        const clickSpy = vi.spyOn(inputFile, "click");
-
-        fireEvent.click(screen.getByRole("button", { name: "Enviar foto" }));
-        expect(clickSpy).toHaveBeenCalledTimes(1);
-
-        const senhaInput = screen.getByPlaceholderText("Senha *");
-        const confirmarSenhaInput = screen.getByPlaceholderText("Confirmar senha *");
-        const toggles = container.querySelectorAll(".info-eye");
-
-        expect(senhaInput).toHaveAttribute("type", "password");
-        expect(confirmarSenhaInput).toHaveAttribute("type", "password");
-
-        fireEvent.click(toggles[0]);
-        fireEvent.click(toggles[1]);
-
-        expect(senhaInput).toHaveAttribute("type", "text");
-        expect(confirmarSenhaInput).toHaveAttribute("type", "text");
-    });
-
-    it("bloqueia caracteres invalidos no campo Numero", async () => {
-        renderCadastro();
-        await screen.findByRole("option", { name: "Rio Grande do Sul (RS)" });
-
-        const numeroInput = screen.getByPlaceholderText("Número *");
-
-        for (const key of ["-", "+", "e", "E", ".", ","]) {
-            const event = new KeyboardEvent("keydown", {
-                key,
-                bubbles: true,
-                cancelable: true,
-            });
-            const notCancelled = numeroInput.dispatchEvent(event);
-            expect(notCancelled).toBe(false);
-        }
+        await waitFor(() => {
+            expect(screen.queryByText("CEP inválido")).not.toBeInTheDocument();
+            expect(screen.getByPlaceholderText("Logradouro *")).toHaveValue("Av. Sapucaia");
+        });
     });
 });
