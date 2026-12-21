@@ -1,15 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import api from "../../api/api.js";
+import EnderecoCard from "../../components/card/EnderecoCard.jsx";
 import "./MeuPerfil.css";
-
-function formatarSrcFoto(foto) {
-    if (!foto) return "";
-    if (foto.startsWith("http") || foto.startsWith("data:")) {
-        return foto;
-    }
-    return `data:image/jpeg;base64,${foto}`;
-}
+import {formatarSrcFoto} from "../../utils/mascaras.js";
 
 function MeuPerfil() {
     const fileInputRef = useRef(null);
@@ -26,9 +20,7 @@ function MeuPerfil() {
     const [carregandoDados, setCarregandoDados] = useState(true);
     const [salvando, setSalvando] = useState(false);
 
-    const [estados, setEstados] = useState([]);
     const [cidades, setCidades] = useState([]);
-    const [buscandoCep, setBuscandoCep] = useState(false);
 
     const { register, handleSubmit, setValue, reset, watch } = useForm({
         defaultValues: {
@@ -93,24 +85,10 @@ function MeuPerfil() {
 
             setFotoPreview(formatarSrcFoto(medico.foto));
             setFotoBase64(null);
+            setFotoRemovida(false);
         },
         [carregarCidadesPorUf, reset]
     );
-
-    useEffect(() => {
-        async function carregarEstados() {
-            try {
-                const res = await fetch(
-                    "https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome"
-                );
-                const data = await res.json();
-                setEstados(data);
-            } catch {
-                // ignora falha silenciosa
-            }
-        }
-        carregarEstados();
-    }, []);
 
     useEffect(() => {
         async function buscarPerfil() {
@@ -136,6 +114,27 @@ function MeuPerfil() {
         carregarCidadesPorUf(estadoSelecionado);
     }, [estadoSelecionado, editando, carregarCidadesPorUf]);
 
+    const setErroCampo = useCallback((campo, msg) => {
+        setErros((prev) => ({ ...prev, [campo]: msg }));
+    }, []);
+
+    const limparErroCampo = useCallback((campo) => {
+        setErros((prev) => {
+            const copia = { ...prev };
+            delete copia[campo];
+            return copia;
+        });
+    }, []);
+
+    const errosEndereco = useMemo(
+        () => ({
+            ...erros,
+            __setErroCampo: setErroCampo,
+            __limparErroCampo: limparErroCampo,
+        }),
+        [erros, setErroCampo, limparErroCampo]
+    );
+
     function handleFileChange(e) {
         const file = e.target.files?.[0];
         if (!file) return;
@@ -145,12 +144,9 @@ function MeuPerfil() {
             const result = reader.result;
             setFotoPreview(result);
             setFotoBase64(result);
+            setFotoRemovida(false);
         };
         reader.readAsDataURL(file);
-    }
-
-    function setErroCampo(campo, msg) {
-        setErros((prev) => ({ ...prev, [campo]: msg }));
     }
 
     function handleRemoverFoto() {
@@ -159,48 +155,6 @@ function MeuPerfil() {
         setFotoRemovida(true);
         if (fileInputRef.current) {
             fileInputRef.current.value = "";
-        }
-    }
-
-    async function handleCepChange(e) {
-        const apenasNumeros = e.target.value.replace(/\D/g, "").slice(0, 8);
-        const cepFormatado =
-            apenasNumeros.length > 5
-                ? `${apenasNumeros.slice(0, 5)}-${apenasNumeros.slice(5)}`
-                : apenasNumeros;
-
-        setValue("enderecoConsultorio.cep", cepFormatado);
-
-        if (apenasNumeros.length !== 8) return;
-
-        setBuscandoCep(true);
-        try {
-            const res = await fetch(`https://viacep.com.br/ws/${apenasNumeros}/json/`);
-            const data = await res.json();
-
-            if (data.erro) {
-                setErroCampo("enderecoConsultorio.cep", "CEP não encontrado");
-                return;
-            }
-
-            setErros((prev) => {
-                const copia = { ...prev };
-                delete copia["enderecoConsultorio.cep"];
-                return copia;
-            });
-
-            setValue("enderecoConsultorio.logradouro", data.logradouro || "");
-            setValue("enderecoConsultorio.bairro", data.bairro || "");
-            setValue("enderecoConsultorio.estado", data.uf || "");
-
-            if (data.uf) {
-                await carregarCidadesPorUf(data.uf);
-                setValue("enderecoConsultorio.cidade", data.localidade || "");
-            }
-        } catch {
-            setErroCampo("enderecoConsultorio.cep", "Erro ao consultar CEP");
-        } finally {
-            setBuscandoCep(false);
         }
     }
 
@@ -217,12 +171,6 @@ function MeuPerfil() {
         setMensagem("");
         setErros({});
         setSalvando(true);
-
-        const fotoFinal = fotoRemovida
-            ? ""
-            : fotoBase64
-                ? fotoBase64
-                : dadosOriginais?.foto || "";
 
         const fotoPayload = fotoRemovida
             ? ""
@@ -257,6 +205,7 @@ function MeuPerfil() {
             setDadosOriginais(atualizado);
             setFotoPreview(formatarSrcFoto(atualizado.foto));
             setFotoBase64(null);
+            setFotoRemovida(false);
             setEditando(false);
             setTipoMensagem("sucesso");
             setMensagem("Perfil atualizado com sucesso!");
@@ -438,175 +387,16 @@ function MeuPerfil() {
                                     </div>
                                 </div>
 
-                                <div className="perfil-group-label">Local de trabalho</div>
-                                <div className="perfil-row">
-                                    <div className="perfil-field">
-                                        <input
-                                            type="text"
-                                            inputMode="numeric"
-                                            maxLength={9}
-                                            disabled={!editando}
-                                            placeholder={
-                                                editando
-                                                    ? buscandoCep
-                                                        ? "Buscando CEP..."
-                                                        : "CEP"
-                                                    : "Sem CEP"
-                                            }
-                                            className={`perfil-input ${
-                                                erros["enderecoConsultorio.cep"] ? "input-error" : ""
-                                            }`}
-                                            {...register("enderecoConsultorio.cep", {
-                                                onChange: handleCepChange,
-                                            })}
-                                        />
-                                        {erros["enderecoConsultorio.cep"] && (
-                                            <small className="perfil-field-error">
-                                                {erros["enderecoConsultorio.cep"]}
-                                            </small>
-                                        )}
-                                    </div>
-
-                                    <div className="perfil-field">
-                                        <select
-                                            disabled={!editando}
-                                            className={`perfil-input ${
-                                                erros["enderecoConsultorio.estado"] ? "input-error" : ""
-                                            }`}
-                                            {...register("enderecoConsultorio.estado", {
-                                                onChange: () => {
-                                                    setValue("enderecoConsultorio.cidade", "");
-                                                },
-                                            })}
-                                        >
-                                            <option value="">Estado *</option>
-                                            {estados.map((uf) => (
-                                                <option key={uf.id} value={uf.sigla}>
-                                                    {uf.nome} ({uf.sigla})
-                                                </option>
-                                            ))}
-                                        </select>
-                                        {erros["enderecoConsultorio.estado"] && (
-                                            <small className="perfil-field-error">
-                                                {erros["enderecoConsultorio.estado"]}
-                                            </small>
-                                        )}
-                                    </div>
-                                </div>
-
-                                <div className="perfil-row">
-                                    <div className="perfil-field">
-                                        <select
-                                            disabled={!editando || !estadoSelecionado}
-                                            className={`perfil-input ${
-                                                erros["enderecoConsultorio.cidade"] ? "input-error" : ""
-                                            }`}
-                                            {...register("enderecoConsultorio.cidade")}
-                                        >
-                                            <option value="">
-                                                {estadoSelecionado
-                                                    ? "Cidade *"
-                                                    : "Selecione o estado primeiro"}
-                                            </option>
-                                            {cidades.map((cidade) => (
-                                                <option key={cidade.id} value={cidade.nome}>
-                                                    {cidade.nome}
-                                                </option>
-                                            ))}
-                                        </select>
-                                        {erros["enderecoConsultorio.cidade"] && (
-                                            <small className="perfil-field-error">
-                                                {erros["enderecoConsultorio.cidade"]}
-                                            </small>
-                                        )}
-                                    </div>
-
-                                    <div className="perfil-field">
-                                        <input
-                                            type="text"
-                                            placeholder="Bairro *"
-                                            disabled={!editando}
-                                            className={`perfil-input ${
-                                                erros["enderecoConsultorio.bairro"] ? "input-error" : ""
-                                            }`}
-                                            {...register("enderecoConsultorio.bairro")}
-                                        />
-                                        {erros["enderecoConsultorio.bairro"] && (
-                                            <small className="perfil-field-error">
-                                                {erros["enderecoConsultorio.bairro"]}
-                                            </small>
-                                        )}
-                                    </div>
-                                </div>
-
-                                <div className="perfil-row perfil-row-endereco">
-                                    <div className="perfil-field">
-                                        <input
-                                            type="text"
-                                            placeholder="Logradouro *"
-                                            disabled={!editando}
-                                            className={`perfil-input ${
-                                                erros["enderecoConsultorio.logradouro"]
-                                                    ? "input-error"
-                                                    : ""
-                                            }`}
-                                            {...register("enderecoConsultorio.logradouro")}
-                                        />
-                                        {erros["enderecoConsultorio.logradouro"] && (
-                                            <small className="perfil-field-error">
-                                                {erros["enderecoConsultorio.logradouro"]}
-                                            </small>
-                                        )}
-                                    </div>
-
-                                    <div className="perfil-field">
-                                        <input
-                                            type="number"
-                                            min={1}
-                                            placeholder="Número *"
-                                            disabled={!editando}
-                                            className={`perfil-input ${
-                                                erros["enderecoConsultorio.numero"] ? "input-error" : ""
-                                            }`}
-                                            onKeyDown={(e) => {
-                                                if (["-", "+", "e", "E", ".", ","].includes(e.key)) {
-                                                    e.preventDefault();
-                                                }
-                                            }}
-                                            {...register("enderecoConsultorio.numero", {
-                                                onChange: (e) => {
-                                                    e.target.value = e.target.value
-                                                        .replace(/\D/g, "")
-                                                        .slice(0, 6);
-                                                },
-                                            })}
-                                        />
-                                        {erros["enderecoConsultorio.numero"] && (
-                                            <small className="perfil-field-error">
-                                                {erros["enderecoConsultorio.numero"]}
-                                            </small>
-                                        )}
-                                    </div>
-                                </div>
-
-                                <div className="perfil-field">
-                                    <input
-                                        type="text"
-                                        placeholder={editando ? "Complemento" : "Sem complemento"}
-                                        disabled={!editando}
-                                        className={`perfil-input ${
-                                            erros["enderecoConsultorio.complemento"]
-                                                ? "input-error"
-                                                : ""
-                                        }`}
-                                        {...register("enderecoConsultorio.complemento")}
-                                    />
-                                    {erros["enderecoConsultorio.complemento"] && (
-                                        <small className="perfil-field-error">
-                                            {erros["enderecoConsultorio.complemento"]}
-                                        </small>
-                                    )}
-                                </div>
+                                <EnderecoCard
+                                    register={register}
+                                    setValue={setValue}
+                                    watch={watch}
+                                    erros={errosEndereco}
+                                    disabled={!editando}
+                                    cidadesExternas={cidades}
+                                    onCidadesChange={setCidades}
+                                    layout="perfil"
+                                />
 
                                 <div className="perfil-actions">
                                     {!editando ? (

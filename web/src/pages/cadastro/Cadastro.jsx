@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../../context/AuthContext.jsx";
 import api from "../../api/api.js";
+import EnderecoCard from "../../components/card/EnderecoCard.jsx";
 import "./Cadastro.css";
 
 function Cadastro() {
@@ -17,10 +18,6 @@ function Cadastro() {
     const [carregando, setCarregando] = useState(false);
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const [mostrarConfirmarSenha, setMostrarConfirmarSenha] = useState(false);
-
-    const [estados, setEstados] = useState([]);
-    const [cidades, setCidades] = useState([]);
-    const [buscandoCep, setBuscandoCep] = useState(false);
 
     const { register, handleSubmit, setValue, watch } = useForm({
         defaultValues: {
@@ -43,42 +40,26 @@ function Cadastro() {
         },
     });
 
-    const estadoSelecionado = watch("enderecoConsultorio.estado");
-
-    useEffect(() => {
-        async function carregarEstados() {
-            try {
-                const res = await fetch(
-                    "https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome"
-                );
-                const data = await res.json();
-                setEstados(data);
-            } catch {
-
-            }
-        }
-        carregarEstados();
+    const setErroCampo = useCallback((campo, msg) => {
+        setErros((prev) => ({ ...prev, [campo]: msg }));
     }, []);
 
-    useEffect(() => {
-        if (!estadoSelecionado) {
-            setCidades([]);
-            return;
-        }
+    const limparErroCampo = useCallback((campo) => {
+        setErros((prev) => {
+            const copia = { ...prev };
+            delete copia[campo];
+            return copia;
+        });
+    }, []);
 
-        async function carregarCidades() {
-            try {
-                const res = await fetch(
-                    `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${estadoSelecionado}/municipios?orderBy=nome`
-                );
-                const data = await res.json();
-                setCidades(data);
-            } catch {
-                setCidades([]);
-            }
-        }
-        carregarCidades();
-    }, [estadoSelecionado]);
+    const errosEndereco = useMemo(
+        () => ({
+            ...erros,
+            __setErroCampo: setErroCampo,
+            __limparErroCampo: limparErroCampo,
+        }),
+        [erros, setErroCampo, limparErroCampo]
+    );
 
     function handleFileChange(e) {
         const file = e.target.files?.[0];
@@ -98,56 +79,6 @@ function Cadastro() {
         setFotoBase64(null);
         if (fileInputRef.current) {
             fileInputRef.current.value = "";
-        }
-    }
-
-    function setErroCampo(campo, msg) {
-        setErros((prev) => ({ ...prev, [campo]: msg }));
-    }
-
-    async function handleCepChange(e) {
-        const apenasNumeros = e.target.value.replace(/\D/g, "").slice(0, 8);
-        const cepFormatado =
-            apenasNumeros.length > 5
-                ? `${apenasNumeros.slice(0, 5)}-${apenasNumeros.slice(5)}`
-                : apenasNumeros;
-
-        setValue("enderecoConsultorio.cep", cepFormatado);
-
-        if (apenasNumeros.length !== 8) return;
-
-        setBuscandoCep(true);
-        try {
-            const res = await fetch(`https://viacep.com.br/ws/${apenasNumeros}/json/`);
-            const data = await res.json();
-
-            if (data.erro) {
-                setErroCampo("enderecoConsultorio.cep", "CEP não encontrado");
-                return;
-            }
-
-            setErros((prev) => {
-                const copia = { ...prev };
-                delete copia["enderecoConsultorio.cep"];
-                return copia;
-            });
-
-            setValue("enderecoConsultorio.logradouro", data.logradouro || "");
-            setValue("enderecoConsultorio.bairro", data.bairro || "");
-            setValue("enderecoConsultorio.estado", data.uf || "");
-
-            if (data.uf) {
-                const resCidades = await fetch(
-                    `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${data.uf}/municipios?orderBy=nome`
-                );
-                const listaCidades = await resCidades.json();
-                setCidades(listaCidades);
-                setValue("enderecoConsultorio.cidade", data.localidade || "");
-            }
-        } catch {
-            setErroCampo("enderecoConsultorio.cep", "Erro ao consultar CEP");
-        } finally {
-            setBuscandoCep(false);
         }
     }
 
@@ -375,159 +306,13 @@ function Cadastro() {
                             </div>
                         </div>
 
-                        <div className="info-label">Local de trabalho</div>
-                        <div className="info-combo">
-                            <div className="field-wrapper">
-                                <input
-                                    type="text"
-                                    inputMode="numeric"
-                                    maxLength={9}
-                                    placeholder={buscandoCep ? "Buscando CEP..." : "CEP"}
-                                    className={`info-input ${
-                                        erros["enderecoConsultorio.cep"] ? "input-error" : ""
-                                    }`}
-                                    {...register("enderecoConsultorio.cep", {
-                                        onChange: handleCepChange,
-                                    })}
-                                />
-                                {erros["enderecoConsultorio.cep"] && (
-                                    <small className="field-error">
-                                        {erros["enderecoConsultorio.cep"]}
-                                    </small>
-                                )}
-                            </div>
-
-                            <div className="field-wrapper">
-                                <select
-                                    className={`info-input info-select ${
-                                        erros["enderecoConsultorio.estado"] ? "input-error" : ""
-                                    }`}
-                                    {...register("enderecoConsultorio.estado", {
-                                        onChange: () => {
-                                            setValue("enderecoConsultorio.cidade", "");
-                                        },
-                                    })}
-                                >
-                                    <option value="">Estado *</option>
-                                    {estados.map((uf) => (
-                                        <option key={uf.id} value={uf.sigla}>
-                                            {uf.nome} ({uf.sigla})
-                                        </option>
-                                    ))}
-                                </select>
-                                {erros["enderecoConsultorio.estado"] && (
-                                    <small className="field-error">
-                                        {erros["enderecoConsultorio.estado"]}
-                                    </small>
-                                )}
-                            </div>
-                        </div>
-
-                        <div className="info-combo">
-                            <div className="field-wrapper">
-                                <select
-                                    disabled={!estadoSelecionado}
-                                    className={`info-input info-select ${
-                                        erros["enderecoConsultorio.cidade"] ? "input-error" : ""
-                                    }`}
-                                    {...register("enderecoConsultorio.cidade")}
-                                >
-                                    <option value="">
-                                        {estadoSelecionado ? "Cidade *" : "Selecione o estado primeiro"}
-                                    </option>
-                                    {cidades.map((cidade) => (
-                                        <option key={cidade.id} value={cidade.nome}>
-                                            {cidade.nome}
-                                        </option>
-                                    ))}
-                                </select>
-                                {erros["enderecoConsultorio.cidade"] && (
-                                    <small className="field-error">
-                                        {erros["enderecoConsultorio.cidade"]}
-                                    </small>
-                                )}
-                            </div>
-
-                            <div className="field-wrapper">
-                                <input
-                                    type="text"
-                                    placeholder="Bairro *"
-                                    className={`info-input ${
-                                        erros["enderecoConsultorio.bairro"] ? "input-error" : ""
-                                    }`}
-                                    {...register("enderecoConsultorio.bairro")}
-                                />
-                                {erros["enderecoConsultorio.bairro"] && (
-                                    <small className="field-error">
-                                        {erros["enderecoConsultorio.bairro"]}
-                                    </small>
-                                )}
-                            </div>
-                        </div>
-
-                        <div className="info-combo">
-                            <div className="field-wrapper logradouro-wrap">
-                                <input
-                                    type="text"
-                                    placeholder="Logradouro *"
-                                    className={`info-logradouro info-input ${
-                                        erros["enderecoConsultorio.logradouro"] ? "input-error" : ""
-                                    }`}
-                                    {...register("enderecoConsultorio.logradouro")}
-                                />
-                                {erros["enderecoConsultorio.logradouro"] && (
-                                    <small className="field-error">
-                                        {erros["enderecoConsultorio.logradouro"]}
-                                    </small>
-                                )}
-                            </div>
-
-                            <div className="field-wrapper numero-wrap">
-                                <input
-                                    type="number"
-                                    min={1}
-                                    placeholder="Número *"
-                                    className={`info-numero info-input ${
-                                        erros["enderecoConsultorio.numero"] ? "input-error" : ""
-                                    }`}
-                                    onKeyDown={(e) => {
-                                        if (["-", "+", "e", "E", ".", ","].includes(e.key)) {
-                                            e.preventDefault();
-                                        }
-                                    }}
-                                    {...register("enderecoConsultorio.numero", {
-                                        onChange: (e) => {
-                                            e.target.value = e.target.value
-                                                .replace(/\D/g, "")
-                                                .slice(0, 6);
-                                        },
-                                    })}
-                                />
-                                {erros["enderecoConsultorio.numero"] && (
-                                    <small className="field-error">
-                                        {erros["enderecoConsultorio.numero"]}
-                                    </small>
-                                )}
-                            </div>
-                        </div>
-
-                        <div className="info-combo">
-                            <div className="field-wrapper">
-                                <input
-                                    type="text"
-                                    placeholder="Complemento"
-                                    className={`info-input ${
-                                        erros["enderecoConsultorio.complemento"] ? "input-error" : ""
-                                    }`}
-                                    {...register("enderecoConsultorio.complemento")}
-                                />
-                                {erros["enderecoConsultorio.complemento"] && (
-                                    <small className="field-error">
-                                        {erros["enderecoConsultorio.complemento"]}
-                                    </small>
-                                )}
-                            </div>
-                        </div>
+                        <EnderecoCard
+                            register={register}
+                            setValue={setValue}
+                            watch={watch}
+                            erros={errosEndereco}
+                            layout="cadastro"
+                        />
 
                         <div className="info-form-footer">
                             <div className="info-footer">
