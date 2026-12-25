@@ -237,7 +237,7 @@ class RecuperacaoSenhaServiceTest {
 
         BusinessException ex = assertThrows(BusinessException.class,
                 () -> recuperacaoSenhaService.redefinirSenha(dto));
-        assertEquals("Link inválido", ex.getMessage());
+        assertEquals("Link inválido ou expirado", ex.getMessage());
         verifyNoInteractions(passwordEncoder);
     }
 
