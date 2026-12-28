@@ -1,0 +1,66 @@
+services:
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: brain-help-backend
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: 8080
+      BH_URL: jdbc:postgresql://database:5432/brain_help
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: docker-development-secret
+      FRONTEND_URL: http://localhost:5173
+      BH_MAIL_PASSWORD: ""
+    depends_on:
+      database:
+        condition: service_healthy
+    develop:
+      watch:
+        - action: rebuild
+          path: ./server/src
+        - action: rebuild
+          path: ./server/pom.xml
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8080
+    container_name: brain-help-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    develop:
+      watch:
+        - action: rebuild
+          path: ./web/src
+        - action: rebuild
+          path: ./web/package.json
+    restart: unless-stopped
+
+  database:
+    image: postgis/postgis:17-3.5
+    container_name: brain-help-database
+    environment:
+      POSTGRES_DB: brain_help
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d brain_help"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

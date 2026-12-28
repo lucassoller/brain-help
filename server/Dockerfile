@@ -11,7 +11,7 @@ RUN mvn clean package -DskipTests -B
 
 
 # ===== RUNTIME STAGE =====
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:17-jre-alpine
 
 WORKDIR /app
 
