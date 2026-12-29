@@ -1,0 +1,48 @@
+services:
+  backend:
+    image: sollerlucas/brain-help-backend:latest
+    container_name: brain-help-backend
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: 8080
+      BH_URL: jdbc:postgresql://database:5432/brain_help
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: uma-chave-secreta-muito-grande-para-desenvolvimento-local-123456
+      FRONTEND_URL: http://localhost:5173
+      BH_MAIL_PASSWORD: sua-chave-aqui
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    image: sollerlucas/brain-help-frontend:latest
+    container_name: brain-help-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  database:
+    image: postgres:17-alpine
+    container_name: brain-help-database
+    environment:
+      POSTGRES_DB: brain_help
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d brain_help"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

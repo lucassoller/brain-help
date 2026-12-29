@@ -11,9 +11,9 @@ services:
       BH_URL: jdbc:postgresql://database:5432/brain_help
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
-      JWT_SECRET: docker-development-secret
+      JWT_SECRET: uma-chave-secreta-muito-grande-para-desenvolvimento-local-123456
       FRONTEND_URL: http://localhost:5173
-      BH_MAIL_PASSWORD: ""
+      BH_MAIL_PASSWORD: sua-chave-aqui
     depends_on:
       database:
         condition: service_healthy
@@ -45,7 +45,7 @@ services:
     restart: unless-stopped
 
   database:
-    image: postgis/postgis:17-3.5
+    image: postgres:17-alpine
     container_name: brain-help-database
     environment:
       POSTGRES_DB: brain_help
