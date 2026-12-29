@@ -70,6 +70,8 @@ server.port=8080
 spring.datasource.url=jdbc:postgresql://localhost:5432/seu_banco
 spring.datasource.username=seu_user
 spring.datasource.password=sua_senha
+spring.mail.username=seu_email_google_apps
+spring.mail.password=sua_senha_email_google_apps
 frontend.url=http://localhost:5173
 jwt.secret=(texto-chave responsável pela assinatura dos tokens JWT)
 ```
@@ -88,14 +90,30 @@ Configurar `.env`:
 VITE_API_URL=http://localhost:8080
 ```
 
+
 ### 4. Docker Compose
 
-O projeto possui configuração com Docker Compose para facilitar a execução do ambiente, incluindo backend, frontend e banco de dados PostgreSQL.
+O projeto possui configuração com Docker Compose para facilitar a execução do ambiente completo (backend, frontend e banco de dados PostgreSQL).
 
-Com o Docker instalado, execute na raiz do projeto:
+#### Opção A: Usando as imagens do Docker Hub (mais rápido)
+Ideal para apenas rodar o projeto sem precisar compilar o código localmente:
+
+```bash
+docker compose -f docker-compose.hub.yml pull
+docker compose -f docker-compose.hub.yml up -d
+```
+
+#### Opção B: Build local (desenvolvimento)
+Constrói as imagens a partir do código-fonte do repositório:
 
 ```bash
 docker compose up --build
+```
+
+Para desenvolvimento com atualização automática (watch):
+
+```bash
+docker compose watch
 ```
 
 ### 5. Database
