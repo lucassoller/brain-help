@@ -10,8 +10,8 @@ O **Brain Help** tem como objetivo auxiliar na redução e retardamento do compr
 
 ```
 Frontend Web (React)   ←→   Backend (Spring Boot API)   ←→   PostgreSQL
-                              ↑
-App Mobile (Android Nativo) ──┘
+                                        ↑
+App Mobile (Android Nativo) ────────────┘
 ```
 
 ## Tecnologias utilizadas
@@ -25,6 +25,7 @@ App Mobile (Android Nativo) ──┘
 
 ### Mobile (Aplicativo do Paciente)
 - Java / Android Nativo
+- Retrofit
 - Chatbot integrado
 
 ### Backend
@@ -33,11 +34,15 @@ App Mobile (Android Nativo) ──┘
 - Spring Security
 - Spring Data JPA / Hibernate
 - JWT (jjwt)
-- Bean Validation
-- OpenAPI / Swagger
 
 ### Database
 - PostgreSQL
+
+### Infraestrutura & Deploy
+- Docker & Docker Compose
+- Docker Hub
+- Vercel (Frontend)
+- Railway (Backend e PostgreSQL)
 
 ## Funcionalidades
 
@@ -122,6 +127,18 @@ docker compose watch
 
 ---
 
+### 6. Mobile (Android)
+
+1. Abra a pasta do aplicativo no **Android Studio**.
+2. Edite o arquivo **`RetrofitUtils.java`** (ajuste a `BASE_URL` conforme o ambiente onde vai rodar o app):
+   - **Produção (Railway):** `https://brain-help-production.up.railway.app/`
+   - **Emulador do Android Studio:** `http://10.0.2.2:8080` (aponta para o `localhost` da máquina).
+   - **Celular físico (mesma rede Wi-Fi):** substitua pelo IP local do seu computador na rede (ex.: `http://192.168.x.x:8080`). Para descobrir o IP:
+     - Windows: `ipconfig` (campo *Endereço IPv4*)
+     - Linux/macOS: `hostname -I` ou `ifconfig`
+3. Execute o app pelo Android Studio ou gere o `.apk` em **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
+   - O arquivo gerado fica em: `app/build/outputs/apk/debug/app-debug.apk`
+
 ## Deploy
 
 - Frontend → Vercel
@@ -141,7 +158,6 @@ Atenção: em produção, ajustar a URL da API no frontend através da variável
 
 **Lucas Soller**
 
-Projeto originalmente idealizado e premiado durante o Curso Técnico em Informática no IFSul (Câmpus Sapucaia do Sul) e posteriormente modernizado e reestruturado com arquitetura full-stack em Java 17, Spring Boot e React.
-
+Projeto originalmente idealizado e premiado durante o Curso Técnico em Informática no IFSul (Câmpus Sapucaia do Sul).
 
 
