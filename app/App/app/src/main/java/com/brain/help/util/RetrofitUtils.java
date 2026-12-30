@@ -169,9 +169,13 @@ public class RetrofitUtils {
             })
             .build();
 
+    // insira aqui o endereço da sua rede se não for usar o emulador ou testar em produção
+    // insira aqui o endereço da sua rede se não for usar o emulador ou testar em produção
+    // insira aqui o endereço da sua rede se não for usar o emulador ou testar em produção
+
     public static Retrofit retrofit = new Retrofit.Builder()
-            .baseUrl("http://10.0.2.2:8080/") // Emulador Android -> localhost do PC
-            .baseUrl("https://brain-help-production.up.railway.app/") // Produção (Railway)
+            //.baseUrl("http://10.0.2.2:8080/") // Emulador Android -> localhost do PC
+            //.baseUrl("https://brain-help-production.up.railway.app/") // Produção (Railway)
             .baseUrl("http://192.168.1.5:8080/")
 
             .client(client)

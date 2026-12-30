@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AirSandboxBuildReloadHold">{}</component>
   <component name="AndroidLayouts">
     <shared>
       <config>
@@ -71,15 +72,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ddfb9aca-2396-4016-b8ae-a5a8c01716af" name="Changes" comment="atualizando android versao mais recente">
-      <change afterPath="$PROJECT_DIR$/../server/src/main/java/com/brain/help/enums/StatusMedicamento.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/brain/help/dto/medicamento/MedicamentoDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/brain/help/dto/medicamento/MedicamentoDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/brain/help/dto/medicamento/MedicamentoResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/brain/help/dto/medicamento/MedicamentoResponseDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/brain/help/entity/Medicamento.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/brain/help/entity/Medicamento.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/brain/help/enums/StatusTarefa.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/brain/help/enums/StatusTarefa.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/brain/help/repository/MedicamentoRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/brain/help/repository/MedicamentoRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/brain/help/repository/TarefaRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/brain/help/repository/TarefaRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/brain/help/service/MedicamentoService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/brain/help/service/MedicamentoService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/brain/help/service/TarefaService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/brain/help/service/TarefaService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/util/RetrofitUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/App/app/src/main/java/com/brain/help/util/RetrofitUtils.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -137,61 +131,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="4.427631671854583E-76" />
-      <entry key="MS500" value="8.496387221262885E-16" />
-      <entry key="S2" value="1.7072950228740982E-4" />
-      <entry key="S5" value="0.031111677599631085" />
-      <entry key="S10" value="0.1763850291292768" />
-      <entry key="S30" value="0.5666602654413567" />
-      <entry key="S60" value="1.0657050491297553" />
-      <entry key="M2" value="3.566938405484235" />
-      <entry key="M5" value="11.320795879740421" />
-      <entry key="M10" value="17.77949261406267" />
-      <entry key="M15" value="21.441625538021924" />
-      <entry key="M30" value="27.80548907210839" />
-      <entry key="H1" value="33.51539101137859" />
-      <entry key="H2" value="37.618947199342664" />
-      <entry key="H4" value="40.12194077086815" />
-      <entry key="D1" value="42.491488445686066" />
-      <entry key="W1" value="42.926609667891256" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000000000002" />
+      <entry key="S2" value="1.0001061579472865" />
+      <entry key="S5" value="1.025726517706506" />
+      <entry key="S10" value="1.1603948828728732" />
+      <entry key="S30" value="1.5489915879412997" />
+      <entry key="S60" value="2.0489589383243167" />
+      <entry key="M2" value="4.538802637065521" />
+      <entry key="M5" value="12.284991929157014" />
+      <entry key="M10" value="18.751355007866266" />
+      <entry key="M15" value="22.41899739843251" />
+      <entry key="M30" value="28.79081311912275" />
+      <entry key="H1" value="34.50654500219893" />
+      <entry key="H2" value="38.61398232345535" />
+      <entry key="H4" value="41.11929307543709" />
+      <entry key="D1" value="43.4910210887103" />
+      <entry key="W1" value="43.9265422186014" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0" />
-      <entry key="M2" value="1.0" />
-      <entry key="M5" value="1.0" />
-      <entry key="M10" value="1.0" />
-      <entry key="M15" value="1.0" />
-      <entry key="M30" value="1.0" />
-      <entry key="H1" value="1.0" />
-      <entry key="H2" value="1.0" />
-      <entry key="H4" value="1.0" />
-      <entry key="D1" value="1.0" />
-      <entry key="W1" value="1.0" />
+      <entry key="MS100" value="7.462404038647881E-5" />
+      <entry key="MS500" value="0.1494774745970155" />
+      <entry key="S2" value="0.6217902932079742" />
+      <entry key="S5" value="0.8269087266065971" />
+      <entry key="S10" value="0.909345218608751" />
+      <entry key="S30" value="0.9688196286600486" />
+      <entry key="S60" value="0.9842863550105978" />
+      <entry key="M2" value="0.9921120677678494" />
+      <entry key="M5" value="0.9968373291980751" />
+      <entry key="M10" value="0.9984174123071348" />
+      <entry key="M15" value="0.99894466305508" />
+      <entry key="M30" value="0.9994721922370227" />
+      <entry key="H1" value="0.9997360612866891" />
+      <entry key="H2" value="0.9998680219342396" />
+      <entry key="H4" value="0.9999340087897" />
+      <entry key="D1" value="0.9999890011625183" />
+      <entry key="W1" value="0.9999984287300959" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.1075354320953773E-9" />
-      <entry key="MS500" value="0.016176014435021997" />
-      <entry key="S2" value="0.35677755733237165" />
-      <entry key="S5" value="0.6913923331329271" />
-      <entry key="S10" value="0.9849733688323495" />
-      <entry key="S30" value="1.494802502738569" />
-      <entry key="S60" value="2.0282344932719827" />
-      <entry key="M2" value="4.547497767431061" />
-      <entry key="M5" value="12.312421778641246" />
-      <entry key="M10" value="18.774644504310533" />
-      <entry key="M15" value="22.437824999611973" />
-      <entry key="M30" value="28.80288733449989" />
-      <entry key="H1" value="34.5137418977652" />
-      <entry key="H2" value="38.61799782233096" />
-      <entry key="H4" value="41.1214285526678" />
-      <entry key="D1" value="43.49139723040061" />
-      <entry key="W1" value="43.92659648498354" />
+      <entry key="MS100" value="7.462404046912758E-5" />
+      <entry key="MS500" value="0.15189542438380746" />
+      <entry key="S2" value="0.8436311151916944" />
+      <entry key="S5" value="1.39862708038311" />
+      <entry key="S10" value="1.8050260420134019" />
+      <entry key="S30" value="2.4170136342833404" />
+      <entry key="S60" value="2.9806498915000446" />
+      <entry key="M2" value="5.503739480983558" />
+      <entry key="M5" value="13.270318970979028" />
+      <entry key="M10" value="19.743349395287225" />
+      <entry key="M15" value="23.41309019698131" />
+      <entry key="M30" value="29.7871571392056" />
+      <entry key="H1" value="35.50436844642385" />
+      <entry key="H2" value="39.612769115609076" />
+      <entry key="H4" value="42.11864890861804" />
+      <entry key="D1" value="44.49090787675314" />
+      <entry key="W1" value="44.92652589317459" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -206,40 +200,43 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
-    &quot;Android App.app.executor&quot;: &quot;Run&quot;,
-    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
-    &quot;Gradle.Upgrade Gradle wrapper.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.RadMigrateCodeStyle&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Pichau/Desktop/brain-help/app&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
+    "Android App.app.executor": "Run",
+    "CidrDebugProfileConversion": "true",
+    "CidrDebugProfileConversion262": "true",
+    "Gradle.Upgrade Gradle wrapper.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.RadMigrateCodeStyle": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "master",
+    "ignore.virus.scanning.warn.message": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/Pichau/Desktop/brain-help/app",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "rider.solution.caches.last.open.build": "IU-263.9005.84",
+    "rider.solution.caches.last.open.time": "1798593988397",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "to.speed.mode.migration.done": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration name="app" type="AndroidRunConfigurationType" factoryName="Android App" activateToolWindowBeforeRun="false">
       <module name="App.app" />
@@ -265,7 +262,6 @@
       <option name="DEBUGGER_TYPE" value="Java" />
       <Java>
         <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
-        <option name="DEBUG_SANDBOX_SDK" value="false" />
       </Java>
       <Profilers>
         <option name="ADVANCED_PROFILING_ENABLED" value="false" />
@@ -288,8 +284,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-34e2839f716b-intellij.indexing.shared.core-IU-262.9437.185" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.9437.185" />
+        <option value="bundled-jdk-30f59d01ecdd-c43a25bc677f-intellij.indexing.shared.core-IU-263.9005.84" />
+        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-IU-263.9005.84" />
       </set>
     </attachedChunks>
   </component>
